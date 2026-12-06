@@ -208,7 +208,7 @@ CREATE TABLE IF NOT EXISTS vols (
     observe_le          TIMESTAMPTZ NOT NULL,          -- date de relevé du prix 
     liens_reservation   JSONB,                         -- réponse d'Ignav, remplie au clic « Réserver »
     liens_obtenus_le    TIMESTAMPTZ,
-    embedding           vector(4),                     -- approche A : prix, durée, escales, heure départ (normalisée)
+    embedding           vector(6),                     -- approche A : prix, durées A/R, escales A/R, heure de départ
 
     cree_le             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     modifie_le          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -225,8 +225,8 @@ CREATE INDEX IF NOT EXISTS idx_vols_recherche
     ON vols (origine, destination, date_depart, aller_retour);
 CREATE INDEX IF NOT EXISTS idx_vols_prix     ON vols (prix);
 CREATE INDEX IF NOT EXISTS idx_vols_ignav_id ON vols (ignav_id);
-CREATE INDEX IF NOT EXISTS idx_vols_embedding
-    ON vols USING hnsw (embedding vector_cosine_ops);
+-- CREATE INDEX IF NOT EXISTS idx_vols_embedding
+--     ON vols USING hnsw (embedding vector_cosine_ops);
 
 DROP TRIGGER IF EXISTS trg_vols_modifie_le ON vols;
 CREATE TRIGGER trg_vols_modifie_le
@@ -299,12 +299,12 @@ CREATE TABLE IF NOT EXISTS email_envoye (
 
 CREATE INDEX IF NOT EXISTS idx_email_envoye_cree ON email_envoye (cree_le DESC);
 
--- Profil de l'approche A : moyenne des embeddings des vols vus, favoris ou
+-- Profil de l'approche A : moyenne des embeddings des vols en favoris, avis pertinent et reservations (les vues sont ignorées, les avis non pertinents servent de contrpoids
 -- réservés (ou préférences pour un nouvel utilisateur). Recalculé à la
 -- connexion suivante (US23).
 CREATE TABLE IF NOT EXISTS profils_utilisateur (
     utilisateur_id        UUID PRIMARY KEY REFERENCES utilisateurs(id) ON DELETE CASCADE,
-    embedding             vector(4),
+    embedding             vector(6),
     nb_interactions       INTEGER NOT NULL DEFAULT 0 CHECK (nb_interactions >= 0),
     mis_a_jour_le         TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

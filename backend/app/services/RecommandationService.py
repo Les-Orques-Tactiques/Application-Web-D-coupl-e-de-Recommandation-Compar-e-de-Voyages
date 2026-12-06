@@ -1,6 +1,6 @@
 from uuid import UUID
 from dataclasses import replace   # à ajouter aux imports en haut
-
+import time
 from app.models.preference.Preference import Preference
 from app.models.recommandation.Recommandation import Recommandation
 from app.models.recommandation.RecommandationInterface import RecommandationInterface
@@ -22,6 +22,15 @@ class RecommandationService:
         self.recommandation_dao = recommandation_dao
         self.preference_service = preference_service
 
+    _moyenne_cache = {"valeur": None, "expire": 0.0}
+
+    def _moyenne_catalogue(self):
+        c = RecommandationService._moyenne_cache
+        if c["valeur"] is None or time.monotonic() > c["expire"]:
+            c["valeur"] = self.recommandation_dao.moyenne_embedding()
+            c["expire"] = time.monotonic() + 600   # 10 minutes
+        return c["valeur"]
+    
     def recommander_accueil(
         self, utilisateur_id: UUID, limite: int = 6
     ) -> list[Recommandation]:
@@ -96,7 +105,7 @@ class RecommandationService:
 
         profil = self.recommandation_dao.profil_depuis_interactions(utilisateur_id)
         if profil is None:
-            moyenne = self.recommandation_dao.moyenne_embedding()
+            moyenne = self._moyenne_catalogue()
             if moyenne is None:
                 return []
             profil = profil_depuis_preferences(

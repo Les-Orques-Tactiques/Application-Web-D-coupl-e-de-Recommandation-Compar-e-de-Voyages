@@ -2,28 +2,40 @@ from app.models.vol.Vol import Vol
 from app.models.vol.VolInterface import VolInterface
 
 # Bornes de normalisation : au-delà, la valeur est plafonnée.
-PRIX_MAX = 1000.0
+PRIX_MAX = 2000.0
 DUREE_MAX_MIN = 1440.0   # 24 h
 ESCALES_MAX = 3
+DIM = 6
+I_PRIX, I_DUREE_ALLER, I_DUREE_RETOUR, I_ESCALES_ALLER, I_ESCALES_RETOUR, I_HEURE = range(DIM)
 
 
-
-def normaliser(prix: float, duree_min: float, escales: int, heure_norm: float) -> list[float]:
-    """Les 4 dimensions, plafonnées à 1 puis recentrées sur [-1, 1]."""
+def normaliser(prix: float,duree_aller: float, duree_retour: float, escales_aller: int, escales_retour: int, heure_norm: float) -> list[float]:
+    """Les 6 dimensions, plafonnées à 1 puis recentrées sur [-1, 1]."""
     brut = [
         min(prix / PRIX_MAX, 1.0),
-        min(duree_min / DUREE_MAX_MIN, 1.0),
-        min(escales / ESCALES_MAX, 1.0),
+        min(duree_aller / DUREE_MAX_MIN, 1.0),
+        min(duree_retour / DUREE_MAX_MIN, 1.0),
+        min(escales_aller / ESCALES_MAX, 1.0),
+        min(escales_retour /ESCALES_MAX, 1.0 ),
         heure_norm,
     ]
     return [2 * x - 1 for x in brut]
 
 
 def vecteur_vol(vol: Vol) -> list[float]:
-    """Vecteur à 4 valeurs dans [-1, 1] : prix, durée, escales, heure de départ."""
+    """Vecteur à 6 valeurs dans [-1, 1] : prix, duree_aller, duree_retour, escales_aller, escales_retour, heure de départ."""
     h = vol.heure_depart_aller
     heure_norm = (h.hour * 60 + h.minute) / 1440 if h else 0.5  # 0.5 = neutre si inconnue
-    return normaliser(vol.prix, vol.duree_aller_min, vol.escales_aller, heure_norm)
+
+    if vol.aller_retour and vol.duree_retour_min is not None:
+        duree_retour = vol.duree_retour_min
+        escales_retour = vol.escales_retour or 0
+    else:
+        # aller simple : on recopie l'aller
+        duree_retour = vol.duree_aller_min
+        escales_retour = vol.escales_aller
+
+    return normaliser(vol.prix, vol.duree_aller_min, duree_retour, vol.escales_aller, escales_retour, heure_norm)
 
 
 def profil_depuis_preferences(
@@ -39,9 +51,15 @@ def profil_depuis_preferences(
     if budget_max is None and escales_max is None:
         return None
     v = list(moyenne)
-    v[0] = -1.0   # prix : le moins cher possible (le budget est un filtre)
-    v[1] = -1.0   # durée : la plus courte possible
-    v[2] = -1.0   # escales : le plus direct possible
+    if budget_max is not None:
+        v[I_PRIX] = -1.0    # prix : le moins cher possible (le budget est un filtre)
+    
+    v[I_DUREE_ALLER] = -1.0    # durée : la plus courte possible
+    v[I_DUREE_RETOUR] = -1.0   # durée : la plus courte possible
+    
+    if escales_max is not None:
+        v[I_ESCALES_ALLER] = -1.0   # escales : le plus direct possible
+        v[I_ESCALES_RETOUR] = -1.0   # escales : le plus direct possible
     return v
 
 class EmbeddingService:

@@ -29,7 +29,7 @@ class RecommandationDAO(RecommandationInterface):
                        1 / (1 + (v.embedding <-> %s::vector)) AS score
                 {JOINTURE}
                 WHERE {' AND '.join(conditions)}
-                ORDER BY v.embedding <-> %s::vector, v.id
+                ORDER BY v.embedding <-> %s::vector,v.prix, v.id
                 LIMIT %s OFFSET %s;
                 """,
                 parametres,
@@ -158,7 +158,8 @@ class RecommandationDAO(RecommandationInterface):
 
         def moyenne_ponderee(paires):
             total = sum(p for p, _ in paires)
-            return [sum(p * e[i] for p, e in paires) / total for i in range(4)]
+            dim = len(paires[0][1])
+            return [sum(p * e[i] for p, e in paires) / total for i in range(dim)]
 
         profil = moyenne_ponderee(positifs)
         if negatifs:

@@ -64,3 +64,9 @@ class CriteresRecherche:
             raise CriteresInvalides("Pagination invalide.")
         if not (0 <= self.tolerance_jours <= 14):
             raise CriteresInvalides("La tolérance doit être entre 0 et 14 jours.")
+        if self.budget is not None and self.budget < 0:
+            raise CriteresInvalides("Le budget ne peut pas être négatif.")
+        if self.escales_max is not None and self.escales_max < 0:
+            raise CriteresInvalides("Le nombre d'escales ne peut pas être négatif.")
+        if self.duree_max_min is not None and self.duree_max_min <= 0:
+            raise CriteresInvalides("La durée maximale doit être positive.")

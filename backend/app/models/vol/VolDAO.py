@@ -83,6 +83,16 @@ def construire_filtres(criteres: CriteresRecherche) -> tuple[list[str], list]:
     if criteres.compagnies:
         conditions.append("LOWER(v.compagnie_aller) = ANY(%s)")
         valeurs.append([c.casefold() for c in criteres.compagnies])
+    
+    if criteres.escales_max is not None:
+        conditions.append(
+            "GREATEST(v.escales_aller, COALESCE(v.escales_retour, 0)) <= %s")
+        valeurs.append(criteres.escales_max)
+
+    if criteres.duree_max_min is not None:
+        conditions.append(
+            "GREATEST(v.duree_aller_min, COALESCE(v.duree_retour_min, 0)) <= %s")
+        valeurs.append(criteres.duree_max_min)
 
     return conditions, valeurs
 

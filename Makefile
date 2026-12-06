@@ -1,5 +1,5 @@
 # Makefile — attention : les lignes de commande commencent par une TABULATION, pas des espaces
-.PHONY: build up init donnees logs down
+.PHONY: build up init donnees logs down delete_all db
 
 build:
 	docker compose build
