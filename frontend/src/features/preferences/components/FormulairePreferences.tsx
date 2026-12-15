@@ -124,7 +124,6 @@ async function utiliserPosition() {
 
         // 2. Rechercher l'aéroport le plus proche.
         const aeroport = await aeroportPlusProche(latitude, longitude);
-        // console.log("aeroport", aeroport);
         // 3. Remplir automatiquement le champ « Aéroport habituel ».
         modifier("aeroport", aeroport.code_iata);
         setLibelleAeroport(aeroport.libelle);

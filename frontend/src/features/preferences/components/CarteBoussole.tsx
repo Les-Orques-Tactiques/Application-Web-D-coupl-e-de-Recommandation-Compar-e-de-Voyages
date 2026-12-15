@@ -16,13 +16,13 @@ export function CarteBoussole({ preferences }: PropsCarteBoussole) {
   ];
 
   return (
-    <div className="rounded-3xl bg-profond p-8 text-white">
+    <div className="bg-profond p-8 text-white">
       <Compass aria-hidden="true" className="size-8 text-citron" />
-      <h2 className="mt-6 text-[26px] font-medium tracking-tight">Votre boussole de départ.</h2>
+      <h2 className="mt-6 text-[26px] font-semibold">Vos préférences de départ</h2>
       <dl className="mt-5 space-y-4">
         {lignes.map((ligne) => (
           <div key={ligne.titre}>
-            <dt className="text-[11px] uppercase tracking-[0.12em] text-white/60">{ligne.titre}</dt>
+            <dt className="text-[13px] font-medium text-white/80">{ligne.titre}</dt>
             <dd className="mt-1 text-base">{ligne.valeur}</dd>
           </div>
         ))}

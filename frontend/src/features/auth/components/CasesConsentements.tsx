@@ -1,4 +1,5 @@
 import type { ChangeEvent } from "react";
+import { Link } from "react-router-dom";
 import { CaseACocher } from "@/components/ui/CaseACocher";
 import type { Consentements } from "../utils/types";
 
@@ -28,7 +29,7 @@ export function CasesConsentements({ valeur, auChangement, erreurConditions }: P
     <fieldset className="space-y-3">
       <legend className="mb-3 text-[13px] font-semibold">Vos choix de confidentialité</legend>
       <CaseACocher checked={valeur.conditions} onChange={basculer("conditions")} erreur={erreurConditions}>
-        J’accepte les conditions d’utilisation et la politique de confidentialité. * Obligatoire pour créer le compte.
+        J’accepte les <Link to="/conditions" className="font-medium text-principal underline">conditions d’utilisation</Link> et la <Link to="/confidentialite" className="font-medium text-principal underline">politique de confidentialité</Link>. * Obligatoire pour créer le compte.
       </CaseACocher>
       <CaseACocher checked={valeur.personnalisation} onChange={basculer("personnalisation")}>
         J’autorise l’utilisation de mes actions (favoris, avis, clics de réservation) pour personnaliser mes

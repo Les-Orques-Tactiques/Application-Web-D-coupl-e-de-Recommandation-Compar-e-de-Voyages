@@ -5,6 +5,7 @@ import { RouteDejaOnboarde } from "@/features/auth/components/RouteDejaOnboarde"
 import { MiseEnPagePublique } from "@/layouts/MiseEnPagePublique";
 import { MiseEnPagePrivee } from "@/layouts/MiseEnPagePrivee";
 import PageAccueil from "@/features/accueil/pages/PageAccueil";
+import { PageInformations, PageIntrouvable } from "@/features/accueil/pages/PagesInformations";
 import PageActivation from "@/features/auth/pages/PageActivation";
 import PageConnexion from "@/features/auth/pages/PageConnexion";
 import PageInscription from "@/features/auth/pages/PageInscription";
@@ -50,6 +51,11 @@ export const routeur = createBrowserRouter([
       { path: "/activation", element: <PageActivation /> },
       { path: "/mot-de-passe-oublie", element: <PageMotDePasseOublie /> },
       { path: "/reinitialisation", element: <PageReinitialisation /> },
+      // Structures juridiques à compléter avant publication ; routes publiques accessibles depuis les formulaires.
+      { path: "/mentions-legales", element: <PageInformations chemin="/mentions-legales" /> },
+      { path: "/confidentialite", element: <PageInformations chemin="/confidentialite" /> },
+      { path: "/conditions", element: <PageInformations chemin="/conditions" /> },
+      { path: "/cookies", element: <PageInformations chemin="/cookies" /> },
 
       // ----- Page protégée, mais avec l'en-tête public -----
       {
@@ -62,9 +68,8 @@ export const routeur = createBrowserRouter([
         ],
       },
 
-      // "*" attrape toute adresse inconnue et renvoie vers l'accueil.
-      // "replace" remplace l'entrée de l'historique : le bouton Retour ne boucle pas.
-      { path: "*", element: <Navigate to="/" replace /> },
+      // Route inconnue : afficher une vraie page 404 plutôt que masquer l'erreur par une redirection.
+      { path: "*", element: <PageIntrouvable /> },
     ],
   },
 
@@ -89,6 +94,7 @@ export const routeur = createBrowserRouter([
               { path: "/comparateur", element: <PageComparateur /> },
               // 🆕 Repris de complete-front
               { path: "/mon-compte", element: <PageMonCompte /> },
+              { path: "*", element: <PageIntrouvable /> },
             ],
           },
         ],

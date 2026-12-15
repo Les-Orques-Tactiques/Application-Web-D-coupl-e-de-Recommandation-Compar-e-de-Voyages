@@ -3,10 +3,11 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Request
 
 from app.models.recherche.RechercheSchema import RechercheVolsIn
+from app.models.reservation.ReservationSchema import ReservationOut
 from app.models.utilisateur.Utilisateur import Utilisateur
 from app.models.vol.VolSchema import VolOut
 from app.utils.auth import get_current_utilisateur
-from app.utils.dependencies import recherche_service, vol_service
+from app.utils.dependencies import recherche_service, reservation_service, vol_service
 from app.utils.limiter import limiter
 
 
@@ -16,6 +17,7 @@ class VolController:
         self.router = APIRouter(prefix="/vols", tags=["Vols"])
         self.vol_service = vol_service
         self.recherche_service = recherche_service
+        self.reservation_service = reservation_service
         self._register_routes()
 
     def _register_routes(self):
@@ -47,13 +49,26 @@ class VolController:
         ):
             return self.vol_service.lire(vol_id).to_public_dict()
 
+        # Appelée au clic sur « Réserver ». Limite basse : chaque appel peut coûter une
+        # requête au fournisseur. VolIntrouvableError et LienReservationIndisponibleError
+        # (404), ServiceExterneError (502) sont traitées par les handlers globaux.
+        @limiter.limit("20/minute")
+        def obtenir_reservation(
+            request: Request,
+            vol_id: UUID,
+            utilisateur: Utilisateur = Depends(get_current_utilisateur),
+        ):
+            return self.reservation_service.obtenir_liens(utilisateur.id, vol_id)
+
         self.router.add_api_route("/recherche", rechercher_vols, methods=["POST"],
-                                  response_model=list[VolOut])
+            response_model=list[VolOut])
         # AVANT "/{vol_id}" : sinon FastAPI prendrait "compagnies" pour un id
         self.router.add_api_route("/compagnies", lister_compagnies, methods=["GET"],
-                                  response_model=list[str])
+            response_model=list[str])
         self.router.add_api_route("/{vol_id}", lire_vol, methods=["GET"],
-                                  response_model=VolOut)
+            response_model=VolOut)
+        self.router.add_api_route("/{vol_id}/reservation", obtenir_reservation, methods=["POST"],
+            response_model=ReservationOut)
 
 
 ctrl = VolController()

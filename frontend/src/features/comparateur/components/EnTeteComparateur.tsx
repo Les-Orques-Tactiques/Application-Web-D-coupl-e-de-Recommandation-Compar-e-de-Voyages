@@ -5,14 +5,11 @@ export function EnTeteComparateur() {
     return (
         <header className="space-y-5">
             <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-principal">
-                    Le laboratoire Orca
-                </p>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h1 className="text-3xl font-semibold tracking-tight text-encre sm:text-4xl">
-                        Trois approches. Un même horizon.
+                    <h1 className="text-3xl font-semibold text-encre sm:text-4xl">
+                        Comparer les classements de vols
                     </h1>
-                    <span className="rounded-full bg-citron px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-profond">
+                    <span className="rounded-md bg-citron px-3 py-1 text-[12px] font-semibold text-profond">
                         Données de démonstration
                     </span>
                 </div>

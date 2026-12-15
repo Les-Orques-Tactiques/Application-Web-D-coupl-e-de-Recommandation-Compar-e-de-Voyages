@@ -37,3 +37,8 @@ class VolInterface(ABC):
     @abstractmethod
     def lister_compagnies(self) -> list[str]:
         """Noms des compagnies présentes dans les vols (aller et retour), sans doublon, triés."""
+
+    @abstractmethod
+    def supprimer_passes(self) -> int:
+        """Supprime les vols dont la date de départ est avant aujourd'hui, avec tout ce
+        qui en dépend (ON DELETE CASCADE). Renvoie le nombre de vols supprimés."""

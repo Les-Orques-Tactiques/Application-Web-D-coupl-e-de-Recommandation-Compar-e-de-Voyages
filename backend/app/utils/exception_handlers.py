@@ -9,6 +9,7 @@ from app.utils.exceptions import (
     IdentifiantsInvalidesError,
     JetonExpireError,
     RessourceIntrouvableError,
+    ServiceExterneError,
     ValidationError,
 )
 
@@ -20,7 +21,8 @@ def enregistrer_handlers(app: FastAPI) -> None:
     ConsentementRequisError -> ValidationError, EmailDejaUtiliseError -> ConflitError,
     OnboardingDejaTermineError -> ConflitError,
     UtilisateurIntrouvableError, PaysIntrouvableError, AeroportIntrouvableError,
-    VolIntrouvableError, RechercheIntrouvableError -> RessourceIntrouvableError.
+    VolIntrouvableError, RechercheIntrouvableError,
+    LienReservationIndisponibleError -> RessourceIntrouvableError.
     """
 
     @app.exception_handler(ValidationError)
@@ -47,5 +49,13 @@ def enregistrer_handlers(app: FastAPI) -> None:
     async def _jeton_expire(request: Request, exc: JetonExpireError):
         # La page « lien expiré » (maquette 08) propose d'en demander un nouveau
         return JSONResponse(status_code=410, content={"detail": str(exc)})
+
+    @app.exception_handler(ServiceExterneError)
+    async def _service_externe(request: Request, exc: ServiceExterneError):
+        # Le détail technique reste dans les logs : le client reçoit un message neutre
+        return JSONResponse(
+            status_code=502,
+            content={"detail": "Le service de réservation est momentanément indisponible. Réessayez plus tard."},
+        )
 
     app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)

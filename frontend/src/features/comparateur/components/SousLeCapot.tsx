@@ -38,7 +38,6 @@ export function SousLeCapot() {
                         Application découplée · Docker Compose · Git sémantique v0.1.0
                     </p>
                 </div>
-                <p className="text-xs font-bold text-principal">SAÉ BUT3 5.Real.01 · Maquette interactive de démonstration</p>
             </div>
         </div>
     );

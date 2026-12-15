@@ -79,3 +79,18 @@ recherche_service = RechercheService(
     recommandation_service=recommandation_service,
 )
 embedding_service = EmbeddingService(vol_dao=vol_dao)
+
+# ----------------------------------------------------------------------------
+# Réservation : liens vers la compagnie ou l'agence, demandés à Ignav au clic
+# sur « Réserver » puis gardés en base (vols.liens_reservation).
+# ----------------------------------------------------------------------------
+from app.models.reservation.ReservationDAO import ReservationDAO  # noqa: E402
+from app.services.ReservationService import ReservationService  # noqa: E402
+from service_externe.api.ignav_client import IgnavClient  # noqa: E402
+
+reservation_dao = ReservationDAO()
+reservation_service = ReservationService(
+    reservation_dao=reservation_dao,
+    fournisseur=IgnavClient(),
+    utilisateur_dao=utilisateur_dao,
+)

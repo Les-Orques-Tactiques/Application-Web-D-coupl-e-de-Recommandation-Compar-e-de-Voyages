@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { classeBouton } from "@/components/ui/Bouton";
-import { SurTitre } from "@/components/ui/SurTitre";
 import { useAuth } from "@/features/auth/";
 
 /**
@@ -59,25 +58,21 @@ const ATOUTS: Atout[] = [
 ];
 
 interface Etape {
-    numero: string;
     titre: string;
     texte: string;
 }
 
 const ETAPES: Etape[] = [
     {
-        numero: "01",
-        titre: "Posez vos envies.",
+        titre: "Précisez votre trajet",
         texte: "Un départ, une destination, quelques dates. Ajoutez vos préférences si vous le souhaitez.",
     },
     {
-        numero: "02",
-        titre: "Comprenez les choix.",
+        titre: "Comparez les vols",
         texte: "Chaque vol est accompagné de ses raisons : prix, durée, escales et préférences.",
     },
     {
-        numero: "03",
-        titre: "Choisissez librement.",
+        titre: "Gardez vos favoris",
         texte: "Gardez vos favoris, comparez, puis réservez sur le site de votre choix.",
     },
 ];
@@ -153,7 +148,7 @@ export default function PageAccueil() {
     // Déjà connecté : même logique que FormulaireConnexion (onboarding d'abord si besoin).
     // Ce retour anticipé est placé APRÈS tous les hooks (règle des hooks de React).
     if (!chargement && utilisateur) {
-        return <Navigate to={utilisateur.onboarding_termine ? "/explorer" : "/bienvenue"} replace />;
+        return <Navigate to={utilisateur.onboarding_termine ? "/explorer" : "/onboarding"} replace />;
     }
 
     return (
@@ -161,13 +156,8 @@ export default function PageAccueil() {
             {/* ----- Héros ----- */}
             <section className={`${conteneur} grid items-center gap-12 py-12 lg:grid-cols-[1fr_1.1fr] lg:py-16`}>
                 <div>
-                    <span className="inline-block rounded-full bg-menthe px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-principal">
-                        Le bon vol, pour vous
-                    </span>
-                    <h1 className="mt-6 text-[44px] font-normal leading-[1.05] tracking-tight sm:text-[56px]">
-                        Moins de recherche.
-                        <br />
-                        Plus <span className="text-principal">d’horizons.</span>
+                    <h1 className="text-[36px] font-semibold leading-tight sm:text-[46px]">
+                        Trouvez un vol adapté à votre trajet
                     </h1>
                     <p className="mt-5 max-w-md text-[15px] leading-relaxed text-attenue">
                         Des vols recommandés selon vos envies, votre budget et ce qui compte vraiment pour vous.
@@ -184,25 +174,28 @@ export default function PageAccueil() {
                         </Link>
                     </div>
 
-                    <p className="mt-5 flex items-center gap-2 text-[12px] text-attenue">
+                    <p className="mt-5 flex flex-wrap items-center gap-2 text-[12px] text-attenue">
                         <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-principal" />
                         Compte gratuit · vos préférences restent facultatives
                     </p>
                 </div>
 
                 {/* Carte visuelle : bg-menthe s'affiche si l'image ne charge pas */}
-                <figure className="relative overflow-hidden rounded-3xl bg-menthe">
+                <figure className="overflow-hidden bg-menthe">
                     <img
                         src="/images/pageAccueil/accueil-lisbonne.jpg"
                         alt="Vue sur les toits de Lisbonne et le Tage"
+                        width={1400}
+                        height={931}
+                        fetchPriority="high"
                         className="aspect-[5/4] w-full object-cover"
                     />
-                    <figcaption className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 rounded-2xl bg-white/95 p-4 shadow-lg sm:inset-x-6 sm:bottom-6 sm:p-5">
+                    <figcaption className="flex flex-wrap items-end justify-between gap-3 bg-white p-5 sm:gap-4 sm:p-6">
                         <div>
-                            <span className="rounded-full bg-citron px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-encre">
+                            <span className="inline-block rounded-md bg-citron px-2.5 py-1 text-[11px] font-semibold text-encre">
                                 Ça vous ressemble
                             </span>
-                            <p className="mt-2 text-lg font-semibold tracking-tight text-encre">
+                            <p className="mt-2 text-lg font-semibold text-encre">
                                 Un peu plus près de Lisbonne.
                             </p>
                             <p className="text-[12px] text-attenue">Paris CDG → Lisbonne · direct · 2 h 35</p>
@@ -216,7 +209,7 @@ export default function PageAccueil() {
             </section>
 
             {/* ----- Bande des atouts ----- */}
-            <section aria-label="Nos atouts" className="border-y border-trait bg-white">
+            <section aria-label="Nos atouts" className="bg-white">
                 <ul className={`${conteneur} grid gap-6 py-6 sm:grid-cols-3`}>
                     {ATOUTS.map(({ Icone, titre, texte }) => (
                         <li key={titre} className="flex items-start gap-3">
@@ -234,15 +227,13 @@ export default function PageAccueil() {
 
             {/* ----- Notre approche (lien "Notre approche" de l'en-tête) ----- */}
             <section id="approche" className={`${conteneur} scroll-mt-6 py-16`}>
-                <SurTitre>Simple, du départ au retour</SurTitre>
-                <h2 className="mt-3 text-[32px] font-normal leading-tight tracking-tight">
-                    Votre prochain vol, en trois temps.
+                <h2 className="text-[32px] font-semibold leading-tight">
+                    Comment ça marche
                 </h2>
                 <ol className="mt-10 grid gap-8 md:grid-cols-3">
                     {ETAPES.map((etape) => (
-                        <li key={etape.numero} className="border-t border-trait pt-5">
-                            <p className="text-[12px] font-bold text-principal">{etape.numero} /</p>
-                            <h3 className="mt-2 text-xl font-semibold tracking-tight text-encre">{etape.titre}</h3>
+                        <li key={etape.titre} className="pt-5">
+                            <h3 className="text-xl font-semibold text-encre">{etape.titre}</h3>
                             <p className="mt-2 text-[14px] leading-relaxed text-attenue">{etape.texte}</p>
                         </li>
                     ))}
@@ -253,9 +244,8 @@ export default function PageAccueil() {
             <section id="inspirations" className={`${conteneur} scroll-mt-6 pb-16`}>
                 <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <SurTitre>L’envie du moment</SurTitre>
-                        <h2 className="mt-3 text-[32px] font-normal leading-tight tracking-tight">
-                            Trois envies de prendre l’air.
+                        <h2 className="text-[32px] font-semibold leading-tight">
+                            Exemples de destinations
                         </h2>
                     </div>
                     <p className="text-[12px] text-attenue">Au départ de Paris · exemples de démonstration</p>
@@ -264,17 +254,20 @@ export default function PageAccueil() {
                 <ul className="mt-8 grid gap-6 md:grid-cols-3">
                     {INSPIRATIONS.map((inspiration) => (
                         <li key={inspiration.ville}>
-                            <article className="h-full overflow-hidden rounded-2xl border border-trait bg-white">
+                            <article className="h-full overflow-hidden bg-white">
                                 <div className="bg-menthe">
                                     <img
                                         src={inspiration.image}
                                         alt={inspiration.description}
                                         loading="lazy"
+                                        decoding="async"
+                                        width={800}
+                                        height={533}
                                         className="aspect-[4/3] w-full object-cover"
                                     />
                                 </div>
                                 <div className="p-5">
-                                    <span className="rounded-full bg-menthe px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-principal">
+                                    <span className="inline-block rounded-md bg-menthe px-2.5 py-1 text-[11px] font-semibold text-principal">
                                         {inspiration.etiquette}
                                     </span>
                                     <div className="mt-3 flex items-baseline justify-between gap-3">
@@ -285,7 +278,7 @@ export default function PageAccueil() {
                                         <MapPin aria-hidden="true" className="size-3.5" />
                                         {inspiration.pays} · aller-retour
                                     </p>
-                                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-trait pt-4">
+                                    <div className="mt-4 flex items-center justify-between gap-3 pt-2">
                                         <p className="text-[12px] text-attenue">{inspiration.trajet}</p>
                                         {/* Explorer est réservé aux comptes : on propose l'inscription */}
                                         <Link
@@ -311,11 +304,8 @@ export default function PageAccueil() {
             <section id="donnees" className="scroll-mt-6 bg-menthe">
                 <div className={`${conteneur} grid gap-10 py-14 lg:grid-cols-2 lg:items-center`}>
                     <div>
-                        <SurTitre>Vos données ne prennent pas la place</SurTitre>
-                        <h2 className="mt-3 text-[32px] font-semibold leading-tight tracking-tight text-encre">
-                            La personnalisation est un choix.
-                            <br />
-                            Pas une obligation.
+                        <h2 className="text-[32px] font-semibold leading-tight text-encre">
+                            Choisissez quelles données utiliser
                         </h2>
                     </div>
                     <div>
@@ -336,13 +326,13 @@ export default function PageAccueil() {
 
             {/* ----- Appel final ----- */}
             <section className={`${conteneur} py-16`}>
-                <div className="flex flex-col gap-6 rounded-3xl bg-profond p-8 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-col gap-6 bg-profond p-8 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-[28px] font-semibold leading-tight tracking-tight">
-                            Votre horizon mérite le bon vol.
+                        <h2 className="text-[28px] font-semibold leading-tight">
+                            Comparez avant de réserver
                         </h2>
                         <p className="mt-2 text-[15px] text-white/80">
-                            Créez votre compte en deux minutes, puis laissez-vous guider.
+                            Créez un compte pour enregistrer vos favoris et comparer les vols.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">

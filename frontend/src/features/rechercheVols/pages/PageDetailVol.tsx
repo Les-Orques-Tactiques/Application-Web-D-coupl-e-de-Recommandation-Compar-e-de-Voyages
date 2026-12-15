@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-    ArrowLeft, Check, ExternalLink, Heart, MousePointerClick, Plane, Sparkles, ThumbsDown, ThumbsUp,
+    ArrowLeft, Check, Heart, MousePointerClick, Plane, Sparkles, ThumbsDown, ThumbsUp,
 } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { definirFavori } from "@/features/explorer/services/explorationApi";
@@ -11,6 +11,7 @@ import {
     raisonsRecommandation, villeCourte, type EtatDetailVol,
 } from "../utils/detailVol";
 import type { Vol } from "../utils/types";
+import { BoutonReservation } from "../components/BoutonReservation";
 
 /**
  * État reçu par la page : celui de PageResultats, plus une devise facultative.
@@ -170,15 +171,9 @@ export default function PageDetailVol() {
                             </div>
                         </dl>
 
-                        {/* L'API ne fournit pas encore de lien de réservation : bouton désactivé */}
-                        <button
-                            type="button"
-                            disabled
-                            className="mt-5 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-citron px-4 py-3 text-sm font-medium text-profond opacity-70"
-                        >
-                            Réserver chez {vol.compagnie}
-                            <ExternalLink className="size-4" aria-hidden="true" />
-                        </button>
+                        {/* Au clic : le backend renvoie le lien de la compagnie ou de l'agence
+                           (lu en base s'il y est déjà, sinon demandé à Ignav puis enregistré) */}
+                        <BoutonReservation volId={vol.id} />
                         <p className="mt-4 text-[11px] leading-relaxed text-white/70">
                             La réservation et le paiement se font uniquement sur le site de la compagnie.
                             Aucune réservation sur Orca Flight.

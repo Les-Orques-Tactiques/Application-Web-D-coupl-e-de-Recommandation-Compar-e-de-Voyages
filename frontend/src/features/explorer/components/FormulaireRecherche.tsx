@@ -31,7 +31,7 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
   }
 
   return (
-    <form onSubmit={soumettre} className="mt-7 rounded-2xl border border-trait bg-white p-6">
+    <form onSubmit={soumettre} className="mt-6 bg-white p-5 sm:p-8">
       {/* Type de voyage */}
       <div role="group" aria-label="Type de voyage" className="flex gap-2">
         <BoutonTypeVoyage actif={criteres.aller_retour} onClick={() => modifier("aller_retour", true)}>
@@ -58,8 +58,8 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
         />
       </div>
 
-      {/* Dates, passagers, budget : 2 colonnes sur mobile, 4 sur grand écran */}
-      <div className="mt-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+      {/* Une colonne sur petit mobile pour préserver les libellés et les champs date. */}
+      <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <ChampRecherche libelle="Date de départ" icone={Calendar}>
           <input
             type="date"
@@ -146,7 +146,7 @@ function BoutonTypeVoyage({ actif, onClick, children }: { actif: boolean; onClic
       type="button"
       aria-pressed={actif}
       onClick={onClick}
-      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${actif ? "bg-profond text-white" : "bg-menthe text-encre"}`}
+      className={`rounded-md px-4 py-2 text-[13px] font-semibold ${actif ? "bg-profond text-white" : "bg-menthe text-encre"}`}
     >
       {children}
     </button>

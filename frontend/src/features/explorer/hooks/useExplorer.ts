@@ -4,6 +4,7 @@ import {
   definirFavori,
   lireFavoris,
   lireHistorique,
+  supprimerRecherche,
   rechercherVols,
   type RechercheHistorique,
   type RechercheVols,
@@ -50,6 +51,7 @@ export function useExplorer() {
   const [rechercheEnCours, setRechercheEnCours] = useState(false);
   const [aRecherche, setARecherche] = useState(false);
   const [favorisEnCours, setFavorisEnCours] = useState<Set<string>>(new Set());
+  const [suppressionEnCours, setSuppressionEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [recommandations, setRecommandations] = useState<Vol[]>([]);
   const [chargementRecommandations, setChargementRecommandations] = useState(true);
@@ -150,6 +152,26 @@ export function useExplorer() {
     }
   }
 
+  // Un seul appel à la fois : la sélection reste stable pendant la suppression.
+  // Les succès sont retirés même si une autre suppression échoue.
+  async function supprimerRecherches(ids: string[]): Promise<string[]> {
+    if (suppressionEnCours || ids.length === 0) return [];
+    setSuppressionEnCours(true);
+    setErreur(null);
+    const resultats = await Promise.allSettled(ids.map(id => supprimerRecherche(id)));
+    const supprimees = ids.filter((_, index) => resultats[index].status === "fulfilled");
+    const erreurs = resultats.filter((resultat): resultat is PromiseRejectedResult => resultat.status === "rejected");
+    if (supprimees.length > 0) {
+      const ensemble = new Set(supprimees);
+      setHistorique(liste => liste.filter(recherche => !ensemble.has(recherche.id)));
+    }
+    if (erreurs.length > 0) {
+      setErreur(`Impossible de supprimer ${erreurs.length} recherche(s) : ${messageErreur(erreurs[0].reason)}`);
+    }
+    setSuppressionEnCours(false);
+    return supprimees;
+  }
+
   return {
     vols,
     favoris,
@@ -159,6 +181,8 @@ export function useExplorer() {
     rechercheEnCours,
     aRecherche,
     favorisEnCours,
+    suppressionEnCours,
+    supprimerRecherches,
     erreur,
     rechercher,
     basculerFavori,
