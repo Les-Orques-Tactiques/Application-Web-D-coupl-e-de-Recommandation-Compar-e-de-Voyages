@@ -1,23 +1,23 @@
 /** Grand bandeau d'accueil : texte à gauche, photo de Lisbonne à droite (sur ordinateur). */
 export function BandeauExplorer({ prenom }: { prenom?: string }) {
   return (
-    <section className="grid overflow-hidden rounded-3xl bg-profond text-white md:grid-cols-[62%_38%]">
-      <div className="p-8">
-        <span className="inline-block rounded-full bg-citron px-2.5 py-1 text-[10px] font-bold tracking-wide text-profond">
-          VOTRE HORIZON, VOTRE RYTHME
-        </span>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight lg:text-[37px] lg:leading-tight">
-          Bonjour {prenom ?? "voyageur"}, où s’envole-t-on ?
+    <section className="grid overflow-hidden bg-profond text-white md:grid-cols-[58%_42%]">
+      <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:py-14">
+        <h1 className="max-w-xl text-[30px] font-semibold leading-tight sm:text-[38px]">
+          Bonjour {prenom ?? "voyageur"}, où souhaitez-vous partir ?
         </h1>
-        <p className="mt-3 text-[15px] text-white/70">
-          On garde le cap sur vos envies. À vous de choisir la destination.
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
+          Saisissez votre trajet et comparez les vols disponibles.
         </p>
       </div>
-      {/* bg-[url(...)] : valeur « arbitraire » Tailwind ; l'image est dans public/images/ */}
-      <div
-        role="img"
-        aria-label="Vue de Lisbonne et du Tage au coucher du soleil"
-        className="min-h-48 bg-[url('/images/lisbonne.jpg')] bg-cover bg-center"
+      <img
+        src="/images/lisbonne.jpg"
+        alt="Lisbonne et le Tage au coucher du soleil"
+        loading="lazy"
+        decoding="async"
+        width={1920}
+        height={1080}
+        className="max-h-72 w-full object-cover md:max-h-none md:h-full"
       />
     </section>
   );

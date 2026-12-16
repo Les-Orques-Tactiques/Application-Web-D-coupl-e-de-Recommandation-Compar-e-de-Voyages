@@ -114,3 +114,16 @@ class RechercheIntrouvableError(RessourceIntrouvableError):
     """Recherche inconnue ou appartenant à un autre utilisateur (même réponse). (404)"""
     def __init__(self, message: str = "Recherche introuvable."):
         super().__init__(message)
+
+# ----------------------------------------------------------------------------
+# Domaine : réservation
+# ----------------------------------------------------------------------------
+class LienReservationIndisponibleError(RessourceIntrouvableError):
+    """Aucun lien de réservation exploitable pour ce vol. (404)"""
+    def __init__(self, message: str = "Aucun lien de réservation n'est disponible pour ce vol."):
+        super().__init__(message)
+
+
+class ServiceExterneError(Exception):
+    """Un service tiers (Ignav) est en panne, injoignable ou mal configuré. (502)"""
+    pass

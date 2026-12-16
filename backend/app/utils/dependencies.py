@@ -30,6 +30,11 @@ from app.services.EmbeddingService import EmbeddingService
 
 from app.models.interaction.InteractionDAO import InteractionDAO
 from app.services.InteractionService import InteractionService
+
+from app.models.reservation.ReservationDAO import ReservationDAO  # noqa: E402
+from app.services.ReservationService import ReservationService  # noqa: E402
+from service_externe.api.ignav_client import IgnavClient  # noqa: E402
+
 # ----------------------------------------------------------------------------
 # DAO : une instance chacun, sans état (chaque appel passe par le pool de
 # connexions), donc sans risque à partager. Le pool doit être initialisé
@@ -85,3 +90,15 @@ recherche_service = RechercheService(
 )
 embedding_service = EmbeddingService(vol_dao=vol_dao)
 interaction_service = InteractionService(interaction_dao, utilisateur_dao)
+
+# ----------------------------------------------------------------------------
+# Réservation : liens vers la compagnie ou l'agence, demandés à Ignav au clic
+# sur « Réserver » puis gardés en base (vols.liens_reservation).
+# ----------------------------------------------------------------------------
+
+reservation_dao = ReservationDAO()
+reservation_service = ReservationService(
+    reservation_dao=reservation_dao,
+    fournisseur=IgnavClient(),
+    utilisateur_dao=utilisateur_dao,
+)

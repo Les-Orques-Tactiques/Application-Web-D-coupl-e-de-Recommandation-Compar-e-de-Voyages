@@ -62,6 +62,27 @@ export const rechercherVols = (criteres: RechercheVols) =>
 
 export const lireVol = (volId: string) => appelerApi<Vol>(`/api/vols/${volId}`);
 
+// --- Réservation --------------------------------------------------------
+// ReservationOut. Le backend ne renvoie que des URL http(s).
+export interface LienReservation {
+  url: string;
+  fournisseur: string;     // nom du vendeur (compagnie ou agence), sinon son domaine
+}
+
+export interface Reservation {
+  vol_id: string;
+  liens: LienReservation[];
+  obtenus_le: string | null;      // ISO 8601
+}
+
+/**
+ * Demande les liens de réservation d'un vol (POST, avec CSRF : c'est un appel d'écriture).
+ * Erreurs : 404 (vol parti ou aucun lien disponible), 502 (service tiers indisponible),
+ * 429 (20 par minute).
+ */
+export const obtenirLiensReservation = (volId: string) =>
+  appelerApi<Reservation>(`/api/vols/${volId}/reservation`, { methode: "POST" });
+
 // --- Historique ---------------------------------------------------------
 
 export const lireHistorique = (limite = 20, decalage = 0) =>

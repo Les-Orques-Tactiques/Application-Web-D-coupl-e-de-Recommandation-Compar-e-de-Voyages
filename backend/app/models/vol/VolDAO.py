@@ -172,3 +172,14 @@ class VolDAO(VolInterface):
                 """
             )
             return [row["compagnie"] for row in cursor.fetchall()]
+
+    # --- Nettoyage ---------------------------------------------------------
+
+    def supprimer_passes(self) -> int:
+        """Supprime les vols dont la date de départ est antérieure à aujourd'hui
+        (CURRENT_DATE, la session étant en UTC). Les segments, favoris, interactions,
+        résultats de recommandation et similarités liés partent en ON DELETE CASCADE.
+        Renvoie le nombre de vols supprimés."""
+        with get_db_cursor(commit=True) as cursor:
+            cursor.execute("DELETE FROM vols WHERE date_depart < CURRENT_DATE;")
+            return cursor.rowcount

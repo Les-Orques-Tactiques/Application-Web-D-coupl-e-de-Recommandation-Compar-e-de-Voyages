@@ -97,11 +97,12 @@ export function MiseEnPagePublique() {
         <div className={`${conteneur} flex flex-col gap-2 py-5 md:flex-row md:items-center md:justify-between`}>
           <p>Les Orques tactiques · SAÉ BUT3 5.Real.01 · v0.1.0</p>
           <p>Aucune réservation sur Orca Flight</p>
-          <p className="flex gap-3 font-medium text-principal">
+          <nav aria-label="Informations légales" className="flex flex-wrap gap-x-3 gap-y-2 font-medium text-principal">
+            <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/confidentialite">Confidentialité</Link>
-            <span aria-hidden="true" className="text-attenue">·</span>
             <Link to="/conditions">Conditions d’utilisation</Link>
-          </p>
+            <Link to="/cookies">Cookies</Link>
+          </nav>
         </div>
       </footer>
     </div>
