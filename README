@@ -12,7 +12,7 @@ L'application ne vend pas de billets : elle redirige vers le site de la compagni
 
 ### Les deux approches comparées
 
-- **Approche A, basée sur le contenu** : chaque itinéraire est représenté par un embedding (prix, durée, escales, compagnie) ; le classement repose sur la similarité cosinus avec le profil de l'utilisateur.
+- **Approche A, basée sur le contenu** : chaque itinéraire est représenté par un embedding (prix, durée, escales, compagnie) ; le classement repose sur la distance euclidienne (L2, opérateur `<->` de pgvector) au profil de l'utilisateur, convertie en score `1 / (1 + distance)` compris dans ]0, 1].
 - **Approche B, filtrage collaboratif** : kNN appliqué à l'historique global des interactions.
 - Les deux sont combinées dans un score unique, dont la part de B augmente avec le nombre d'interactions.
 

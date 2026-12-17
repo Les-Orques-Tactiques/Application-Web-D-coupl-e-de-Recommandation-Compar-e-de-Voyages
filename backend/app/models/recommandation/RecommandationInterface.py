@@ -15,7 +15,8 @@ class RecommandationInterface(ABC):
     def classer_par_similarite(
         self, criteres: CriteresRecherche, embedding: list[float]
     ) -> list[Recommandation]:
-        """Vols filtrés par les critères, classés par similarité cosinus avec
+        """Vols filtrés par les critères, classés par distance euclidienne (L2,
+        score = 1 / (1 + distance), dans ]0, 1]) à
         `embedding` (approche A), du plus proche au plus éloigné. Ignore les vols
         sans embedding. Les rangs commencent à 1 ; l'explication est vide."""
 
