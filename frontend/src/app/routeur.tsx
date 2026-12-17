@@ -86,7 +86,7 @@ export const routeur = createBrowserRouter([
               { path: "/favoris", element: <PageFavoris /> },
               // Résultats : les critères arrivent dans l'URL (?origine=…&destination=…)
               { path: "/resultats", element: <PageResultats /> },
-              // Détail d'un vol : ":id" est un paramètre (lu avec useParams si besoin)
+                     // Détail d'un vol : ":id" est un paramètre (lu avec useParams si besoin)
               { path: "/vol/:id", element: <PageDetailVol /> },
               { path: "/comparateur", element: <PageComparateur /> },
               // 🆕 Repris de complete-front
