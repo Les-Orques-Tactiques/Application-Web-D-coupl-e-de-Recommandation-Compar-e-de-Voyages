@@ -19,10 +19,11 @@ class RecommandationController:
         def accueil(
             request: Request,
             limite: int = Query(6, ge=1, le=12),
+            aller_retour: bool = Query(True),
             utilisateur: Utilisateur = Depends(get_current_utilisateur),
         ):
             recommandations = recommandation_service.recommander_accueil(
-                utilisateur.id, limite
+                utilisateur.id, limite, aller_retour
             )
             return [r.to_public_dict() for r in recommandations]
 

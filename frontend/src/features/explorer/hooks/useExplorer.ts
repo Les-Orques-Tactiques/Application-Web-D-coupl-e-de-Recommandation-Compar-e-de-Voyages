@@ -11,6 +11,10 @@ import {
   type Vol,
 } from "../services/explorationApi";
 import { messageErreur } from "../utils/formatage";
+import { ecrireCache, lireCache } from "../utils/cacheRecommandations";
+
+// Jamais d'attente sans fin sur la sélection de départ
+const DELAI_RECOMMANDATIONS_MS = 15_000;
 
 /**
  * Critères tels que le formulaire les manipule (modèle d'UI).
@@ -42,7 +46,12 @@ export function versRequeteApi(c: CriteresRecherche): RechercheVols {
   };
 }
 
-export function useExplorer() {
+/**
+ * @param allerRetour type de trajet des recommandations (true par défaut) :
+ * la sélection est rechargée quand il change.
+ * @param utilisateurId compte connecté : clé du cache (vols affichés tout de suite au retour).
+ */
+export function useExplorer(allerRetour: boolean = true, utilisateurId?: string) {
   const [vols, setVols] = useState<Vol[]>([]);
   const [favoris, setFavoris] = useState<Vol[]>([]);
   const [historique, setHistorique] = useState<RechercheHistorique[]>([]);
@@ -53,8 +62,8 @@ export function useExplorer() {
   const [favorisEnCours, setFavorisEnCours] = useState<Set<string>>(new Set());
   const [suppressionEnCours, setSuppressionEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [recommandations, setRecommandations] = useState<Vol[]>([]);
-  const [chargementRecommandations, setChargementRecommandations] = useState(true);
+  const [recommandations, setRecommandations] = useState<Vol[]>(() => lireCache(utilisateurId, allerRetour) ?? []);
+  const [chargementRecommandations, setChargementRecommandations] = useState(() => lireCache(utilisateurId, allerRetour) === null);
   const [erreurRecommandations, setErreurRecommandations] = useState<string | null>(null);
 
 
@@ -94,24 +103,40 @@ export function useExplorer() {
 
   useEffect(() => {
     let actif = true;
+    const controleur = new AbortController();
+    const minuteur = window.setTimeout(() => controleur.abort(), DELAI_RECOMMANDATIONS_MS);
 
-    lireRecommandations()
+    // Vols déjà connus pour ce type de trajet : affichés tout de suite, puis remplacés
+    // par la réponse du serveur (sans vider la liste pendant le chargement).
+    const enCache = lireCache(utilisateurId, allerRetour);
+    setRecommandations(enCache ?? []);
+    setErreurRecommandations(null);
+    setChargementRecommandations(enCache === null);
+
+    lireRecommandations(allerRetour, controleur.signal)
       .then((liste) => {
+        ecrireCache(utilisateurId, allerRetour, liste);
         if (actif) setRecommandations(liste);
       })
       .catch((e: unknown) => {
-        if (actif) {
-          setErreurRecommandations(
-            `Impossible de charger les recommandations : ${messageErreur(e)}`,
-          );
-        }
+        // Des vols sont déjà affichés : un échec du rafraîchissement ne les remplace pas par une erreur
+        if (!actif || enCache !== null) return;
+        const delaiDepasse = e instanceof DOMException && e.name === "AbortError";
+        setErreurRecommandations(
+          `Impossible de charger les recommandations : ${delaiDepasse ? "le serveur met trop de temps à répondre." : messageErreur(e)}`,
+        );
       })
       .finally(() => {
+        window.clearTimeout(minuteur);
         if (actif) setChargementRecommandations(false);
       });
 
-    return () => { actif = false; };
-  }, []);
+    return () => {
+      actif = false;
+      window.clearTimeout(minuteur);
+      controleur.abort();
+    };
+  }, [allerRetour, utilisateurId]);
 
 
   async function rechercher(criteres: CriteresRecherche) {

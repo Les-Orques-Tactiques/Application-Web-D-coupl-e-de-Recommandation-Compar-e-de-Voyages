@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexte/useAuth";
+import { EcranChargement } from "@/components/ui/EcranChargement";
 
 export function RouteProtegee() {
   const { utilisateur, chargement } = useAuth();
@@ -8,7 +9,7 @@ export function RouteProtegee() {
   // Indispensable : sans cette attente, rafraîchir la page (F5) renverrait
   // vers /connexion avant que /moi ait répondu
   if (chargement) {
-    return <p className="p-8 text-center text-attenue">Chargement…</p>;
+    return <EcranChargement />;
   }
 
   if (!utilisateur) {

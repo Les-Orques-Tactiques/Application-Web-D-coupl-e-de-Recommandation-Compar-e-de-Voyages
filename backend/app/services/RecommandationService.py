@@ -32,12 +32,13 @@ class RecommandationService:
         return c["valeur"]
     
     def recommander_accueil(
-        self, utilisateur_id: UUID, limite: int = 6
+        self, utilisateur_id: UUID, limite: int = 6, aller_retour: bool = True
     ) -> list[Recommandation]:
         preferences = self.preference_service.lire(utilisateur_id)
         candidats = self.recommandation_dao.lister_candidats_accueil(
             preferences.aeroport_habituel,
             DEVISE_BUDGET,
+            aller_retour,
         )
 
         classement = []

@@ -13,6 +13,7 @@ import {
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { classeBouton } from "@/components/ui/Bouton";
 import { useAuth } from "@/features/auth/";
+import { EcranChargement } from "@/components/ui/EcranChargement";
 import { conteneur } from "@/components/ui/Conteneur"; // NOUVEAU : classe commune pour centrer le contenu et limiter sa largeur
 
 /**
@@ -144,6 +145,10 @@ export default function PageAccueil() {
         if (!emplacement.hash) return;
         document.getElementById(emplacement.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
     }, [emplacement.hash, emplacement.key]);
+
+    // Le serveur n'a pas encore dit si la personne est connectée : on attend, au lieu d'afficher
+    // l'accueil puis de rediriger (la page restait visible quelques secondes avant le retour au menu).
+    if (chargement) return <EcranChargement />;
 
     // Déjà connecté : même logique que FormulaireConnexion (onboarding d'abord si besoin).
     // Ce retour anticipé est placé APRÈS tous les hooks (règle des hooks de React).

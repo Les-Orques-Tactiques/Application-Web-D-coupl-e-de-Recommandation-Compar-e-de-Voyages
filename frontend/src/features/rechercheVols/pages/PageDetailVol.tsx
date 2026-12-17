@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-    ArrowLeft, Check, Heart, MousePointerClick, Plane, Sparkles, ThumbsDown, ThumbsUp,
+    ArrowLeft, Check, Heart, Info, MousePointerClick, Plane, Sparkles, ThumbsDown, ThumbsUp,
 } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { definirFavori } from "@/features/explorer/services/explorationApi";
@@ -220,6 +220,16 @@ export default function PageDetailVol() {
                         <p className="mt-1 text-xs text-white/70">
                             Total pour {saisie.passagers} passager{saisie.passagers > 1 ? "s" : ""}
                         </p>
+                        <div
+                            role="note"
+                            className="mt-3 flex items-start gap-2 rounded-lg border border-citron/30 bg-white/10 px-3 py-2 text-[11px] leading-snug text-white/90"
+                        >
+                            <Info className="mt-0.5 size-3.5 shrink-0 text-citron" aria-hidden="true" />
+                            <p>
+                                <span className="font-semibold text-citron">Prix indicatif.</span>{" "}
+                                Il peut varier sur le site de la compagnie, selon la disponibilité et le moment de la réservation.
+                            </p>
+                        </div>
 
                         <dl className="mt-5 space-y-2 text-xs">
                             <div className="flex justify-between">

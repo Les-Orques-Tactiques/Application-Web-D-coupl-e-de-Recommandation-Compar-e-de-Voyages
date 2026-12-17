@@ -29,6 +29,7 @@ class LienReservation:
 
     url: str
     fournisseur: str
+    exact: bool = True  # False : site de la compagnie, pas la page de l'itinéraire
 
 
 @dataclass
@@ -48,6 +49,8 @@ class InfosReservation:
     ignav_id: Optional[str] = None
     liens_reservation: Optional[dict[str, Any]] = None  # réponse brute d'Ignav (JSONB)
     liens_obtenus_le: Optional[datetime] = None
+    compagnie_aller: Optional[str] = None
+    compagnie_retour: Optional[str] = None
 
 
 @dataclass

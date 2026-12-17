@@ -82,16 +82,18 @@ class RecommandationDAO(RecommandationInterface):
         self,
         origine: Optional[str],
         devise: str,
+        aller_retour: bool = True,
     ) -> list[Vol]:
         conditions = [
-            "v.aller_retour IS TRUE",
+            "v.aller_retour = %s",
             "v.date_depart >= CURRENT_DATE",
             "v.devise = %s",
             "EXISTS (SELECT 1 FROM segments_vol s "
             "WHERE s.vol_id = v.id AND s.sens = 'aller' "
             "AND s.ordre = 1 AND s.depart_utc > NOW())",
         ]
-        valeurs = [devise]
+        # Même ordre que les %s des conditions : type de trajet, puis devise
+        valeurs = [aller_retour, devise]
 
         # Sans aéroport habituel on garde tous les départs
         if origine:

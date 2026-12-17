@@ -23,6 +23,8 @@ class ReservationDAO(ReservationInterface):
                     v.date_retour,
                     v.aller_retour,
                     v.ignav_id,
+                    v.compagnie_aller,
+                    v.compagnie_retour,
                     v.liens_reservation,
                     v.liens_obtenus_le,
                     aller.code_compagnie AS outbound_carrier_code,
@@ -63,6 +65,8 @@ class ReservationDAO(ReservationInterface):
                 inbound_carrier_code=row["inbound_carrier_code"],
                 inbound_flight_number=row["inbound_flight_number"],
                 ignav_id=row["ignav_id"],
+                compagnie_aller=row["compagnie_aller"],
+                compagnie_retour=row["compagnie_retour"],
                 liens_reservation=row["liens_reservation"],  # JSONB : déjà un dict côté psycopg2
                 liens_obtenus_le=row["liens_obtenus_le"],
             )

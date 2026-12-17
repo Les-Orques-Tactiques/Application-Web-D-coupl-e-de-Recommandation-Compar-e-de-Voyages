@@ -161,21 +161,28 @@ class TestReservationService(unittest.TestCase):
         self.assertEqual(resultat.obtenus_le, MAINTENANT)
 
     def test_reponse_sans_lien_exploitable(self):
-        vol = infos()
+        vol = infos(outbound_carrier_code="AF", compagnie_aller="Air France")
         fournisseur = FauxFournisseur(reponse={"booking_options": []})
         service, dao = creer(vol, fournisseur)
 
-        with self.assertRaises(LienReservationIndisponibleError):
-            service.obtenir_liens(uuid4(), vol.vol_id)
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        # Repli : le site de la compagnie, jamais une liste vide
+        self.assertEqual([lien.fournisseur for lien in resultat.liens], ["Air France"])
+        self.assertEqual(resultat.liens[0].url, "https://www.airfrance.fr")
+        self.assertFalse(resultat.liens[0].exact)
+        self.assertIsNone(resultat.obtenus_le)
         self.assertEqual(dao.ecritures, [])  # rien d'enregistré : on pourra retenter
 
     def test_vol_sans_ignav_id(self):
-        vol = infos(ignav_id=None)
+        vol = infos(ignav_id=None, outbound_carrier_code="KL", compagnie_aller="KLM")
         fournisseur = FauxFournisseur(reponse=REPONSE_OK)
         service, _ = creer(vol, fournisseur)
 
-        with self.assertRaises(LienReservationIndisponibleError):
-            service.obtenir_liens(uuid4(), vol.vol_id)
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertEqual(resultat.liens[0].url, "https://www.klm.fr")
+        self.assertFalse(resultat.liens[0].exact)
         self.assertEqual(fournisseur.appels, [])
 
     def test_vol_deja_parti(self):
@@ -201,14 +208,82 @@ class TestReservationService(unittest.TestCase):
             service.obtenir_liens(uuid4(), uuid4())
 
     def test_panne_du_fournisseur(self):
-        vol = infos()
+        vol = infos(outbound_carrier_code="AF", compagnie_aller="Air France")
         fournisseur = FauxFournisseur(erreur=ServiceExterneError("panne"))
         service, dao = creer(vol, fournisseur)
+        utilisateur = uuid4()
 
-        with self.assertRaises(ServiceExterneError):
-            service.obtenir_liens(uuid4(), vol.vol_id)
+        resultat = service.obtenir_liens(utilisateur, vol.vol_id)
+
+        # Panne, quota ou clé absente : la personne arrive quand même chez la compagnie
+        self.assertEqual(resultat.liens[0].url, "https://www.airfrance.fr")
+        self.assertFalse(resultat.liens[0].exact)
         self.assertEqual(dao.ecritures, [])
-        self.assertEqual(dao.journal, [])
+        self.assertEqual(dao.journal, [(utilisateur, vol.vol_id)])  # le clic compte quand même
+
+    def test_identifiant_refuse_par_ignav(self):
+        vol = infos(outbound_carrier_code="BA", compagnie_aller="British Airways")
+        fournisseur = FauxFournisseur(erreur=LienReservationIndisponibleError())
+        service, dao = creer(vol, fournisseur)
+
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertEqual(resultat.liens[0].url, "https://www.britishairways.com")
+        self.assertEqual(dao.ecritures, [])
+
+    def test_lien_ignav_precis_est_exact(self):
+        vol = infos(outbound_carrier_code="DE", compagnie_aller="Condor")
+        service, _ = creer(vol, FauxFournisseur(reponse=REPONSE_OK))
+
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertTrue(resultat.liens[0].exact)
+        self.assertEqual(resultat.liens[0].url, "https://www.condor.com/reservation/abc")
+
+    def test_repli_aller_retour_deux_compagnies(self):
+        vol = infos(
+            aller_retour=True,
+            outbound_carrier_code="AF", compagnie_aller="Air France",
+            inbound_carrier_code="KL", compagnie_retour="KLM",
+        )
+        service, _ = creer(vol, FauxFournisseur(erreur=ServiceExterneError("panne")))
+
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertEqual(
+            [lien.url for lien in resultat.liens],
+            ["https://www.airfrance.fr", "https://www.klm.fr"],
+        )
+
+    def test_repli_meme_compagnie_une_seule_fois(self):
+        vol = infos(
+            aller_retour=True,
+            outbound_carrier_code="AF", compagnie_aller="Air France",
+            inbound_carrier_code="AF", compagnie_retour="Air France",
+        )
+        service, _ = creer(vol, FauxFournisseur(erreur=ServiceExterneError("panne")))
+
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertEqual(len(resultat.liens), 1)
+
+    def test_repli_compagnie_inconnue(self):
+        vol = infos(outbound_carrier_code="ZZ", compagnie_aller="Compagnie Test")
+        service, _ = creer(vol, FauxFournisseur(erreur=ServiceExterneError("panne")))
+
+        resultat = service.obtenir_liens(uuid4(), vol.vol_id)
+
+        self.assertEqual(len(resultat.liens), 1)
+        self.assertEqual(resultat.liens[0].fournisseur, "Compagnie Test")
+        self.assertTrue(resultat.liens[0].url.startswith("https://www.google.com/search?q="))
+        self.assertFalse(resultat.liens[0].exact)
+
+    def test_repli_sans_aucune_donnee_de_compagnie(self):
+        service, _ = creer(infos(), FauxFournisseur(erreur=ServiceExterneError("panne")))
+
+        resultat = service.obtenir_liens(uuid4(), uuid4())
+
+        self.assertGreaterEqual(len(resultat.liens), 1)  # jamais de liste vide
 
     def test_clic_journalise_avec_consentement(self):
         vol = infos()

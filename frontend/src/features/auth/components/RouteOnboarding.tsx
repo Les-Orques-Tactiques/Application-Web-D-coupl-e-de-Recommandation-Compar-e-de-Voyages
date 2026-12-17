@@ -1,13 +1,14 @@
 // RouteOnboarding.tsx
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexte/useAuth";
+import { EcranChargement } from "@/components/ui/EcranChargement";
 
 export function RouteOnboarding() {
   const { utilisateur, chargement } = useAuth();
   const emplacement = useLocation();
 
   if (chargement) {
-    return <p className="p-8 text-center text-attenue">Chargement…</p>;
+    return <EcranChargement />;
   }
 
   if (!utilisateur) {

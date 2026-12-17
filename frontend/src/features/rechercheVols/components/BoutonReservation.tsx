@@ -62,12 +62,17 @@ export function BoutonReservation({ volId }: PropsBoutonReservation) {
                                 rel="noopener noreferrer"
                                 className="flex items-center justify-between gap-2 rounded-lg border border-white/30 px-3 py-2 text-xs text-white hover:bg-white/10"
                             >
-                                Réserver sur {lien.fournisseur}
+                                {lien.exact === false ? `Aller sur le site de ${lien.fournisseur}` : `Réserver sur ${lien.fournisseur}`}
                                 <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                             </a>
                         </li>
                     ))}
                 </ul>
+            )}
+            {liens.some((lien) => lien.exact === false) && (
+                <p className="mt-2 text-[11px] leading-snug text-white/70">
+                    Ce lien ouvre le site de la compagnie : retrouvez-y votre vol avec vos dates (le prix peut y différer).
+                </p>
             )}
         </div>
     );

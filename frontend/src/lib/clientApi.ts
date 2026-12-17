@@ -27,9 +27,9 @@ function extraireMessage(detail: unknown): string {
   return "Erreur inconnue.";
 }
 
-interface Options { methode?: string; corps?: unknown }
+interface Options { methode?: string; corps?: unknown; signal?: AbortSignal }
 
-async function requete(chemin: string, { methode = "GET", corps }: Options = {}) {
+async function requete(chemin: string, { methode = "GET", corps, signal }: Options = {}) {
   const headers: Record<string, string> = {};
   if (corps !== undefined) headers["Content-Type"] = "application/json";
   if (METHODES_ECRITURE.includes(methode)) {
@@ -41,6 +41,7 @@ async function requete(chemin: string, { methode = "GET", corps }: Options = {})
     method: methode,
     headers,
     credentials: "include",
+    signal,
     body: corps !== undefined ? JSON.stringify(corps) : undefined,
   });
 }

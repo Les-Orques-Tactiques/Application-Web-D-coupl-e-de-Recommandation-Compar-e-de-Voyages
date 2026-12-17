@@ -1,4 +1,5 @@
 # app/services/ReservationService.py
+import logging
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 from uuid import UUID
@@ -9,12 +10,15 @@ from app.models.reservation.Reservation import (
     ReservationVol,
     liens_depuis_reponse,
 )
+from app.models.reservation.CompagniesSites import liens_compagnies
 from app.models.reservation.ReservationInterface import (
     FournisseurLiensInterface,
     ReservationInterface,
 )
 from app.models.utilisateur.UtilisateurInterface import UtilisateurInterface
-from app.utils.exceptions import LienReservationIndisponibleError, VolIntrouvableError
+from app.utils.exceptions import LienReservationIndisponibleError, ServiceExterneError, VolIntrouvableError
+
+logger = logging.getLogger(__name__)
 
 # Au-delà, on redemande les liens à Ignav : un identifiant ancien finit par ne plus répondre
 DUREE_VALIDITE_LIENS = timedelta(hours=24)
@@ -43,7 +47,8 @@ class ReservationService:
 
         1. liens déjà en base et récents : renvoyés sans appeler Ignav ;
         2. sinon : appel à Ignav avec l'ignav_id du vol, puis enregistrement en base ;
-        3. si rien d'exploitable : LienReservationIndisponibleError (404).
+        3. sinon (Ignav sans lien, identifiant expiré, quota, panne) : site officiel de la compagnie
+           (exact=False). La liste n'est jamais vide : tout vol affiché a un lien.
         Lève VolIntrouvableError (404) si le vol n'existe pas ou est déjà parti.
         """
         infos = self.reservation_dao.lire(vol_id)
@@ -53,9 +58,17 @@ class ReservationService:
         liens = self._liens_en_cache(infos)
         obtenus_le = infos.liens_obtenus_le
         if not liens:
-            liens, reponse = self._interroger_fournisseur(infos)
-            self.reservation_dao.ecrire_liens(vol_id, reponse)
-            obtenus_le = self._maintenant()
+            try:
+                liens, reponse = self._interroger_fournisseur(infos)
+                self.reservation_dao.ecrire_liens(vol_id, reponse)
+                obtenus_le = self._maintenant()
+            except (LienReservationIndisponibleError, ServiceExterneError) as erreur:
+                # Un vol affiché doit toujours mener vers sa compagnie : sans page précise
+                # (identifiant expiré, quota, panne, clé absente), on renvoie son site officiel.
+                # Rien n'est enregistré : le prochain clic retentera Ignav.
+                logger.warning("Repli sur le site de la compagnie (vol %s) : %s", vol_id, type(erreur).__name__)
+                liens = liens_compagnies(infos)
+                obtenus_le = None
 
         self._journaliser(utilisateur_id, vol_id)
         return ReservationVol(vol_id=vol_id, liens=liens, obtenus_le=obtenus_le)

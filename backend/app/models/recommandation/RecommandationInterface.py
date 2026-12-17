@@ -36,8 +36,10 @@ class RecommandationInterface(ABC):
         self,
         origine: Optional[str],
         devise: str,
+        aller_retour: bool = True,
     ) -> list[Vol]:
-        """Aller-retour encore à venir, sans destination imposée."""
+        """Vols encore à venir, sans destination imposée : aller-retour (par défaut)
+        ou aller simple selon `aller_retour`."""
     
     @abstractmethod
     def moyenne_embedding(self) -> Optional[list[float]]:

@@ -1,7 +1,29 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { lireMonProfil, seConnecter, seDeconnecter } from "../services/api";
 import type { Utilisateur } from "../utils/types";
+import { ErreurApi } from "@/lib/clientApi";
 import { ContexteAuth } from "./useAuth";
+
+// Au rechargement, un serveur qui redémarre ou une coupure brève ne doivent pas passer
+// pour une déconnexion : on réessaie quelques fois avant de conclure.
+const ESSAIS_MAX = 3;
+const PAUSE_MS = 400;
+
+function estPanneTemporaire(e: unknown): boolean {
+  // TypeError : réseau coupé ; 5xx : serveur indisponible. Un 401, lui, veut bien dire « non connecté ».
+  return e instanceof TypeError || (e instanceof ErreurApi && e.statut >= 500);
+}
+
+async function lireProfilAvecReessais(estActif: () => boolean): Promise<Utilisateur> {
+  for (let essai = 1; ; essai++) {
+    try {
+      return await lireMonProfil();
+    } catch (e) {
+      if (essai >= ESSAIS_MAX || !estPanneTemporaire(e) || !estActif()) throw e;
+      await new Promise((resolve) => setTimeout(resolve, PAUSE_MS * essai));
+    }
+  }
+}
 
 export function FournisseurAuth({ children }: { children: ReactNode }) {
   const [utilisateur, setUtilisateur] = useState<Utilisateur | null>(null);
@@ -10,7 +32,7 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
   // Au démarrage : le cookie httpOnly est invisible pour le JS, on demande donc au serveur
   useEffect(() => {
     let actif = true;
-    lireMonProfil()
+    lireProfilAvecReessais(() => actif)
       .then((user) => { if (actif) setUtilisateur(user); })
       .catch(() => { if (actif) setUtilisateur(null); }) // 401 (ou serveur injoignable) = non connecté
       .finally(() => { if (actif) setChargement(false); });

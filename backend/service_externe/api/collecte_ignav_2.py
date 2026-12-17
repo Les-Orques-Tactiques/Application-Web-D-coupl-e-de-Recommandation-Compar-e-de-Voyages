@@ -46,13 +46,20 @@ DESTINATIONS = [
     "BKK", "HND", "GRU",
 ]
 
-ROUTES = [(o, d) for o in DEPARTS for d in DESTINATIONS if o != d]
-DECALAGES_JOURS = [21, 45, 90]            # départs dans 21, 45 et 90 jours
+# Routes réellement collectées / rafraîchies. La combinaison complète DEPARTS x DESTINATIONS
+# (135 routes) épuiserait vite le quota Ignav : on se limite aux routes utiles.
+# Ajouter ou retirer un code ici suffit (il doit figurer dans DEPARTS / DESTINATIONS).
+DEPARTS_PRIORITAIRES = ["CDG", "ORY", "LYS", "NCE"]
+DESTINATIONS_PRIORITAIRES = ["DLA", "ABJ", "DSS", "ALG", "CMN", "TUN"]
+ROUTES = [(o, d) for o in DEPARTS_PRIORITAIRES for d in DESTINATIONS_PRIORITAIRES if o != d]
+# Pour tout recollecter (attention au quota) :
+# ROUTES = [(o, d) for o in DEPARTS for d in DESTINATIONS if o != d]
+DECALAGES_JOURS = [21, 45]            # départs dans 21 et 45 jours (une 3e date coûte 50 % de plus)
 DUREE_SEJOUR = 7                          # jours entre aller et retour (aller-retour)
 TYPES = ["aller_simple", "aller_retour"]  # types de trajets collectés
-MAX_REQUETES = 800                        # plafond de requêtes API par lancement
+MAX_REQUETES = 100                         # plafond de requêtes API par lancement (un passage complet = 96)
 # Quota : 1 000 requêtes gratuites au total. Chaque requête renvoie ~10 itinéraires.
-# Ici : 135 routes x 3 dates = 405 requêtes d'aller simple, soit ~4 000 vols.
+# Ici : 24 routes x 2 dates x 2 types (aller simple, aller-retour) = 96 requêtes par passage complet.
 # -----------------------------------------------------------------------------
 
 # Mots entiers (\b) pour ne pas matcher « Airbus ».

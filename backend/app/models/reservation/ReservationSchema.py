@@ -11,6 +11,7 @@ class LienReservationOut(BaseModel):
 
     url: str
     fournisseur: str
+    exact: bool = True   # False : site de la compagnie (retrouver son vol sur place)
 
 
 class ReservationOut(BaseModel):

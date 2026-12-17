@@ -67,6 +67,7 @@ export const lireVol = (volId: string) => appelerApi<Vol>(`/api/vols/${volId}`);
 export interface LienReservation {
   url: string;
   fournisseur: string;     // nom du vendeur (compagnie ou agence), sinon son domaine
+  exact?: boolean;       // false : site de la compagnie, pas la page de l'itinéraire
 }
 
 export interface Reservation {
@@ -77,8 +78,9 @@ export interface Reservation {
 
 /**
  * Demande les liens de réservation d'un vol (POST, avec CSRF : c'est un appel d'écriture).
- * Erreurs : 404 (vol parti ou aucun lien disponible), 502 (service tiers indisponible),
- * 429 (20 par minute).
+ * Un vol à venir reçoit toujours un lien : à défaut de page précise (Ignav sans lien, quota,
+ * panne), le backend renvoie le site de la compagnie avec exact = false.
+ * Erreurs : 404 (vol introuvable ou déjà parti), 429 (20 par minute).
  */
 export const obtenirLiensReservation = (volId: string) =>
   appelerApi<Reservation>(`/api/vols/${volId}/reservation`, { methode: "POST" });
@@ -115,5 +117,5 @@ export async function definirFavori(volId: string, favori: boolean): Promise<voi
 }
 export const listerCompagnies = () => appelerApi<string[]>("/api/vols/compagnies");
 
-export const lireRecommandations = () =>
-  appelerApi<Vol[]>("/api/recommandations?limite=6");
+export const lireRecommandations = (allerRetour = true, signal?: AbortSignal) =>
+  appelerApi<Vol[]>(`/api/recommandations?limite=6&aller_retour=${allerRetour}`, { signal });

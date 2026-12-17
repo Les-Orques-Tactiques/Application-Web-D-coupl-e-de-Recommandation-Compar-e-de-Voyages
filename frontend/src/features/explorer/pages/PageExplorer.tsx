@@ -54,12 +54,13 @@ export default function PageExplorer() {
   const { onglet, changerOnglet } = useOnglet();
   // useExplorer sert pour les favoris, l'historique et les recommandations.
   // La recherche, elle, se fait sur la page Résultats.
-  const explorer = useExplorer();
   const navigate = useNavigate();
 
   // Les critères sont gardés ici (et pas dans le formulaire) pour que
   // « Reprendre » dans l'historique puisse les modifier.
   const [criteres, setCriteres] = useState(criteresParDefaut);  // Message affiché si le formulaire est incomplet
+  // La sélection de départ suit le choix « aller-retour / aller simple » du formulaire
+  const explorer = useExplorer(criteres.aller_retour, utilisateur?.id);
   const [erreurSaisie, setErreurSaisie] = useState<string | null>(null);
   const [selectionHistorique, setSelectionHistorique] = useState<Set<string>>(new Set());
   // Passe à true dès qu'une action de la personne a touché au formulaire
@@ -163,7 +164,7 @@ export default function PageExplorer() {
     if (afficherRecommandations) {
       if (explorer.chargementRecommandations) return "Préparation de vos recommandations…";
       if (explorer.erreurRecommandations) return explorer.erreurRecommandations;
-      return "Aucun aller-retour à venir en USD n’est disponible pour votre aéroport habituel dans le catalogue. Vous pouvez lancer une recherche avec un autre départ.";
+      return `Aucun ${criteres.aller_retour ? "aller-retour" : "aller simple"} à venir en USD n’est disponible pour votre aéroport habituel dans le catalogue. Vous pouvez lancer une recherche avec un autre départ.`;
     }
     return "Lancez une recherche : les vols s’afficheront sur la page Résultats.";
   }
@@ -203,7 +204,7 @@ export default function PageExplorer() {
 
   let sousTitre: string;
   if (afficherRecommandations) {
-    sousTitre = "Selon vos préférences enregistrées, si renseignées · aller-retour · USD · prix du catalogue non revérifiés en direct";
+    sousTitre = `Selon vos préférences enregistrées, si renseignées · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · USD · prix du catalogue non revérifiés en direct`;
   } else {
     sousTitre = "Remplissez le formulaire puis lancez la recherche.";
   }
@@ -313,6 +314,7 @@ export default function PageExplorer() {
           // Chaque carte affiche « Voir le vol », qui ouvre la page détail
           onVoir={voirVol}
           messageSiVide={messageSiVide()}
+          chargement={afficherRecommandations && explorer.chargementRecommandations}
         />
       </div>
 
