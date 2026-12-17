@@ -23,9 +23,12 @@ type PropsCarteVol = {
     onBasculerFavori: () => void;
     onDonnerAvis: (avis: Avis) => void;
     onVoir: () => void;
+    libelleAction?: string;
+    /** Texte sous le prix (par défaut : « aller-retour / pers. » ou « aller simple / pers. »). */
+    legendePrix?: string;
 };
 
-export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour, onBasculerFavori, onDonnerAvis, onVoir }: PropsCarteVol) {
+export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour, onBasculerFavori, onDonnerAvis, onVoir, libelleAction, legendePrix }: PropsCarteVol) {
     return (
         <article className={`rounded-xl border bg-white p-5 ${meilleur ? "border-principal/40" : "border-trait"}`}>
             {/* Ligne 1 : rang, compagnie, badge, favori */}
@@ -100,7 +103,7 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
                 {/* Prix : sous les horaires sur mobile, à droite et centré sur desktop */}
                 <div className="text-right">
                     <p className="text-2xl tracking-tight text-encre">{vol.prix} €</p>
-                    <p className="text-[9px] text-attenue">{allerRetour ? "aller-retour" : "aller simple"} / pers.</p>
+                    <p className="text-[9px] text-attenue">{legendePrix ?? `${allerRetour ? "aller-retour" : "aller simple"} / pers.`}</p>
                 </div>
             </div>
 
@@ -128,7 +131,7 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
                     ))}
                 </div>
                 <button type="button" onClick={onVoir} className={meilleur ? boutonPrincipal : boutonSecondaire}>
-                    Voir le vol <ArrowRight aria-hidden="true" className="size-3.5" />
+                    {libelleAction ?? "Voir le vol"} <ArrowRight aria-hidden="true" className="size-3.5" />
                 </button>
             </div>
         </article>
