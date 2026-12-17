@@ -1,0 +1,1208 @@
+{
+  "origin": "DSS",
+  "destination": "CDG",
+  "departure_date": "2026-12-24",
+  "return_date": "2026-12-31",
+  "itineraries": [
+    {
+      "price": {
+        "amount": 924.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Vueling",
+        "duration_minutes": 765,
+        "segments": [
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "7125",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T19:25:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T19:25:00Z",
+            "arrival_airport": "BCN",
+            "arrival_time_local": "2026-12-25T00:59:00",
+            "arrival_timezone": "Europe/Madrid",
+            "arrival_time_utc": "2026-12-24T23:59:00Z",
+            "duration_minutes": 274,
+            "aircraft": ""
+          },
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "8060",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "BCN",
+            "departure_time_local": "2026-12-25T07:00:00",
+            "departure_timezone": "Europe/Madrid",
+            "departure_time_utc": "2026-12-25T06:00:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T09:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T08:10:00Z",
+            "duration_minutes": 130,
+            "aircraft": "Airbus A320"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 360,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "404",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T08:45:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T07:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T13:45:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T13:45:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "1009fd4a5d5c596dcf57be40e276d604"
+    },
+    {
+      "price": {
+        "amount": 1032.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 340,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "403",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T00:05:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T00:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T06:45:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T05:45:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 360,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "404",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T08:45:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T07:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T13:45:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T13:45:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "214096ed9817e1bdb728aa2183a2d44c"
+    },
+    {
+      "price": {
+        "amount": 1045.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air Algerie",
+        "duration_minutes": 655,
+        "segments": [
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "5011",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T01:05:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T01:05:00Z",
+            "arrival_airport": "ALG",
+            "arrival_time_local": "2026-12-24T06:25:00",
+            "arrival_timezone": "Africa/Algiers",
+            "arrival_time_utc": "2026-12-24T05:25:00Z",
+            "duration_minutes": 260,
+            "aircraft": "Boeing 737"
+          },
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "1000",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "ALG",
+            "departure_time_local": "2026-12-24T10:30:00",
+            "departure_timezone": "Africa/Algiers",
+            "departure_time_utc": "2026-12-24T09:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T13:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T12:00:00Z",
+            "duration_minutes": 150,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air Algerie",
+        "duration_minutes": 635,
+        "segments": [
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "1001",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T14:30:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T13:30:00Z",
+            "arrival_airport": "ALG",
+            "arrival_time_local": "2026-12-31T16:45:00",
+            "arrival_timezone": "Africa/Algiers",
+            "arrival_time_utc": "2026-12-31T15:45:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Boeing 737"
+          },
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "5010",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "ALG",
+            "departure_time_local": "2026-12-31T20:10:00",
+            "departure_timezone": "Africa/Algiers",
+            "departure_time_utc": "2026-12-31T19:10:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T00:05:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T00:05:00Z",
+            "duration_minutes": 295,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "93cdb0fbe61b1e093adaeb4dc8e441bc"
+    },
+    {
+      "price": {
+        "amount": 1051.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 460,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "500",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T02:35:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T02:35:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T05:40:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T05:40:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "778",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-24T07:10:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-24T07:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T11:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T10:15:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 1065,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "705",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T20:05:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T19:05:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T22:15:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T22:15:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "332",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CMN",
+            "departure_time_local": "2027-01-01T09:20:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2027-01-01T09:20:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T12:50:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T12:50:00Z",
+            "duration_minutes": 210,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "241c89964b1c3fe2e7533bd512812785"
+    },
+    {
+      "price": {
+        "amount": 1051.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 540,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "502",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T20:00:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T20:00:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T23:10:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T23:10:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "702",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-25T01:55:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-25T01:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:00:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 1065,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "705",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T20:05:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T19:05:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T22:15:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T22:15:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "332",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CMN",
+            "departure_time_local": "2027-01-01T09:20:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2027-01-01T09:20:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T12:50:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T12:50:00Z",
+            "duration_minutes": 210,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "c4148161fe63a5f8e2393560f4fc0df5"
+    },
+    {
+      "price": {
+        "amount": 1052.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Vueling",
+        "duration_minutes": 765,
+        "segments": [
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "7125",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T19:25:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T19:25:00Z",
+            "arrival_airport": "BCN",
+            "arrival_time_local": "2026-12-25T00:59:00",
+            "arrival_timezone": "Europe/Madrid",
+            "arrival_time_utc": "2026-12-24T23:59:00Z",
+            "duration_minutes": 274,
+            "aircraft": ""
+          },
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "8060",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "BCN",
+            "departure_time_local": "2026-12-25T07:00:00",
+            "departure_timezone": "Europe/Madrid",
+            "departure_time_utc": "2026-12-25T06:00:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T09:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T08:10:00Z",
+            "duration_minutes": 130,
+            "aircraft": "Airbus A320"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Vueling",
+        "duration_minutes": 575,
+        "segments": [
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "8061",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T09:50:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T08:50:00Z",
+            "arrival_airport": "BCN",
+            "arrival_time_local": "2026-12-31T11:45:00",
+            "arrival_timezone": "Europe/Madrid",
+            "arrival_time_utc": "2026-12-31T10:45:00Z",
+            "duration_minutes": 115,
+            "aircraft": "Airbus A320"
+          },
+          {
+            "marketing_carrier_code": "VY",
+            "flight_number": "7124",
+            "operating_carrier_name": "Vueling",
+            "departure_airport": "BCN",
+            "departure_time_local": "2026-12-31T14:10:00",
+            "departure_timezone": "Europe/Madrid",
+            "departure_time_utc": "2026-12-31T13:10:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T18:25:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T18:25:00Z",
+            "duration_minutes": 315,
+            "aircraft": ""
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "598680fe90b55643a657b3282ad8f004"
+    },
+    {
+      "price": {
+        "amount": 1189.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1290,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "908",
+            "operating_carrier_name": null,
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T08:00:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T08:00:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2026-12-24T20:35:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2026-12-24T17:35:00Z",
+            "duration_minutes": 575,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2026-12-25T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2026-12-24T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2075,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "735",
+            "operating_carrier_name": null,
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T21:15:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T20:15:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-01-01T06:30:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-01-01T03:30:00Z",
+            "duration_minutes": 435,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "907",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-01-01T23:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-01-01T20:50:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-02T06:50:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-02T06:50:00Z",
+            "duration_minutes": 600,
+            "aircraft": "Boeing 787 8"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "875fe317d74793cab5aeeeaac319f157"
+    },
+    {
+      "price": {
+        "amount": 1196.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air France",
+        "duration_minutes": 325,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "719",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T23:45:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T23:45:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:10:00Z",
+            "duration_minutes": 325,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air France",
+        "duration_minutes": 345,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "718",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T16:30:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T15:30:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T21:15:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T21:15:00Z",
+            "duration_minutes": 345,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "305b4b760a630e4eaa141db3effcc65c"
+    },
+    {
+      "price": {
+        "amount": 1196.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air France",
+        "duration_minutes": 335,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "711",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T05:20:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T05:20:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T11:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T10:55:00Z",
+            "duration_minutes": 335,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air France",
+        "duration_minutes": 345,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "718",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T16:30:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T15:30:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T21:15:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T21:15:00Z",
+            "duration_minutes": 345,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "30efd5587cbedbb5602c71937a9e798b"
+    },
+    {
+      "price": {
+        "amount": 1199.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 460,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "500",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T02:35:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T02:35:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T05:40:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T05:40:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "778",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-24T07:10:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-24T07:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T11:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T10:15:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 510,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "789",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T17:35:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T16:35:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T19:45:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T19:45:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "501",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-31T21:45:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-31T21:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T01:05:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T01:05:00Z",
+            "duration_minutes": 200,
+            "aircraft": "Boeing 787"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "8aa78bc31faef98087682189794eb8d2"
+    },
+    {
+      "price": {
+        "amount": 1199.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 540,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "502",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T20:00:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T20:00:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T23:10:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T23:10:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "702",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-25T01:55:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-25T01:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:00:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 510,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "789",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T17:35:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T16:35:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T19:45:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T19:45:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "501",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-31T21:45:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-31T21:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T01:05:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T01:05:00Z",
+            "duration_minutes": 200,
+            "aircraft": "Boeing 787"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "c906fe23e7022b44e1af895b2dfbe140"
+    },
+    {
+      "price": {
+        "amount": 1280.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 460,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "500",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T02:35:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T02:35:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T05:40:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T05:40:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "778",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-24T07:10:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-24T07:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T11:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T10:15:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 465,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "779",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T12:15:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T11:15:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T14:25:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T14:25:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "503",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-31T15:30:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-31T15:30:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T19:00:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T19:00:00Z",
+            "duration_minutes": 210,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "093dc27016d2406fd42750e6fad17582"
+    },
+    {
+      "price": {
+        "amount": 1280.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 540,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "502",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T20:00:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T20:00:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-24T23:10:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-24T23:10:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "702",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-25T01:55:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-25T01:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:00:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 465,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "779",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T12:15:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T11:15:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2026-12-31T14:25:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2026-12-31T14:25:00Z",
+            "duration_minutes": 190,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "503",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2026-12-31T15:30:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2026-12-31T15:30:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T19:00:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T19:00:00Z",
+            "duration_minutes": 210,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "e1ba28048bfc8a0ece45dbdd2d27a67e"
+    },
+    {
+      "price": {
+        "amount": 1351.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air France",
+        "duration_minutes": 335,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "711",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T05:20:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T05:20:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T11:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T10:55:00Z",
+            "duration_minutes": 335,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 360,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "404",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T08:45:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T07:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T13:45:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T13:45:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "a8ad0ef68c691100cc65015b6c89bd44"
+    },
+    {
+      "price": {
+        "amount": 1454.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1290,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "908",
+            "operating_carrier_name": null,
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T08:00:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T08:00:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2026-12-24T20:35:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2026-12-24T17:35:00Z",
+            "duration_minutes": 575,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2026-12-25T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2026-12-24T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1250,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "735",
+            "operating_carrier_name": null,
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T21:15:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T20:15:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-01-01T06:30:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-01-01T03:30:00Z",
+            "duration_minutes": 435,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "909",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-01-01T10:05:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-01-01T07:05:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2027-01-01T17:05:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2027-01-01T17:05:00Z",
+            "duration_minutes": 600,
+            "aircraft": "Boeing 787 8"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "b9e218543cd66a49729cda3cbda77fa8"
+    },
+    {
+      "price": {
+        "amount": 1462.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 340,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "403",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T00:05:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T00:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-24T06:45:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-24T05:45:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air France",
+        "duration_minutes": 345,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "718",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T16:30:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T15:30:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T21:15:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T21:15:00Z",
+            "duration_minutes": 345,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "605ecb514c9bcfecc14f98fe9adffe39"
+    },
+    {
+      "price": {
+        "amount": 1738.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air France",
+        "duration_minutes": 325,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "719",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "DSS",
+            "departure_time_local": "2026-12-24T23:45:00",
+            "departure_timezone": "Africa/Dakar",
+            "departure_time_utc": "2026-12-24T23:45:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2026-12-25T06:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2026-12-25T05:10:00Z",
+            "duration_minutes": 325,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "inbound": {
+        "carrier": "Air Senegal",
+        "duration_minutes": 360,
+        "segments": [
+          {
+            "marketing_carrier_code": "HC",
+            "flight_number": "404",
+            "operating_carrier_name": "Air Senegal",
+            "departure_airport": "CDG",
+            "departure_time_local": "2026-12-31T08:45:00",
+            "departure_timezone": "Europe/Paris",
+            "departure_time_utc": "2026-12-31T07:45:00Z",
+            "arrival_airport": "DSS",
+            "arrival_time_local": "2026-12-31T13:45:00",
+            "arrival_timezone": "Africa/Dakar",
+            "arrival_time_utc": "2026-12-31T13:45:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 777"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "91c46de62f9433ebc7053fa574feb2ae"
+    }
+  ],
+  "observed_at": "2026-12-17T17:19:07.033802Z"
+}

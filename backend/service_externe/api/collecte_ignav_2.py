@@ -39,27 +39,40 @@ DATABASE_URL = settings.dsn
 DOSSIER_JSON = Path(settings.dossier_json or "data/raw")
 
 # --- À adapter ---------------------------------------------------------------
-DEPARTS = ["CDG", "ORY", "NCE", "LYS", "MRS", "TLS", "BOD", "LIL", "NTE", "MPL", "BES"]
+DEPARTS = ["CDG", "ORY", "NCE", "LYS", "MRS", "TLS", "BOD", "LIL", "NTE", "MPL", "BES", "DLA" , "ABJ", "DSS", "ALG", "CMN", "TUN"]
 DESTINATIONS = [
     "LHR", "FRA", "MAD", "FCO", "BCN", "AMS", "LIS", "BRU", "ZRH", "VIE", "CPH", "ATH",
     "IST", "DUB", "JFK", "YUL", "DXB", "CMN", "ALG", "TUN", "DSS", "ABJ", "DLA", "NBO",
-    "BKK", "HND", "GRU",
+    "BKK", "HND", "GRU", "cdg", "ory", "nce", "lys", "mrs", "tls", "bod", "lil", "nte", "mpl", "bes"
 ]
 
 # Routes réellement collectées / rafraîchies. La combinaison complète DEPARTS x DESTINATIONS
 # (135 routes) épuiserait vite le quota Ignav : on se limite aux routes utiles.
 # Ajouter ou retirer un code ici suffit (il doit figurer dans DEPARTS / DESTINATIONS).
 DEPARTS_PRIORITAIRES = ["CDG", "ORY", "LYS", "NCE"]
-DESTINATIONS_PRIORITAIRES = ["DLA", "ABJ", "DSS", "ALG", "CMN", "TUN"]
+# Destinations africaines et européennes actuellement supportées par Ignav.
+# Les codes européens doivent également figurer dans DESTINATIONS ci-dessus.
+DESTINATIONS_PRIORITAIRES = [
+    # Afrique
+    "DLA", "ABJ", "DSS", "ALG", "CMN", "TUN",
+    # Europe
+    "LHR", "FRA", "MAD", "FCO", "BCN", "AMS", "LIS", "BRU",
+    "ZRH", "VIE", "CPH", "ATH", "DUB","CDG"
+]
 ROUTES = [(o, d) for o in DEPARTS_PRIORITAIRES for d in DESTINATIONS_PRIORITAIRES if o != d]
+ROUTES += [("DLA", "CDG")]   # retour Douala -> Paris CDG (+4 requêtes par passage complet)
 # Pour tout recollecter (attention au quota) :
 # ROUTES = [(o, d) for o in DEPARTS for d in DESTINATIONS if o != d]
-DECALAGES_JOURS = [21, 45]            # départs dans 21 et 45 jours (une 3e date coûte 50 % de plus)
+# Une date de départ par semaine pendant environ 90 jours.
+# Cela donne une couverture régulière du calendrier sans lancer immédiatement
+# une collecte quotidienne trop coûteuse en requêtes API.
+DECALAGES_JOURS = [7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 90]
 DUREE_SEJOUR = 7                          # jours entre aller et retour (aller-retour)
 TYPES = ["aller_simple", "aller_retour"]  # types de trajets collectés
-MAX_REQUETES = 100                         # plafond de requêtes API par lancement (un passage complet = 96)
-# Quota : 1 000 requêtes gratuites au total. Chaque requête renvoie ~10 itinéraires.
-# Ici : 24 routes x 2 dates x 2 types (aller simple, aller-retour) = 96 requêtes par passage complet.
+MAX_REQUETES = 100                         # plafond de requêtes API par lancement
+# Avec la commande ciblée DLA-CDG : 13 dates x 2 types = 26 requêtes maximum.
+# Avec toutes les routes prioritaires : le plafond protège le quota et arrête
+# automatiquement le lancement avant une consommation excessive.
 # -----------------------------------------------------------------------------
 
 # Mots entiers (\b) pour ne pas matcher « Airbus ».
@@ -101,8 +114,13 @@ def sauver_json(type_req, donnees):
     horodatage = donnees["observed_at"][:19].replace(":", "").replace("-", "")
     nom = (f"{type_req}_{donnees['origin']}-{donnees['destination']}_"
            f"{donnees['departure_date']}_{horodatage}.json")
-    with open(DOSSIER_JSON / nom, "w", encoding="utf-8") as f:
-        json.dump(donnees, f, ensure_ascii=False, indent=2)
+    try:
+        with open(DOSSIER_JSON / nom, "w", encoding="utf-8") as f:
+            json.dump(donnees, f, ensure_ascii=False, indent=2)
+    except OSError as e:
+        # La réponse a consommé du quota : on ne la perd pas pour un problème de droits.
+        # Le fichier n'est qu'une copie de sauvegarde, l'insertion en base continue.
+        print(f"AVERTISSEMENT : sauvegarde JSON impossible ({e}), la base reste alimentée")
 
 
 def calculer_signature(itineraire):
@@ -234,13 +252,15 @@ def deja_collecte(cur, type_req, origine, destination, depart):
     return cur.fetchone() is not None
 
 
-def collecter():
+def collecter(routes=None):
+    """routes : liste de (origine, destination) ; par défaut toutes les ROUTES."""
+    routes = routes or ROUTES
     conn = psycopg2.connect(DATABASE_URL)
     nb_requetes = 0
     for decalage in DECALAGES_JOURS:
         depart = date.today() + timedelta(days=decalage)
         retour = depart + timedelta(days=DUREE_SEJOUR)
-        for origine, destination in ROUTES:
+        for origine, destination in routes:
             for type_req in TYPES:
                 if nb_requetes >= MAX_REQUETES:
                     print(f"Plafond de {MAX_REQUETES} requêtes atteint, arrêt.")
@@ -313,8 +333,15 @@ def importer():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("collecter", "rejouer", "importer"):
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("collecter", "rejouer", "importer"):
         sys.exit(__doc__)
     if not DATABASE_URL or (sys.argv[1] == "collecter" and not API_KEY):
         sys.exit("Définis DATABASE_URL (et IGNAV_API_KEY pour collecter).")
-    {"collecter": collecter, "rejouer": rejouer, "importer": importer}[sys.argv[1]]()
+    if len(sys.argv) == 3:
+        # Ex. : collecter DLA-CDG  -> ne collecte que cette route (économise le quota)
+        if sys.argv[1] != "collecter" or sys.argv[2].count("-") != 1:
+            sys.exit("Usage : collecter ORIGINE-DESTINATION (ex. collecter DLA-CDG)")
+        orig, dest = sys.argv[2].upper().split("-")
+        collecter([(orig, dest)])
+    else:
+        {"collecter": collecter, "rejouer": rejouer, "importer": importer}[sys.argv[1]]()

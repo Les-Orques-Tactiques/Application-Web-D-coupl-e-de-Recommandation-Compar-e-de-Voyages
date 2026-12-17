@@ -32,3 +32,8 @@ class VolOut(BaseModel):
     arrivee_aller_locale: Optional[datetime] = None
     depart_retour_local: Optional[datetime] = None
     arrivee_retour_locale: Optional[datetime] = None
+
+class DatesDisponiblesOut(BaseModel):
+    """Jours pour lesquels la base contient au moins un vol (route + type de trajet)."""
+    departs: list[date]
+    retours: list[date]

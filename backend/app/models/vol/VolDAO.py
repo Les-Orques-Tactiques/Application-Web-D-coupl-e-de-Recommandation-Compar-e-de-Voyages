@@ -1,5 +1,5 @@
 # app/models/vol/VolDAO.py
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Optional
 from uuid import UUID
 
@@ -183,3 +183,38 @@ class VolDAO(VolInterface):
         with get_db_cursor(commit=True) as cursor:
             cursor.execute("DELETE FROM vols WHERE date_depart < CURRENT_DATE;")
             return cursor.rowcount
+
+    # --- Calendrier --------------------------------------------------------
+
+    def lister_dates_disponibles(
+        self,
+        origine: str,
+        destination: str,
+        aller_retour: bool,
+        date_depart: Optional[date] = None,
+    ) -> tuple[list[date], list[date]]:
+        # Mêmes conditions que construire_filtres (route, type, USD, pas dans le passé).
+        base = (
+            "FROM vols WHERE origine = %s AND destination = %s AND aller_retour = %s "
+            "AND devise = %s AND date_depart >= CURRENT_DATE"
+        )
+        valeurs: list = [origine, destination, aller_retour, "USD"]
+
+        with get_db_cursor() as cursor:
+            cursor.execute(f"SELECT DISTINCT date_depart AS jour {base} ORDER BY jour;", valeurs)
+            departs = [row["jour"] for row in cursor.fetchall()]
+
+            retours: list[date] = []
+            if aller_retour:
+                filtre = ""
+                params = list(valeurs)
+                if date_depart is not None:
+                    filtre = " AND date_depart = %s"
+                    params.append(date_depart)
+                cursor.execute(
+                    f"SELECT DISTINCT date_retour AS jour {base} "
+                    f"AND date_retour IS NOT NULL{filtre} ORDER BY jour;",
+                    params,
+                )
+                retours = [row["jour"] for row in cursor.fetchall()]
+        return departs, retours

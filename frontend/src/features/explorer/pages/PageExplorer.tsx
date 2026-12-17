@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { History, Plane, Sparkles } from "lucide-react";
+import { History, Plane } from "lucide-react";
 import { useAuth } from "@/features/auth";
 import { lirePreferences } from "@/features/preferences";
 import { versParametres } from "@/features/explorer/utils/parametresRecherche";
@@ -321,7 +321,6 @@ export default function PageExplorer() {
       {/* 🆕 Repris de complete-front : résumé de ce qui est lié au compte.
           Les compteurs viennent de useExplorer (plus besoin de useState dédiés). */}
       <aside className="mt-10 flex flex-wrap items-center gap-4 rounded-xl bg-menthe p-5">
-        <Sparkles className="size-7 shrink-0 text-principal" aria-hidden="true" />
         <div className="min-w-[200px] flex-1">
           <h2 className="text-base font-semibold text-encre">Votre activité</h2>
           <p className="mt-1 text-[13px] text-attenue">
