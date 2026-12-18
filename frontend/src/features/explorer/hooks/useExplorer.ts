@@ -51,7 +51,7 @@ export function versRequeteApi(c: CriteresRecherche): RechercheVols {
  * la sélection est rechargée quand il change.
  * @param utilisateurId compte connecté : clé du cache (vols affichés tout de suite au retour).
  */
-export function useExplorer(allerRetour: boolean = true, utilisateurId?: string) {
+export function useExplorer(allerRetour: boolean = true, utilisateurId?: string, approche: "A" | "B" = "A") {
   const [vols, setVols] = useState<Vol[]>([]);
   const [favoris, setFavoris] = useState<Vol[]>([]);
   const [historique, setHistorique] = useState<RechercheHistorique[]>([]);
@@ -62,8 +62,8 @@ export function useExplorer(allerRetour: boolean = true, utilisateurId?: string)
   const [favorisEnCours, setFavorisEnCours] = useState<Set<string>>(new Set());
   const [suppressionEnCours, setSuppressionEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [recommandations, setRecommandations] = useState<Vol[]>(() => lireCache(utilisateurId, allerRetour) ?? []);
-  const [chargementRecommandations, setChargementRecommandations] = useState(() => lireCache(utilisateurId, allerRetour) === null);
+  const [recommandations, setRecommandations] = useState<Vol[]>(() => lireCache(utilisateurId, allerRetour, approche) ?? []);
+  const [chargementRecommandations, setChargementRecommandations] = useState(() => lireCache(utilisateurId, allerRetour, approche) === null);
   const [erreurRecommandations, setErreurRecommandations] = useState<string | null>(null);
 
 
@@ -108,14 +108,14 @@ export function useExplorer(allerRetour: boolean = true, utilisateurId?: string)
 
     // Vols déjà connus pour ce type de trajet : affichés tout de suite, puis remplacés
     // par la réponse du serveur (sans vider la liste pendant le chargement).
-    const enCache = lireCache(utilisateurId, allerRetour);
+    const enCache = lireCache(utilisateurId, allerRetour, approche);
     setRecommandations(enCache ?? []);
     setErreurRecommandations(null);
     setChargementRecommandations(enCache === null);
 
-    lireRecommandations(allerRetour, controleur.signal)
+    lireRecommandations(allerRetour, approche, controleur.signal)
       .then((liste) => {
-        ecrireCache(utilisateurId, allerRetour, liste);
+        ecrireCache(utilisateurId, allerRetour, liste, approche);
         if (actif) setRecommandations(liste);
       })
       .catch((e: unknown) => {
@@ -136,7 +136,7 @@ export function useExplorer(allerRetour: boolean = true, utilisateurId?: string)
       window.clearTimeout(minuteur);
       controleur.abort();
     };
-  }, [allerRetour, utilisateurId]);
+  }, [allerRetour, utilisateurId, approche]);
 
 
   async function rechercher(criteres: CriteresRecherche) {

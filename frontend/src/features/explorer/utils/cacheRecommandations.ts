@@ -7,12 +7,14 @@ const DUREE_MAX_MS = 30 * 60 * 1000; // au-delà, d'anciens prix passeraient pou
 type Entree = { enregistreLe: number; vols: Vol[] };
 const memoire = new Map<string, Entree>();
 
-const cle = (utilisateurId: string, allerRetour: boolean) =>
-  `recommandations:${utilisateurId}:${allerRetour ? "ar" : "as"}`;
+// L'approche (A ou B) fait partie de la clé : en changeant d'algorithme,
+// on ne voit jamais, même un instant, les vols de l'autre.
+const cle = (utilisateurId: string, allerRetour: boolean, approche: string) =>
+  `recommandations:${utilisateurId}:${allerRetour ? "ar" : "as"}:${approche}`;
 
-export function lireCache(utilisateurId: string | undefined, allerRetour: boolean): Vol[] | null {
+export function lireCache(utilisateurId: string | undefined, allerRetour: boolean, approche = "A"): Vol[] | null {
   if (!utilisateurId) return null;
-  const k = cle(utilisateurId, allerRetour);
+  const k = cle(utilisateurId, allerRetour, approche);
   let entree = memoire.get(k);
   if (!entree) {
     try {
@@ -27,9 +29,9 @@ export function lireCache(utilisateurId: string | undefined, allerRetour: boolea
   return entree.vols;
 }
 
-export function ecrireCache(utilisateurId: string | undefined, allerRetour: boolean, vols: Vol[]): void {
+export function ecrireCache(utilisateurId: string | undefined, allerRetour: boolean, vols: Vol[], approche = "A"): void {
   if (!utilisateurId) return;
-  const k = cle(utilisateurId, allerRetour);
+  const k = cle(utilisateurId, allerRetour, approche);
   const entree: Entree = { enregistreLe: Date.now(), vols };
   memoire.set(k, entree);
   try {

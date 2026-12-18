@@ -1,5 +1,5 @@
 # Makefile — attention : les lignes de commande commencent par une TABULATION, pas des espaces
-.PHONY: build up init donnees actualiser logs down delete_all db
+.PHONY: build up init donnees utilisateurs actualiser logs down delete_all db
 
 build:
 	docker compose build
@@ -17,7 +17,7 @@ actualiser:
 	docker exec sae_backend python -m service_externe.api.collecte_ignav_2 collecter
 
 # Tout d'un coup : build + démarrage + import
-init: build up donnees
+init: build up donnees utilisateurs
 
 db:
 	docker compose exec db psql -U sae_user -d sae
@@ -30,3 +30,7 @@ down:
 
 delete_all:
 	docker compose down -v
+
+# Crée les 300 utilisateurs simulés (profil1.001@compte.fr / Profil1!). --reset pour les recréer.
+utilisateurs:
+	docker compose exec backend python -m service_externe.simulation.generer_utilisateurs

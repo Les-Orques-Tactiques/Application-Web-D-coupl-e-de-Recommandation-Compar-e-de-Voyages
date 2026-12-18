@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation, useSearchParams } from "react-router-dom";
 import { Logo } from "@/components/ui/Logo";
 import { BoutonDeconnexion, useAuth } from "@/features/auth";
 import { conteneur } from "@/components/ui/Conteneur"; // NOUVEAU : classe commune pour centrer le contenu et limiter sa largeur
+import { useApproche, type Approche } from "@/lib/approcheRecommandation";
 // Classes communes pour centrer le contenu et limiter sa largeur (identiques à la mise en page publique)
 
 // chemin : la page visée · cle : le paramètre ?onglet= (null = aucun)
@@ -52,6 +53,37 @@ function NavigationApplication({ className }: { className: string }) {
 }
 
 /**
+ * Choix de l'algorithme de recommandation (A = sélection d'origine, B = k-prototypes).
+ * Le choix est mémorisé dans le navigateur : il reste actif d'une visite à l'autre.
+ */
+function SelecteurApproche() {
+    const [approche, changerApproche] = useApproche();
+    const choix: { valeur: Approche; libelle: string }[] = [
+        { valeur: "A", libelle: "Classique" },
+        { valeur: "B", libelle: "K-prototypes" },
+    ];
+    return (
+        <div role="radiogroup" aria-label="Algorithme de recommandation" className="flex rounded-full border border-trait p-0.5 text-[11px] font-medium">
+            {choix.map(({ valeur, libelle }) => (
+                <button
+                    key={valeur}
+                    type="button"
+                    role="radio"
+                    aria-checked={approche === valeur}
+                    onClick={() => changerApproche(valeur)}
+                    className={`rounded-full px-3 py-1 whitespace-nowrap ${approche === valeur
+                            ? "bg-principal text-white"
+                            : "text-attenue hover:text-encre"
+                        }`}
+                >
+                    {libelle}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+/**
  * Cadre commun des pages privées. Le routeur le place sous <RouteProtegee /> :
  * quand ce composant s'affiche, la personne est forcément connectée.
  */
@@ -78,6 +110,8 @@ export function MiseEnPagePrivee() {
                     <NavigationApplication className="hidden gap-9 text-[13px] md:flex" />
 
                     <div className="flex items-center gap-4">
+                        {/* Choix de l'algorithme : Classique (A) ou K-prototypes (B) */}
+                        <SelecteurApproche />
                         {/* L'avatar et le prénom forment un seul lien vers la page du compte */}
                         <Link
                             to="/mon-compte"

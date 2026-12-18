@@ -136,5 +136,6 @@ export const lireDatesDisponibles = (
   return appelerApi<DatesDisponibles>(`/api/vols/dates-disponibles?${requete}`, { signal });
 };
 
-export const lireRecommandations = (allerRetour = true, signal?: AbortSignal) =>
-  appelerApi<Vol[]>(`/api/recommandations?limite=6&aller_retour=${allerRetour}`, { signal });
+// approche : "A" = sélection d'origine, "B" = k-prototypes (bouton de l'en-tête)
+export const lireRecommandations = (allerRetour = true, approche: "A" | "B" = "A", signal?: AbortSignal) =>
+  appelerApi<Vol[]>(`/api/recommandations?limite=6&aller_retour=${allerRetour}&approche=${approche}`, { signal });

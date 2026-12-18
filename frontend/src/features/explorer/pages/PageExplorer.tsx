@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { History, Plane } from "lucide-react";
 import { useAuth } from "@/features/auth";
+import { useApproche } from "@/lib/approcheRecommandation";
 import { lirePreferences } from "@/features/preferences";
 import { versParametres } from "@/features/explorer/utils/parametresRecherche";
 import { convertirVolExplorer } from "@/features/rechercheVols/utils/recherche";
@@ -60,7 +61,9 @@ export default function PageExplorer() {
   // « Reprendre » dans l'historique puisse les modifier.
   const [criteres, setCriteres] = useState(criteresParDefaut);  // Message affiché si le formulaire est incomplet
   // La sélection de départ suit le choix « aller-retour / aller simple » du formulaire
-  const explorer = useExplorer(criteres.aller_retour, utilisateur?.id);
+  // Algorithme choisi avec le bouton de l'en-tête (A = d'origine, B = k-prototypes)
+  const [approche] = useApproche();
+  const explorer = useExplorer(criteres.aller_retour, utilisateur?.id, approche);
   const [erreurSaisie, setErreurSaisie] = useState<string | null>(null);
   const [selectionHistorique, setSelectionHistorique] = useState<Set<string>>(new Set());
   // Passe à true dès qu'une action de la personne a touché au formulaire
@@ -164,6 +167,7 @@ export default function PageExplorer() {
     if (afficherRecommandations) {
       if (explorer.chargementRecommandations) return "Préparation de vos recommandations…";
       if (explorer.erreurRecommandations) return explorer.erreurRecommandations;
+      if (approche === "B") return "Pas encore de recommandation « voyageurs comme vous » : le regroupement des voyageurs n’a pas encore été calculé, ou aucun vol à venir ne part de votre aéroport habituel.";
       return `Aucun ${criteres.aller_retour ? "aller-retour" : "aller simple"} à venir en USD n’est disponible pour votre aéroport habituel dans le catalogue. Vous pouvez lancer une recherche avec un autre départ.`;
     }
     return "Lancez une recherche : les vols s’afficheront sur la page Résultats.";
@@ -200,11 +204,15 @@ export default function PageExplorer() {
     navigate(`/vol/${vol.id}`, { state: etat });
   }
 
-  const titreResultats = afficherRecommandations ? "Votre sélection de départ" : TITRES[onglet];
+  const titreResultats = afficherRecommandations
+    ? (approche === "B" ? "Les voyageurs comme vous aiment aussi" : "Votre sélection de départ")
+    : TITRES[onglet];
 
   let sousTitre: string;
   if (afficherRecommandations) {
-    sousTitre = `Selon vos préférences enregistrées, si renseignées · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · USD · prix du catalogue non revérifiés en direct`;
+    sousTitre = approche === "B"
+      ? `Selon les voyageurs qui vous ressemblent (k-prototypes) · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · USD · prix du catalogue non revérifiés en direct`
+      : `Selon vos préférences enregistrées, si renseignées · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · USD · prix du catalogue non revérifiés en direct`;
   } else {
     sousTitre = "Remplissez le formulaire puis lancez la recherche.";
   }
