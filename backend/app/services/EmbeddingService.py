@@ -68,9 +68,20 @@ class EmbeddingService:
 
     def calculer_en_attente(self, taille_lot: int = 1000) -> int:
         """Calcule les embeddings manquants, lot par lot. Renvoie le total écrit."""
+        if taille_lot <= 0:
+            raise ValueError("La taille du lot doit être strictement positive.")
+
         total = 0
         while True:
             vols = self.vol_dao.lister_sans_embedding(taille_lot)
             if not vols:
                 return total
-            total += self.vol_dao.ecrire_embeddings({v.id: vecteur_vol(v) for v in vols})
+
+            embeddings = {vol.id: vecteur_vol(vol) for vol in vols}
+            ecrits = self.vol_dao.ecrire_embeddings(embeddings)
+            if ecrits <= 0:
+                raise RuntimeError(
+                    f"Aucun embedding enregistré pour un lot de {len(vols)} vols. "
+                    "Traitement interrompu."
+                )
+            total += ecrits

@@ -154,10 +154,10 @@ class VolDAO(VolInterface):
             return 0
         with get_db_cursor(commit=True) as cursor:
             cursor.executemany(
-                "UPDATE vols SET embedding = %s::vector WHERE id = %s;",
+                "UPDATE vols SET embedding = %s::vector WHERE id = %s AND embedding IS NULL;",
                 [(vers_litteral_vecteur(v), vol_id) for vol_id, v in embeddings.items()],
             )
-            return len(embeddings)
+            return cursor.rowcount
         
     def lister_compagnies(self) -> list[str]:
         with get_db_cursor() as cursor:
