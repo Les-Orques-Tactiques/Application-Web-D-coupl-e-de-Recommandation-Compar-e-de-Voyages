@@ -1,0 +1,3300 @@
+{
+  "origin": "DLA",
+  "destination": "CDG",
+  "departure_date": "2027-03-17",
+  "itineraries": [
+    {
+      "price": {
+        "amount": 455.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Royal Air Maroc",
+        "duration_minutes": 1555,
+        "segments": [
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "285",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T04:05:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T03:05:00Z",
+            "arrival_airport": "BGF",
+            "arrival_time_local": "2027-03-17T05:50:00",
+            "arrival_timezone": "Africa/Bangui",
+            "arrival_time_utc": "2027-03-17T04:50:00Z",
+            "duration_minutes": 105,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "285",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "BGF",
+            "departure_time_local": "2027-03-17T06:50:00",
+            "departure_timezone": "Africa/Bangui",
+            "departure_time_utc": "2027-03-17T05:50:00Z",
+            "arrival_airport": "CMN",
+            "arrival_time_local": "2027-03-17T12:10:00",
+            "arrival_timezone": "Africa/Casablanca",
+            "arrival_time_utc": "2027-03-17T12:10:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AT",
+            "flight_number": "702",
+            "operating_carrier_name": "Royal Air Maroc",
+            "departure_airport": "CMN",
+            "departure_time_local": "2027-03-18T01:55:00",
+            "departure_timezone": "Africa/Casablanca",
+            "departure_time_utc": "2027-03-18T01:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T06:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T05:00:00Z",
+            "duration_minutes": 185,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "eaaf28b5fee632dca2f28c21250cecd1"
+    },
+    {
+      "price": {
+        "amount": 574.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air Algerie",
+        "duration_minutes": 685,
+        "segments": [
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "5349",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:35:00Z",
+            "arrival_airport": "ALG",
+            "arrival_time_local": "2027-03-17T06:40:00",
+            "arrival_timezone": "Africa/Algiers",
+            "arrival_time_utc": "2027-03-17T05:40:00Z",
+            "duration_minutes": 305,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "AH",
+            "flight_number": "1000",
+            "operating_carrier_name": "Air Algerie",
+            "departure_airport": "ALG",
+            "departure_time_local": "2027-03-17T10:30:00",
+            "departure_timezone": "Africa/Algiers",
+            "departure_time_utc": "2027-03-17T09:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T13:00:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T12:00:00Z",
+            "duration_minutes": 150,
+            "aircraft": "Boeing 737"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "acb85d9e0d20a6a1b404d7c06600d88d"
+    },
+    {
+      "price": {
+        "amount": 630.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "RwandAir",
+        "duration_minutes": 950,
+        "segments": [
+          {
+            "marketing_carrier_code": "WB",
+            "flight_number": "211",
+            "operating_carrier_name": "RwandAir",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T16:05:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T15:05:00Z",
+            "arrival_airport": "KGL",
+            "arrival_time_local": "2027-03-17T21:30:00",
+            "arrival_timezone": "Africa/Kigali",
+            "arrival_time_utc": "2027-03-17T19:30:00Z",
+            "duration_minutes": 265,
+            "aircraft": "Boeing 737"
+          },
+          {
+            "marketing_carrier_code": "WB",
+            "flight_number": "700",
+            "operating_carrier_name": "RwandAir",
+            "departure_airport": "KGL",
+            "departure_time_local": "2027-03-18T00:05:00",
+            "departure_timezone": "Africa/Kigali",
+            "departure_time_utc": "2027-03-17T22:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T07:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T06:55:00Z",
+            "duration_minutes": 530,
+            "aircraft": "Airbus A330"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "52162cd963b4e4623a1b6d63841ba06a"
+    },
+    {
+      "price": {
+        "amount": 647.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Brussels Airlines",
+        "duration_minutes": 670,
+        "segments": [
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus A330"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus A330"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "3631",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T06:30:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T05:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T07:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T06:30:00Z",
+            "duration_minutes": 60,
+            "aircraft": "Airbus A320"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "6bc4293d4f6abf091724102c3ddc30b6"
+    },
+    {
+      "price": {
+        "amount": 648.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Swiss",
+        "duration_minutes": 1070,
+        "segments": [
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4545",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T06:40:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T05:40:00Z",
+            "arrival_airport": "ZRH",
+            "arrival_time_local": "2027-03-18T07:55:00",
+            "arrival_timezone": "Europe/Zurich",
+            "arrival_time_utc": "2027-03-18T06:55:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "638",
+            "operating_carrier_name": null,
+            "departure_airport": "ZRH",
+            "departure_time_local": "2027-03-18T12:50:00",
+            "departure_timezone": "Europe/Zurich",
+            "departure_time_utc": "2027-03-18T11:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T14:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T13:10:00Z",
+            "duration_minutes": 80,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 0
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "7e49759d1c651efd57a615869607ac4e"
+    },
+    {
+      "price": {
+        "amount": 648.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Swiss",
+        "duration_minutes": 1070,
+        "segments": [
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4555",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T10:05:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T09:05:00Z",
+            "arrival_airport": "ZRH",
+            "arrival_time_local": "2027-03-18T11:25:00",
+            "arrival_timezone": "Europe/Zurich",
+            "arrival_time_utc": "2027-03-18T10:25:00Z",
+            "duration_minutes": 80,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "638",
+            "operating_carrier_name": null,
+            "departure_airport": "ZRH",
+            "departure_time_local": "2027-03-18T12:50:00",
+            "departure_timezone": "Europe/Zurich",
+            "departure_time_utc": "2027-03-18T11:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T14:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T13:10:00Z",
+            "duration_minutes": 80,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 0
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "77ffd2ae1b876b6d6ee0b90744e58981"
+    },
+    {
+      "price": {
+        "amount": 648.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Swiss",
+        "duration_minutes": 1070,
+        "segments": [
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "787",
+            "operating_carrier_name": null,
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T09:25:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T08:25:00Z",
+            "arrival_airport": "ZRH",
+            "arrival_time_local": "2027-03-18T10:55:00",
+            "arrival_timezone": "Europe/Zurich",
+            "arrival_time_utc": "2027-03-18T09:55:00Z",
+            "duration_minutes": 90,
+            "aircraft": null
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "638",
+            "operating_carrier_name": null,
+            "departure_airport": "ZRH",
+            "departure_time_local": "2027-03-18T12:50:00",
+            "departure_timezone": "Europe/Zurich",
+            "departure_time_utc": "2027-03-18T11:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T14:10:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T13:10:00Z",
+            "duration_minutes": 80,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 0
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "d1912d249a8142fea804c9330ffe6245"
+    },
+    {
+      "price": {
+        "amount": 649.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Brussels Airlines",
+        "duration_minutes": 670,
+        "segments": [
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": null,
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "3631",
+            "operating_carrier_name": null,
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T06:30:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T05:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T07:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T06:30:00Z",
+            "duration_minutes": 60,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 0
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "9e679460a879185e990dbdf066656d27"
+    },
+    {
+      "price": {
+        "amount": 649.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Brussels Airlines",
+        "duration_minutes": 775,
+        "segments": [
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "369",
+            "operating_carrier_name": null,
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "SN",
+            "flight_number": "3633",
+            "operating_carrier_name": null,
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T08:15:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T07:15:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:15:00Z",
+            "duration_minutes": 60,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 0
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "84769679c023b2f8181f872b43fcb952"
+    },
+    {
+      "price": {
+        "amount": 674.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 715,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": "Turkish Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737MAX 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1825",
+            "operating_carrier_name": "Turkish Airlines",
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-17T12:45:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-17T09:45:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T14:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T13:30:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A321neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "14f394bb1f5e754f6a30ab7fb8c1c634"
+    },
+    {
+      "price": {
+        "amount": 676.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 840,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1833",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-17T14:50:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-17T11:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T16:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T15:35:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "11e852b5706ba7331804c3d20e076750"
+    },
+    {
+      "price": {
+        "amount": 676.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 880,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1827",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-17T15:30:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-17T12:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T17:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T16:15:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A359"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "ceb9fc4ea67f05db991deb286ab0ffc7"
+    },
+    {
+      "price": {
+        "amount": 676.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1860,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1821",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T07:55:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T04:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:35:00Z",
+            "duration_minutes": 220,
+            "aircraft": "Airbus A359"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "9e4b8656b0fb6f52f209535e04548e85"
+    },
+    {
+      "price": {
+        "amount": 676.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1940,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1831",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T09:05:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T06:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:55:00Z",
+            "duration_minutes": 230,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "7b8d2ca281f3d5d389e3383c8357fdfa"
+    },
+    {
+      "price": {
+        "amount": 676.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 2020,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1823",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T10:35:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T07:35:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T12:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T11:15:00Z",
+            "duration_minutes": 220,
+            "aircraft": "Airbus Industrie A330 200"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "b889ac5d1b75d122be6ef1bf0dac0aa5"
+    },
+    {
+      "price": {
+        "amount": 678.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Swiss",
+        "duration_minutes": 860,
+        "segments": [
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4551",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T06:20:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T05:20:00Z",
+            "arrival_airport": "GVA",
+            "arrival_time_local": "2027-03-18T07:35:00",
+            "arrival_timezone": "Europe/Zurich",
+            "arrival_time_utc": "2027-03-18T06:35:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus A220 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4602",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "GVA",
+            "departure_time_local": "2027-03-18T09:20:00",
+            "departure_timezone": "Europe/Zurich",
+            "departure_time_utc": "2027-03-18T08:20:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:40:00Z",
+            "duration_minutes": 80,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "76a5a5ac7ef9b2a1da2f933478d68adb"
+    },
+    {
+      "price": {
+        "amount": 678.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Swiss",
+        "duration_minutes": 930,
+        "segments": [
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T20:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T19:20:00Z",
+            "arrival_airport": "NSI",
+            "arrival_time_local": "2027-03-17T21:05:00",
+            "arrival_timezone": "Africa/Douala",
+            "arrival_time_utc": "2027-03-17T20:05:00Z",
+            "duration_minutes": 45,
+            "aircraft": "Airbus Industrie 330 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4538",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "NSI",
+            "departure_time_local": "2027-03-17T22:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:25:00Z",
+            "arrival_airport": "BRU",
+            "arrival_time_local": "2027-03-18T05:05:00",
+            "arrival_timezone": "Europe/Brussels",
+            "arrival_time_utc": "2027-03-18T04:05:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Airbus A320 Neo"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4551",
+            "operating_carrier_name": "Brussels Airlines",
+            "departure_airport": "BRU",
+            "departure_time_local": "2027-03-18T06:20:00",
+            "departure_timezone": "Europe/Brussels",
+            "departure_time_utc": "2027-03-18T05:20:00Z",
+            "arrival_airport": "GVA",
+            "arrival_time_local": "2027-03-18T07:35:00",
+            "arrival_timezone": "Europe/Zurich",
+            "arrival_time_utc": "2027-03-18T06:35:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus A220 300"
+          },
+          {
+            "marketing_carrier_code": "LX",
+            "flight_number": "4604",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "GVA",
+            "departure_time_local": "2027-03-18T10:35:00",
+            "departure_timezone": "Europe/Zurich",
+            "departure_time_utc": "2027-03-18T09:35:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T11:50:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T10:50:00Z",
+            "duration_minutes": 75,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "4849bd4ba50dffbc6797b16b3280151c"
+    },
+    {
+      "price": {
+        "amount": 707.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 965,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "876d6810c22cc6f579456c202166ab3e"
+    },
+    {
+      "price": {
+        "amount": 737.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1750,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "d78b2f6daaa48139a91ca47c1699d3b3"
+    },
+    {
+      "price": {
+        "amount": 754.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1200,
+        "segments": [
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "669",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T02:35:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T01:35:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-17T11:15:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-17T08:15:00Z",
+            "duration_minutes": 400,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1829",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-17T20:50:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-17T17:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T22:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T21:35:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": false,
+      "ignav_id": "f075debd51e1fced3880aef8b76e2512"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1150,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1821",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T07:55:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T04:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:35:00Z",
+            "duration_minutes": 220,
+            "aircraft": "Airbus A359"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "df80be7256b45c7d1a1cec505eab72a7"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1230,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1831",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T09:05:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T06:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:55:00Z",
+            "duration_minutes": 230,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "0c88ef0a56272b664416d097649434af"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1310,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1823",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T10:35:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T07:35:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T12:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T11:15:00Z",
+            "duration_minutes": 220,
+            "aircraft": "Airbus Industrie A330 200"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "ae56843c6f09ff1994a4cee18d14b042"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1445,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1825",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T12:45:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T09:45:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T14:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T13:30:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "aade94726b23df5b2d03c390efb34486"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1570,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1833",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T14:50:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T11:50:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T16:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T15:35:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "956454c3d62a940c3beb92af0349d03b"
+    },
+    {
+      "price": {
+        "amount": 989.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Turkish Airlines",
+        "duration_minutes": 1610,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "677",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:50:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:50:00Z",
+            "arrival_airport": "IST",
+            "arrival_time_local": "2027-03-18T06:50:00",
+            "arrival_timezone": "Europe/Istanbul",
+            "arrival_time_utc": "2027-03-18T03:50:00Z",
+            "duration_minutes": 360,
+            "aircraft": "Boeing 737 Max 9 Passenger"
+          },
+          {
+            "marketing_carrier_code": "TK",
+            "flight_number": "1827",
+            "operating_carrier_name": null,
+            "departure_airport": "IST",
+            "departure_time_local": "2027-03-18T15:30:00",
+            "departure_timezone": "Europe/Istanbul",
+            "departure_time_utc": "2027-03-18T12:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T17:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T16:15:00Z",
+            "duration_minutes": 225,
+            "aircraft": "Airbus Industrie 330 300"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "bags": {
+        "checked": 1
+      },
+      "has_mixed_carriers": true,
+      "ignav_id": "7c1bc18fad5bdc0d019dadb1e3e9e3b5"
+    },
+    {
+      "price": {
+        "amount": 1135.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1225,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "712",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:15:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:15:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T04:35:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T03:35:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Airbus A321 Neo"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "316",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T08:40:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T07:40:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:50:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:50:00Z",
+            "duration_minutes": 130,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "25a69bef8098ff7671cc9d947f122d1f"
+    },
+    {
+      "price": {
+        "amount": 1135.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1340,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "716",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-17T16:00:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T13:00:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-17T20:30:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-17T19:30:00Z",
+            "duration_minutes": 390,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "332",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-17T21:25:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-17T20:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-17T23:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-17T22:40:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Airbus A320 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "5645b703178f0d521b03bd0a2776b948"
+    },
+    {
+      "price": {
+        "amount": 1137.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1620,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "712",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:15:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:15:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T04:35:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T03:35:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "324",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T15:10:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T14:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T17:25:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T16:25:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "e057662e9a98b7895882c7d62d8ef098"
+    },
+    {
+      "price": {
+        "amount": 1137.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1995,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "712",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:15:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:15:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T04:35:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T03:35:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Airbus Industrie A321"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "332",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T21:25:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T20:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T23:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T22:40:00Z",
+            "duration_minutes": 135,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "0b8995ae14f46d578c87fa16ee8969da"
+    },
+    {
+      "price": {
+        "amount": 1137.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2010,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "716",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-17T16:00:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T13:00:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-17T20:30:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-17T19:30:00Z",
+            "duration_minutes": 390,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "316",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T08:40:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T07:40:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:50:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:50:00Z",
+            "duration_minutes": 130,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "5732bb75af460c5da74a39e6f322e23d"
+    },
+    {
+      "price": {
+        "amount": 1137.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2405,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "716",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-17T16:00:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T13:00:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-17T20:30:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-17T19:30:00Z",
+            "duration_minutes": 390,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "324",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T15:10:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T14:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T17:25:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T16:25:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "553002646af63ce8b191f28877a14564"
+    },
+    {
+      "price": {
+        "amount": 1157.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1140,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1042",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T08:10:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T07:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:25:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:25:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "da25774ff53e28fd486f000429dd4436"
+    },
+    {
+      "price": {
+        "amount": 1157.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1195,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1044",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T09:05:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T08:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:20:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:20:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "9b1bb134804ce55df43bad4154e06287"
+    },
+    {
+      "price": {
+        "amount": 1157.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1395,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1046",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T12:25:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T11:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T13:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T12:40:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus Industrie A320 Sharklets"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "37c62670343d96fd014bedc4c2ab9817"
+    },
+    {
+      "price": {
+        "amount": 1173.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1950,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1050",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T21:40:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T20:40:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T22:55:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T21:55:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "b7e9626b86416abe82744f9d16d6d898"
+    },
+    {
+      "price": {
+        "amount": 1189.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 3305,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "841",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T10:00:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-18T07:00:00Z",
+            "arrival_airport": "FIH",
+            "arrival_time_local": "2027-03-18T12:10:00",
+            "arrival_timezone": "Africa/Kinshasa",
+            "arrival_time_utc": "2027-03-18T11:10:00Z",
+            "duration_minutes": 250,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "98",
+            "operating_carrier_name": null,
+            "departure_airport": "FIH",
+            "departure_time_local": "2027-03-19T11:00:00",
+            "departure_timezone": "Africa/Kinshasa",
+            "departure_time_utc": "2027-03-19T10:00:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-19T21:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-19T20:30:00Z",
+            "duration_minutes": 630,
+            "aircraft": "Boeing 787 9"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "38fcf6de082c9d5f47713ebeb08740c4"
+    },
+    {
+      "price": {
+        "amount": 1189.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 3305,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "865",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T16:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-18T13:30:00Z",
+            "arrival_airport": "FIH",
+            "arrival_time_local": "2027-03-18T19:00:00",
+            "arrival_timezone": "Africa/Kinshasa",
+            "arrival_time_utc": "2027-03-18T18:00:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "98",
+            "operating_carrier_name": null,
+            "departure_airport": "FIH",
+            "departure_time_local": "2027-03-19T11:00:00",
+            "departure_timezone": "Africa/Kinshasa",
+            "departure_time_utc": "2027-03-19T10:00:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-19T21:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-19T20:30:00Z",
+            "duration_minutes": 630,
+            "aircraft": "Boeing 787 9"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "e8498cc1f5ed6fc66f69fb85f4fdbf7a"
+    },
+    {
+      "price": {
+        "amount": 1191.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1130,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "730",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:30:00Z",
+            "arrival_airport": "VIE",
+            "arrival_time_local": "2027-03-18T06:05:00",
+            "arrival_timezone": "Europe/Vienna",
+            "arrival_time_utc": "2027-03-18T05:05:00Z",
+            "duration_minutes": 395,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "OS",
+            "flight_number": "361",
+            "operating_carrier_name": null,
+            "departure_airport": "VIE",
+            "departure_time_local": "2027-03-18T07:10:00",
+            "departure_timezone": "Europe/Vienna",
+            "departure_time_utc": "2027-03-18T06:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:15:00Z",
+            "duration_minutes": 125,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "456d107e78822e69743b7785834025a4"
+    },
+    {
+      "price": {
+        "amount": 1191.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1460,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "730",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:30:00Z",
+            "arrival_airport": "VIE",
+            "arrival_time_local": "2027-03-18T06:05:00",
+            "arrival_timezone": "Europe/Vienna",
+            "arrival_time_utc": "2027-03-18T05:05:00Z",
+            "duration_minutes": 395,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "OS",
+            "flight_number": "363",
+            "operating_carrier_name": null,
+            "departure_airport": "VIE",
+            "departure_time_local": "2027-03-18T12:45:00",
+            "departure_timezone": "Europe/Vienna",
+            "departure_time_utc": "2027-03-18T11:45:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T14:45:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T13:45:00Z",
+            "duration_minutes": 120,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "3308f9509a8a888e49fb2f7ca8837dbd"
+    },
+    {
+      "price": {
+        "amount": 1193.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1735,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "730",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:30:00Z",
+            "arrival_airport": "VIE",
+            "arrival_time_local": "2027-03-18T06:05:00",
+            "arrival_timezone": "Europe/Vienna",
+            "arrival_time_utc": "2027-03-18T05:05:00Z",
+            "duration_minutes": 395,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "OS",
+            "flight_number": "367",
+            "operating_carrier_name": null,
+            "departure_airport": "VIE",
+            "departure_time_local": "2027-03-18T17:20:00",
+            "departure_timezone": "Europe/Vienna",
+            "departure_time_utc": "2027-03-18T16:20:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T19:20:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T18:20:00Z",
+            "duration_minutes": 120,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "8f061a84cb8b02574b4e1139a0e2e69d"
+    },
+    {
+      "price": {
+        "amount": 1193.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1925,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "730",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:30:00Z",
+            "arrival_airport": "VIE",
+            "arrival_time_local": "2027-03-18T06:05:00",
+            "arrival_timezone": "Europe/Vienna",
+            "arrival_time_utc": "2027-03-18T05:05:00Z",
+            "duration_minutes": 395,
+            "aircraft": "Airbus"
+          },
+          {
+            "marketing_carrier_code": "OS",
+            "flight_number": "369",
+            "operating_carrier_name": null,
+            "departure_airport": "VIE",
+            "departure_time_local": "2027-03-18T20:25:00",
+            "departure_timezone": "Europe/Vienna",
+            "departure_time_utc": "2027-03-18T19:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T22:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T21:30:00Z",
+            "duration_minutes": 125,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "666806fd483607b09524fcae8b77c7a3"
+    },
+    {
+      "price": {
+        "amount": 1215.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1390,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "700",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:20:00Z",
+            "arrival_airport": "LHR",
+            "arrival_time_local": "2027-03-18T06:35:00",
+            "arrival_timezone": "Europe/London",
+            "arrival_time_utc": "2027-03-18T06:35:00Z",
+            "duration_minutes": 495,
+            "aircraft": "Airbus A351"
+          },
+          {
+            "marketing_carrier_code": "BA",
+            "flight_number": "308",
+            "operating_carrier_name": null,
+            "departure_airport": "LHR",
+            "departure_time_local": "2027-03-18T11:15:00",
+            "departure_timezone": "Europe/London",
+            "departure_time_utc": "2027-03-18T11:15:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T13:35:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T12:35:00Z",
+            "duration_minutes": 80,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "484782e65cecf3af081bf92bcdc0f06a"
+    },
+    {
+      "price": {
+        "amount": 1217.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1760,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "700",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:20:00Z",
+            "arrival_airport": "LHR",
+            "arrival_time_local": "2027-03-18T06:35:00",
+            "arrival_timezone": "Europe/London",
+            "arrival_time_utc": "2027-03-18T06:35:00Z",
+            "duration_minutes": 495,
+            "aircraft": "Airbus A351"
+          },
+          {
+            "marketing_carrier_code": "BA",
+            "flight_number": "318",
+            "operating_carrier_name": null,
+            "departure_airport": "LHR",
+            "departure_time_local": "2027-03-18T17:20:00",
+            "departure_timezone": "Europe/London",
+            "departure_time_utc": "2027-03-18T17:20:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T19:45:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T18:45:00Z",
+            "duration_minutes": 85,
+            "aircraft": "Airbus"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "897d6be521c25717808cb108b924241c"
+    },
+    {
+      "price": {
+        "amount": 1217.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1915,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "700",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T01:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T22:20:00Z",
+            "arrival_airport": "LHR",
+            "arrival_time_local": "2027-03-18T06:35:00",
+            "arrival_timezone": "Europe/London",
+            "arrival_time_utc": "2027-03-18T06:35:00Z",
+            "duration_minutes": 495,
+            "aircraft": "Airbus A351"
+          },
+          {
+            "marketing_carrier_code": "BA",
+            "flight_number": "322",
+            "operating_carrier_name": null,
+            "departure_airport": "LHR",
+            "departure_time_local": "2027-03-18T19:55:00",
+            "departure_timezone": "Europe/London",
+            "departure_time_utc": "2027-03-18T19:55:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T22:20:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T21:20:00Z",
+            "duration_minutes": 85,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "b8d93dcbadd9308318bed3634cfbc689"
+    },
+    {
+      "price": {
+        "amount": 1223.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1995,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "923",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T14:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T13:25:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T20:55:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T17:55:00Z",
+            "duration_minutes": 270,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "716",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T16:00:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-18T13:00:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T20:30:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T19:30:00Z",
+            "duration_minutes": 390,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "332",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T21:25:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T20:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T23:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T22:40:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "1d7f8c422fafd38a91c6ecb408ad7abe"
+    },
+    {
+      "price": {
+        "amount": 1223.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2010,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "712",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:15:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:15:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T04:35:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T03:35:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "316",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T08:40:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T07:40:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:50:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:50:00Z",
+            "duration_minutes": 130,
+            "aircraft": "Airbus A321 Neo"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "22060ef406083bb453d1b45e7c3b1720"
+    },
+    {
+      "price": {
+        "amount": 1225.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2405,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "712",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:15:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:15:00Z",
+            "arrival_airport": "FCO",
+            "arrival_time_local": "2027-03-18T04:35:00",
+            "arrival_timezone": "Europe/Rome",
+            "arrival_time_utc": "2027-03-18T03:35:00Z",
+            "duration_minutes": 380,
+            "aircraft": "Boeing 787 9"
+          },
+          {
+            "marketing_carrier_code": "AZ",
+            "flight_number": "324",
+            "operating_carrier_name": null,
+            "departure_airport": "FCO",
+            "departure_time_local": "2027-03-18T15:10:00",
+            "departure_timezone": "Europe/Rome",
+            "departure_time_utc": "2027-03-18T14:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T17:25:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T16:25:00Z",
+            "duration_minutes": 135,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "240a2f04b5658989bb4bd062ceecfa3b"
+    },
+    {
+      "price": {
+        "amount": 1235.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2155,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "764",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-17T08:55:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T05:55:00Z",
+            "arrival_airport": "ATH",
+            "arrival_time_local": "2027-03-17T13:35:00",
+            "arrival_timezone": "Europe/Athens",
+            "arrival_time_utc": "2027-03-17T11:35:00Z",
+            "duration_minutes": 340,
+            "aircraft": "Airbus A321 Neo"
+          },
+          {
+            "marketing_carrier_code": "GQ",
+            "flight_number": "900",
+            "operating_carrier_name": null,
+            "departure_airport": "ATH",
+            "departure_time_local": "2027-03-18T10:40:00",
+            "departure_timezone": "Europe/Athens",
+            "departure_time_utc": "2027-03-18T08:40:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T13:15:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T12:15:00Z",
+            "duration_minutes": 215,
+            "aircraft": null
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "d377a0c67b034aa9bb5b42c461d54f92"
+    },
+    {
+      "price": {
+        "amount": 1245.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1925,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1042",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T08:10:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T07:10:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T09:25:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T08:25:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "393c6c038ef28f015d958d406e91ee5e"
+    },
+    {
+      "price": {
+        "amount": 1245.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1980,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1044",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T09:05:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T08:05:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T10:20:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T09:20:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus Industrie A321"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "46b28ac0793069acda7dc1d9680da8f2"
+    },
+    {
+      "price": {
+        "amount": 1245.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 2180,
+        "segments": [
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "962",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T01:20:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T00:20:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T08:05:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T05:05:00Z",
+            "duration_minutes": 285,
+            "aircraft": "Boeing 737 Max 8 Passenger"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "706",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:20:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:20:00Z",
+            "arrival_airport": "FRA",
+            "arrival_time_local": "2027-03-18T05:45:00",
+            "arrival_timezone": "Europe/Berlin",
+            "arrival_time_utc": "2027-03-18T04:45:00Z",
+            "duration_minutes": 445,
+            "aircraft": "Airbus A350"
+          },
+          {
+            "marketing_carrier_code": "LH",
+            "flight_number": "1046",
+            "operating_carrier_name": null,
+            "departure_airport": "FRA",
+            "departure_time_local": "2027-03-18T12:25:00",
+            "departure_timezone": "Europe/Berlin",
+            "departure_time_utc": "2027-03-18T11:25:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T13:40:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T12:40:00Z",
+            "duration_minutes": 75,
+            "aircraft": "Airbus Industrie A320 Sharklets"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "e9d78f8ec2571615c37992e9752b56a6"
+    },
+    {
+      "price": {
+        "amount": 1279.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1190,
+        "segments": [
+          {
+            "marketing_carrier_code": "KP",
+            "flight_number": "35",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T10:40:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T09:40:00Z",
+            "arrival_airport": "LFW",
+            "arrival_time_local": "2027-03-17T11:25:00",
+            "arrival_timezone": "Africa/Lome",
+            "arrival_time_utc": "2027-03-17T11:25:00Z",
+            "duration_minutes": 105,
+            "aircraft": "Boeing 737 800"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "515",
+            "operating_carrier_name": null,
+            "departure_airport": "LFW",
+            "departure_time_local": "2027-03-17T13:00:00",
+            "departure_timezone": "Africa/Lome",
+            "departure_time_utc": "2027-03-17T13:00:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T21:25:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T18:25:00Z",
+            "duration_minutes": 325,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "db93b132c2288d5d785d475bd27f519f"
+    },
+    {
+      "price": {
+        "amount": 1279.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Ethiopian Airlines",
+        "duration_minutes": 1205,
+        "segments": [
+          {
+            "marketing_carrier_code": "KP",
+            "flight_number": "39",
+            "operating_carrier_name": null,
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T10:25:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T09:25:00Z",
+            "arrival_airport": "LFW",
+            "arrival_time_local": "2027-03-17T11:10:00",
+            "arrival_timezone": "Africa/Lome",
+            "arrival_time_utc": "2027-03-17T11:10:00Z",
+            "duration_minutes": 105,
+            "aircraft": "Boeing 737 800"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "515",
+            "operating_carrier_name": null,
+            "departure_airport": "LFW",
+            "departure_time_local": "2027-03-17T13:00:00",
+            "departure_timezone": "Africa/Lome",
+            "departure_time_utc": "2027-03-17T13:00:00Z",
+            "arrival_airport": "ADD",
+            "arrival_time_local": "2027-03-17T21:25:00",
+            "arrival_timezone": "Africa/Addis_Ababa",
+            "arrival_time_utc": "2027-03-17T18:25:00Z",
+            "duration_minutes": 325,
+            "aircraft": "Boeing 787"
+          },
+          {
+            "marketing_carrier_code": "ET",
+            "flight_number": "734",
+            "operating_carrier_name": null,
+            "departure_airport": "ADD",
+            "departure_time_local": "2027-03-18T00:30:00",
+            "departure_timezone": "Africa/Addis_Ababa",
+            "departure_time_utc": "2027-03-17T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T06:30:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T05:30:00Z",
+            "duration_minutes": 480,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": true,
+      "ignav_id": "7f9906eaa73f0bc96e6b7ebd2ba44df2"
+    },
+    {
+      "price": {
+        "amount": 1425.0,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "carrier": "Air France",
+        "duration_minutes": 440,
+        "segments": [
+          {
+            "marketing_carrier_code": "AF",
+            "flight_number": "822",
+            "operating_carrier_name": "Air France",
+            "departure_airport": "DLA",
+            "departure_time_local": "2027-03-17T22:30:00",
+            "departure_timezone": "Africa/Douala",
+            "departure_time_utc": "2027-03-17T21:30:00Z",
+            "arrival_airport": "CDG",
+            "arrival_time_local": "2027-03-18T05:50:00",
+            "arrival_timezone": "Europe/Paris",
+            "arrival_time_utc": "2027-03-18T04:50:00Z",
+            "duration_minutes": 440,
+            "aircraft": "Airbus A350"
+          }
+        ]
+      },
+      "cabin_class": "economy",
+      "has_mixed_carriers": false,
+      "ignav_id": "dffe30dfdb722412639121f9f519d979"
+    }
+  ],
+  "observed_at": "2026-12-17T15:56:20.276149Z"
+}

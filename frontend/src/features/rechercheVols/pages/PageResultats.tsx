@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Info, Sparkles } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { depuisParametres } from "@/features/explorer/utils/parametresRecherche";
 import { BarreTri } from "../components/BarreTri";
@@ -69,6 +69,19 @@ function versTrajetRetour(v: Vol): Vol {
         lieuDepart: v.lieuArrivee,
         lieuArrivee: v.lieuDepart,
         dateDepart: v.dateRetour ?? v.dateDepart,
+    };
+}
+
+/** Construit l'offre finale après le choix séparé de l'aller et du retour. */
+function combinerAllerEtRetour(aller: Vol, retour: Vol): Vol {
+    return {
+        ...aller,
+        prix: aller.prix + retour.prix,
+        dateRetour: retour.dateDepart,
+        departRetour: retour.depart,
+        arriveeRetour: retour.arrivee,
+        dureeRetour: retour.duree,
+        escaleRetour: retour.escale,
     };
 }
 
@@ -155,7 +168,11 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
      window.scrollTo({ top: 0, behavior: "smooth" });
      return;
         }
-        voirVol(original); // retour choisi → page récapitulative comme avant
+        // Le retour affiché est déjà inversé pour l'étape de sélection.
+        // On reconstitue ensuite une offre complète avec deux trajets distincts.
+        if (!allerChoisi) return;
+        const offreComplete = combinerAllerEtRetour(allerChoisi, volAffiche);
+        voirVol(offreComplete);
     }
 
     /** Ouvre la page détail en lui transmettant le vol et le contexte de la recherche. */
@@ -227,8 +244,8 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
     function titre(): string {
  if (recherche.enCours) return "Recherche des vols en cours…";
         if (etape === "aller") return `${nbEtape} vol${nbEtape > 1 ? "s" : ""} aller. Choisissez le vôtre.`;
- if (etape === "retour") return `${nbEtape} retour${nbEtape > 1 ? "s" : ""}. Et de bonnes raisons.`;
-        return `${nb} vol${nb > 1 ? "s" : ""}. Et de bonnes raisons.`;
+ if (etape === "retour") return `${nbEtape} retour${nbEtape > 1 ? "s" : ""}.`;
+        return `${nb} vol${nb > 1 ? "s" : ""}.`;
     }
 
     return (
@@ -290,7 +307,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
    onBasculerCompagnie={filtrage.basculerCompagnie}
           onReinitialiser={filtrage.reinitialiser}
       />
-      <Encart titre="Pourquoi cet ordre ?" icone={Sparkles}>
+      <Encart titre="Pourquoi cet ordre ?">
           Vos critères et les choix de profils proches sont combinés. Les raisons restent visibles sur chaque vol.
       </Encart>
       <Encart titre="Première connexion ?" icone={Info}>
@@ -335,7 +352,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
     // Aux étapes aller et retour, chaque carte ne montre qu'un trajet
     allerRetour={etape === "unique" ? recherche.saisie.allerRetour : false}
            legendePrix={
- etape === "aller" ? "A/R dès / pers." : etape === "retour" ? "aller-retour / pers." : undefined
+ etape === "aller" ? "aller / pers." : etape === "retour" ? "retour / pers." : undefined
            }
            libelleAction={
         etape === "aller" ? "Choisir cet aller" : etape === "retour" ? "Choisir ce retour" : undefined

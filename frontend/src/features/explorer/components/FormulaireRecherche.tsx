@@ -1,8 +1,10 @@
-import type { ReactNode, SubmitEvent } from "react";
-import { Calendar, Search, User, Wallet, type LucideIcon } from "lucide-react";
+import { useEffect, type ReactNode, type SubmitEvent } from "react";
+import { Search, User, Wallet, type LucideIcon } from "lucide-react";
 import { Bouton } from "@/components/ui/Bouton";
+import { SelecteurDate } from "@/components/ui/SelecteurDate";
 import { ChampAeroport } from "@/features/referentiel";
 import type { CriteresRecherche } from "../hooks/useExplorer";
+import { useDatesDisponibles } from "../hooks/useDatesDisponibles";
 
 type Props = {
   criteres: CriteresRecherche;
@@ -30,65 +32,85 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
     onRechercher();
   }
 
+  // Jours qui ont des vols en base pour cette route et ce type de trajet.
+  const dates = useDatesDisponibles(
+    criteres.origine || null,
+    criteres.destination || null,
+    criteres.aller_retour,
+    criteres.date_depart || null,
+  );
+
+  // Route ou type de trajet modifié : une date devenue impossible est retirée,
+  // pour que la personne en choisisse une autre dans le calendrier.
+  useEffect(() => {
+    if (dates.departs && criteres.date_depart && !dates.departs.has(criteres.date_depart)) {
+      onChange({ ...criteres, date_depart: "", date_retour: null });
+    } else if (dates.retours && criteres.date_retour && !dates.retours.has(criteres.date_retour)) {
+      onChange({ ...criteres, date_retour: null });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- réagit uniquement aux nouvelles disponibilités
+  }, [dates.departs, dates.retours]);
+
+  const routeChoisie = Boolean(criteres.origine && criteres.destination);
+  const datesCompletes = Boolean(criteres.date_depart) && (!criteres.aller_retour || Boolean(criteres.date_retour));
+
   return (
     <form onSubmit={soumettre} className="mt-6 bg-white p-5 sm:p-8">
       {/* Type de voyage */}
       <div role="group" aria-label="Type de voyage" className="flex gap-2">
-        <BoutonTypeVoyage actif={criteres.aller_retour} onClick={() => modifier("aller_retour", true)}>
+ <BoutonTypeVoyage actif={criteres.aller_retour} onClick={() => modifier("aller_retour", true)}>
           Aller-retour
         </BoutonTypeVoyage>
-        <BoutonTypeVoyage actif={!criteres.aller_retour} onClick={() => modifier("aller_retour", false)}>
+ <BoutonTypeVoyage actif={!criteres.aller_retour} onClick={() => modifier("aller_retour", false)}>
           Aller simple
-        </BoutonTypeVoyage>
+ </BoutonTypeVoyage>
       </div>
 
       {/* Départ et destination */}
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        <ChampAeroport
+ <ChampAeroport
           libelle="Au départ de"
           code={criteres.origine}
           onChoisir={a => modifier("origine", a.code_iata)}
           onEffacer={() => modifier("origine", "")}
         />
         <ChampAeroport
-          libelle="Envie d’aller à"
+   libelle="Envie d’aller à"
           code={criteres.destination}
-          onChoisir={a => modifier("destination", a.code_iata)}
+   onChoisir={a => modifier("destination", a.code_iata)}
           onEffacer={() => modifier("destination", "")}
         />
       </div>
 
       {/* Une colonne sur petit mobile pour préserver les libellés et les champs date. */}
       <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <ChampRecherche libelle="Date de départ" icone={Calendar}>
-          <input
-            type="date"
-            required
-            className={classeSaisie}
-            value={criteres.date_depart}
-            onChange={e => modifier("date_depart", e.target.value)}
-          />
-        </ChampRecherche>
-        <ChampRecherche libelle="Date de retour" icone={Calendar}>
-          <input
-            type="date"
-            required={criteres.aller_retour}
-            disabled={!criteres.aller_retour}
-            min={criteres.date_depart}
-            className={classeSaisie}
-            value={criteres.date_retour ?? ""}
-            onChange={e => modifier("date_retour", e.target.value)}
-          />
-        </ChampRecherche>
+ <SelecteurDate
+          libelle="Date de départ"
+   valeur={criteres.date_depart}
+   onChoisir={jour => modifier("date_depart", jour)}
+   joursDisponibles={dates.departs}
+   chargement={dates.chargementDeparts}
+   desactive={!routeChoisie}
+          indication={routeChoisie ? "Choisir une date" : "Choisissez d’abord départ et destination"}
+        />
+        <SelecteurDate
+   libelle="Date de retour"
+   valeur={criteres.date_retour ?? ""}
+   onChoisir={jour => modifier("date_retour", jour)}
+   joursDisponibles={dates.retours}
+          chargement={dates.chargementRetours}
+          desactive={!criteres.aller_retour || !routeChoisie || !criteres.date_depart}
+   indication={criteres.aller_retour ? "Choisissez d’abord l’aller" : "Aller simple : pas de retour"}
+ />
         <ChampRecherche libelle="Passagers" icone={User}>
           <select
             className={classeSaisie}
-            value={criteres.nb_passagers}
-            onChange={e => modifier("nb_passagers", Number(e.target.value))}
+     value={criteres.nb_passagers}
+     onChange={e => modifier("nb_passagers", Number(e.target.value))}
           >
-            <option value={1}>1 adulte</option>
-            <option value={2}>2 adultes</option>
-            <option value={3}>3 adultes</option>
+     <option value={1}>1 adulte</option>
+     <option value={2}>2 adultes</option>
+     <option value={3}>3 adultes</option>
           </select>
         </ChampRecherche>
         <ChampRecherche libelle={`Budget max. par personne${criteres.aller_retour ? " (A/R)" : ""} · €`}>
@@ -107,19 +129,19 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
       {/* Préférences + bouton de recherche */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap gap-5 text-[13px] text-encre">
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              className="accent-principal"
-              checked={criteres.direct_seulement}
-              onChange={e => modifier("direct_seulement", e.target.checked)}
-            />
+   <label className="flex items-center gap-2">
+     <input
+       type="checkbox"
+       className="accent-principal"
+       checked={criteres.direct_seulement}
+       onChange={e => modifier("direct_seulement", e.target.checked)}
+     />
             Vols directs uniquement
           </label>
         </div>
-        <Bouton type="submit" disabled={enCours || !criteres.origine || !criteres.destination}>
+        <Bouton type="submit" disabled={enCours || !routeChoisie || !datesCompletes}>
           {enCours ? "Recherche…" : "Trouver mes vols"}
-          <Search aria-hidden="true" className="size-4" />
+   <Search aria-hidden="true" className="size-4" />
         </Bouton>
       </div>
     </form>
@@ -133,7 +155,7 @@ function ChampRecherche({ libelle, icone: Icone, children }: { libelle: string; 
       <span className="mb-1.5 block text-[11px] font-semibold text-encre">{libelle}</span>
       {/* focus-within : la bordure change de couleur quand le champ intérieur a le focus */}
       <div className="flex min-h-11 items-center gap-2 rounded-lg border border-trait bg-white px-3 focus-within:border-principal">
-        {Icone && <Icone aria-hidden="true" className="size-4 shrink-0 text-principal" />}
+ {Icone && <Icone aria-hidden="true" className="size-4 shrink-0 text-principal" />}
         {children}
       </div>
     </label>
