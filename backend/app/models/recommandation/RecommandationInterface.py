@@ -2,6 +2,7 @@
 from abc import ABC, abstractmethod
 from typing import Optional
 from uuid import UUID
+from app.constantes import DEVISE_REFERENCE
 from app.models.vol.Vol import Vol
 
 
@@ -43,11 +44,13 @@ class RecommandationInterface(ABC):
         ou aller simple selon `aller_retour`."""
     
     @abstractmethod
-    def moyenne_embedding(self) -> Optional[list[float]]:
-        """Vecteur moyen des embeddings du catalogue, ou None si aucun vol n'en a."""
+    def moyenne_embedding(self, devise: str = DEVISE_REFERENCE) -> Optional[list[float]]:
+        """Vecteur moyen des embeddings des vols en `devise`, ou None si aucun vol n'en a."""
     
     @abstractmethod
-    def profil_depuis_interactions(self, utilisateur_id: UUID) -> Optional[list[float]]:
-        """Profil de l'utilisateur : moyenne pondérée des embeddings des vols
+    def profil_depuis_interactions(
+        self, utilisateur_id: UUID, devise: str = DEVISE_REFERENCE
+    ) -> Optional[list[float]]:
+        """Profil de l'utilisateur (vols en `devise` uniquement) : moyenne pondérée des embeddings des vols
         favoris, jugés pertinents ou réservés, éloignée des vols jugés non pertinents.
         None s'il n'y a aucune interaction positive."""

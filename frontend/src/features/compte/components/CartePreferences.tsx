@@ -8,6 +8,7 @@ import {
 } from "@/features/preferences";
 import { ChampAeroport } from "@/features/referentiel/components/ChampAeroport";
 import { messageErreur } from "../utils/messageErreur";
+import { budgetEurVersUsd, budgetUsdVersEur } from "@/lib/devises";
 
 // Le code aéroport IATA = exactement 3 lettres (ex. CDG, ORY, JFK).
 // Le code vient toujours de la liste de ChampAeroport, mais on garde ce garde-fou.
@@ -122,14 +123,14 @@ export function CartePreferences() {
                     {/* Budget et escales côte à côte (empilés sur petit écran) */}
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="block">
-                            <span className={CLASSES_LIBELLE}>Budget A/R / pers. (USD)</span>
+                            <span className={CLASSES_LIBELLE}>Budget A/R / pers. (€)</span>
                             <input
                                 type="number"
                                 min={0}
                                 step={10}
-                                value={preferences.budget_max ?? ""}
+                                value={preferences.budget_max === null ? "" : budgetUsdVersEur(preferences.budget_max)} // stocké en USD, affiché en €
                                 onChange={(e) =>
-                                    modifierChamp("budget_max", e.target.value === "" ? null : Number(e.target.value))
+                                    modifierChamp("budget_max", e.target.value === "" ? null : budgetEurVersUsd(Number(e.target.value)))
                                 }
                                 className={CLASSES_CHAMP}
                             />

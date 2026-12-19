@@ -1,3 +1,4 @@
+import { formaterEuros, respecteBudget } from "@/lib/devises";
 import type { SaisieRecherche, Vol } from "./types";
 
 /** Données envoyées par PageResultats à PageDetailVol (via l'état de navigation). */
@@ -57,10 +58,10 @@ export function formaterPeriode(saisie: SaisieRecherche): string {
 /** Les raisons affichées dans « Pourquoi on vous recommande ce vol ». */
 export function raisonsRecommandation(vol: Vol, budget: number) {
     const raisons: { titre: string; detail: string }[] = [];
-    if (vol.prix <= budget) {
+    if (respecteBudget(vol.prix, budget)) {
         raisons.push({
-            titre: `${Math.round(budget - vol.prix)} € sous votre budget`,
-            detail: `${vol.prix} € par personne, pour un maximum renseigné de ${budget} €.`,
+            titre: `${Math.max(0, Math.round(budget - vol.prix))} € sous votre budget`,
+            detail: `${formaterEuros(vol.prix)} par personne, pour un maximum renseigné de ${formaterEuros(budget)}.`,
         });
     }
     raisons.push(

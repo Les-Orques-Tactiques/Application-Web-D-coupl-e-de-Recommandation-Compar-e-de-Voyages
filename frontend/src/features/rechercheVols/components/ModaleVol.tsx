@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { formaterEuros } from "@/lib/devises";
 import { dureeLisible } from "../utils/formats";
 import { boutonSecondaire } from "../utils/styles";
 import type { Vol } from "../utils/types";
@@ -25,7 +26,7 @@ export function ModaleVol({ vol, dates, depuisLaBase, onFermer }: PropsModaleVol
                 className="mx-auto my-[10vh] max-w-lg rounded-2xl bg-white p-7 shadow-xl"
                 onClick={e => e.stopPropagation()} // un clic DANS la fenêtre ne la ferme pas
             >
-                <h2 className="text-2xl text-encre">{vol.compagnie} · {vol.prix} €</h2>
+                <h2 className="text-2xl text-encre">{vol.compagnie} · {formaterEuros(vol.prix)}</h2>
                 <p className="mt-4 text-sm text-attenue">{vol.lieuDepart} → {vol.lieuArrivee} · {dates}</p>
                 <p className="mt-2 text-sm text-encre">{vol.depart} → {vol.arrivee} · {dureeLisible(vol.duree)}</p>
                 <p className="mt-4 rounded-lg bg-menthe p-4 text-xs leading-6 text-encre">

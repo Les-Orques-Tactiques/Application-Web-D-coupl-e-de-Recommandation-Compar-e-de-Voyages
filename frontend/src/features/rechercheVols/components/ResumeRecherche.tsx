@@ -1,4 +1,5 @@
 import { Plane, SlidersHorizontal } from "lucide-react";
+import { formaterEuros } from "@/lib/devises";
 import { formaterDates, pluriel } from "../utils/formats";
 import { boutonSecondaire } from "../utils/styles";
 import type { SaisieRecherche } from "../utils/types";
@@ -45,7 +46,7 @@ export function ResumeRecherche({ saisie, budget, edition, onModifier, onBascule
                     </p>
                     <p className="mt-1 text-[11px] text-attenue">
                         {formaterDates(saisie)} · {saisie.allerRetour ? "Aller-retour" : "Aller simple"} ·{" "}
-                        {pluriel(saisie.passagers, "adulte")} · Budget {budget} €
+                        {pluriel(saisie.passagers, "adulte")} · Budget {formaterEuros(budget)}
                     </p>
                 </div>
             </div>

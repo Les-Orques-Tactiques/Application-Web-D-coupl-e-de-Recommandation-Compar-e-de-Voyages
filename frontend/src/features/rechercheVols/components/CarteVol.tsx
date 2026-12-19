@@ -1,4 +1,5 @@
 import { ArrowRight, Heart, Plane, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { formaterEuros } from "@/lib/devises";
 import { dureeLisible } from "../utils/formats";
 import { boutonPrincipal, boutonSecondaire } from "../utils/styles";
 import type { Avis, Vol } from "../utils/types";
@@ -102,7 +103,7 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
 
                 {/* Prix : sous les horaires sur mobile, à droite et centré sur desktop */}
                 <div className="text-right">
-                    <p className="text-2xl tracking-tight text-encre">{vol.prix} €</p>
+                    <p className="text-2xl tracking-tight text-encre">{formaterEuros(vol.prix)}</p>
                     <p className="text-[9px] text-attenue">{legendePrix ?? `${allerRetour ? "aller-retour" : "aller simple"} / pers.`}</p>
                 </div>
             </div>

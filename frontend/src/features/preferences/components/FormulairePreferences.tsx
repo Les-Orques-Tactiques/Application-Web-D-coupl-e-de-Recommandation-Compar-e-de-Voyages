@@ -5,6 +5,7 @@ import { Bandeau } from "@/components/ui/Bandeau";
 import { Bouton } from "@/components/ui/Bouton";
 import { Champ } from "@/components/ui/Champ";
 import { ErreurApi } from "@/lib/clientApi";
+import { budgetEurVersUsd } from "@/lib/devises";
 import { useAuth } from "@/features/auth";
 import { ChampAeroport } from "@/features/referentiel";
 import { definirLieuDepart, enregistrerOnboarding, passerOnboarding } from "../services/preferenceServices";
@@ -33,7 +34,8 @@ const ESCALES_PAR_TRAJET: Record<ChoixPreferences["trajet"], number | null> = {
 function versCorpsApi(choix: ChoixPreferences): PreferencesModifiables {
   return {
     aeroport_habituel: choix.aeroport === "" ? null : choix.aeroport,
-    budget_max: choix.budget,
+    // saisi en euros, stocké en USD (devise du backend)
+    budget_max: choix.budget === null ? null : budgetEurVersUsd(choix.budget),
     escales_max: ESCALES_PAR_TRAJET[choix.trajet],
     compagnies_preferees: choix.compagnies,
   };
@@ -213,7 +215,7 @@ async function utiliserPosition() {
         <h2 className="mt-10 text-[22px] tracking-tight">Votre budget de référence</h2>
         <Champ
           className="mt-5"
-          libelle="Maximum par personne · aller-retour · USD"
+          libelle="Maximum par personne · aller-retour · €"
           icone={Wallet}
           type="number"
           min={0}

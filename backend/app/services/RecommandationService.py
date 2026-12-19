@@ -8,9 +8,10 @@ from app.models.vol.Vol import Vol
 from app.services.PreferenceService import PreferenceService
 from app.models.vol.CriteresRecherche import CriteresRecherche
 from app.services.EmbeddingService import profil_depuis_preferences
+from app.constantes import DEVISE_REFERENCE
 
 
-DEVISE_BUDGET = "USD"
+DEVISE_BUDGET = DEVISE_REFERENCE  # alias conservé pour compatibilité
 
 
 class RecommandationService:

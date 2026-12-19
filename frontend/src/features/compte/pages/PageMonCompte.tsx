@@ -3,6 +3,7 @@ import { Heart, History, ShieldCheck, SlidersHorizontal, UserRound } from "lucid
 import { useAuth } from "@/features/auth";
 import { lirePreferences } from "@/features/preferences";
 import { versParametres } from "@/features/explorer/utils/parametresRecherche";
+import { budgetUsdVersEur, usdVersEur } from "@/lib/devises";
 import { convertirVolExplorer } from "@/features/rechercheVols/utils/recherche";
 import type { EtatPageDetailVol } from "@/features/rechercheVols/pages/PageDetailVol";
 import {
@@ -44,7 +45,7 @@ export default function PageMonCompte() {
                 allerRetour: vol.aller_retour,
                 passagers: 1,
             },
-            budget: vol.prix,
+            budget: usdVersEur(vol.prix), // même unité que vol.prix converti (euros)
             depuisLaBase: true,
             nbResultats: explorer.favoris.length,
             retour: "/mon-compte",
@@ -69,7 +70,8 @@ export default function PageMonCompte() {
             date_retour: recherche.date_retour ?? "",
             aller_retour: recherche.aller_retour,
             nb_passagers: recherche.nb_passagers,
-            budget_max: recherche.budget_max ?? 1000, // pas de budget enregistré → budget large
+            // historique enregistré en USD → euros ; pas de budget enregistré → budget large
+     budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : 1000,
             direct_seulement: false,
         };
         navigate(`/resultats?${versParametres(criteres).toString()}`);

@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from typing import Optional
 from uuid import UUID
 
+from app.constantes import DEVISE_REFERENCE
 from app.models.vol.CriteresRecherche import CriteresRecherche
 from app.models.vol.Vol import Vol
 
@@ -25,9 +26,9 @@ class VolInterface(ABC):
         None si inconnu."""
 
     @abstractmethod
-    def lister_sans_embedding(self, limite: int = 1000) -> list[Vol]:
+    def lister_sans_embedding(self, limite: int = 1000, devise: str = DEVISE_REFERENCE) -> list[Vol]:
         """Vols dont l'embedding (approche A) n'est pas encore calculé, par lots de
-        `limite`. Liste vide quand tout est calculé."""
+        `limite`, uniquement dans `devise`. Liste vide quand tout est calculé."""
 
     @abstractmethod
     def ecrire_embeddings(self, embeddings: dict[UUID, list[float]]) -> int:

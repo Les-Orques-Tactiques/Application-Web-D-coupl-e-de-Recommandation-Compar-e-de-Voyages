@@ -3,6 +3,7 @@ from datetime import timedelta
 from typing import Optional
 from uuid import UUID
 
+from app.constantes import DEVISE_REFERENCE
 from app.database.initdb import get_db_cursor
 from app.models.vol.CriteresRecherche import CriteresRecherche
 from app.models.vol.Vol import Vol
@@ -133,18 +134,20 @@ class VolDAO(VolInterface):
 
     # --- Embeddings (approche A) -------------------------------------------
 
-    def lister_sans_embedding(self, limite: int = 1000) -> list[Vol]:
-        """Vols dont l'embedding n'est pas encore calculé, par lots."""
+    def lister_sans_embedding(self, limite: int = 1000, devise: str = DEVISE_REFERENCE) -> list[Vol]:
+        """Vols dont l'embedding n'est pas encore calculé, par lots.
+        Seuls les vols dans `devise` sont retenus (prix comparables)."""
         with get_db_cursor() as cursor:
             cursor.execute(
                 f"""
                 SELECT {COLONNES}
                 {JOINTURE}
                 WHERE v.embedding IS NULL
+    AND v.devise = %s
                 ORDER BY v.id
                 LIMIT %s;
                 """,
-                (limite,),
+                (devise, limite),
             )
             return [Vol.from_row(row) for row in cursor.fetchall()]
 

@@ -1,5 +1,6 @@
 import type { Vol } from "@/features/explorer";
 import { convertirVolExplorer } from "@/features/rechercheVols/utils/recherche";
+import { usdVersEur } from "@/lib/devises";
 import type { EtatPageDetailVol } from "@/features/rechercheVols/pages/PageDetailVol";
 
 /**
@@ -21,7 +22,7 @@ export function construireEtatDetailVol(
             allerRetour: vol.aller_retour,
             passagers: 1,
         },
-        budget: vol.prix,
+        budget: usdVersEur(vol.prix), // même unité que vol.prix converti (euros)
         depuisLaBase: true,
         nbResultats: nbFavoris,
         retour: "/favoris",

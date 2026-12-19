@@ -27,6 +27,7 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from app.settings import settings
+from service_externe.api.filtre_prix import est_aberrant, seuil_aberrant
 
 import psycopg2
 import requests
@@ -169,8 +170,11 @@ def normaliser(cur, ingestion_id, donnees):
     """Insère (ou met à jour le prix de) chaque itinéraire aérien. Retourne (nouveaux, mis_a_jour)."""
     assurer_aeroports(cur, donnees)
     nouveaux = maj = 0
+    # Prix aberrants (filtre_prix.py) : seuil calculé une seule fois par réponse Ignav.
+    seuil = seuil_aberrant(donnees["itineraries"])
+    ecartes = sum(1 for it in donnees["itineraries"] if not contient_non_aerien(it) and est_aberrant(it, seuil))
     for it in donnees["itineraries"]:
-        if contient_non_aerien(it):
+        if contient_non_aerien(it) or est_aberrant(it, seuil):
             continue
         aller = it["outbound"]
         retour = it.get("inbound")
@@ -209,6 +213,8 @@ def normaliser(cur, ingestion_id, donnees):
                 inserer_segments(cur, vol_id, retour, "retour")
         else:
             maj += 1
+    if ecartes:
+        print(f"  {ecartes} offre(s) au prix aberrant ignorée(s), seuil {seuil:.0f} USD")
     return nouveaux, maj
 
 

@@ -3,6 +3,7 @@ from typing import Optional
 from uuid import UUID
 from app.models.vol.Vol import Vol
 
+from app.constantes import DEVISE_REFERENCE
 from app.database.initdb import get_db_cursor
 from app.models.recommandation.Recommandation import Recommandation
 from app.models.recommandation.RecommandationInterface import RecommandationInterface
@@ -132,13 +133,19 @@ class RecommandationDAO(RecommandationInterface):
             vols.append(Vol.from_row(ligne))
         return vols
 
-    def moyenne_embedding(self) -> Optional[list[float]]:
+    def moyenne_embedding(self, devise: str = DEVISE_REFERENCE) -> Optional[list[float]]:
         with get_db_cursor() as cursor:
-            cursor.execute("SELECT AVG(embedding)::text AS moy FROM vols WHERE embedding IS NOT NULL;")
+            cursor.execute(
+         "SELECT AVG(embedding)::text AS moy FROM vols "
+         "WHERE embedding IS NOT NULL AND devise = %s;",
+         (devise,),
+     )
             ligne = cursor.fetchone()
             return json.loads(ligne["moy"]) if ligne and ligne["moy"] else None
 
-    def profil_depuis_interactions(self, utilisateur_id: UUID) -> Optional[list[float]]:
+    def profil_depuis_interactions(
+        self, utilisateur_id: UUID, devise: str = DEVISE_REFERENCE
+    ) -> Optional[list[float]]:
         with get_db_cursor() as cursor:
             cursor.execute(
                 """
@@ -147,9 +154,10 @@ class RecommandationDAO(RecommandationInterface):
                 JOIN vols v ON v.id = i.vol_id
                 WHERE i.utilisateur_id = %s
                   AND i.type IN ('favori', 'avis_pertinent', 'reserver', 'avis_non_pertinent')
-                  AND v.embedding IS NOT NULL;
+                  AND v.embedding IS NOT NULL
+    AND v.devise = %s;
                 """,
-                (utilisateur_id,),
+                (utilisateur_id, devise),
             )
             lignes = cursor.fetchall()
 

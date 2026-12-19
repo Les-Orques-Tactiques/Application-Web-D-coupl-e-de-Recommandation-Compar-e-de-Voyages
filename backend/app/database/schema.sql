@@ -226,8 +226,9 @@ CREATE INDEX IF NOT EXISTS idx_vols_recherche
 CREATE INDEX IF NOT EXISTS idx_vols_prix     ON vols (prix);
 CREATE INDEX IF NOT EXISTS idx_vols_ignav_id ON vols (ignav_id);
 -- Approche A : distance euclidienne (opérateur <->), donc vector_l2_ops.
--- CREATE INDEX IF NOT EXISTS idx_vols_embedding
---     ON vols USING hnsw (embedding vector_l2_ops);
+-- (Un index en vector_cosine_ops serait ignoré par ORDER BY embedding <-> ...)
+CREATE INDEX IF NOT EXISTS idx_vols_embedding
+    ON vols USING hnsw (embedding vector_l2_ops);
 
 DROP TRIGGER IF EXISTS trg_vols_modifie_le ON vols;
 CREATE TRIGGER trg_vols_modifie_le

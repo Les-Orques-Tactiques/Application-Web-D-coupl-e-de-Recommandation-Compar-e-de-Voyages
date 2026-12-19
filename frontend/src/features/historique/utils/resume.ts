@@ -1,5 +1,6 @@
 import type { RechercheHistorique } from "@/features/explorer";
 import { formaterDate } from "@/features/explorer/utils/formatage";
+import { budgetUsdVersEur, formaterEuros } from "@/lib/devises";
 
 /** Ligne de détail : dates, type de trajet, passagers, budget, escales. */
 export function resume(r: RechercheHistorique): string {
@@ -13,7 +14,7 @@ export function resume(r: RechercheHistorique): string {
     }
     morceaux.push(r.aller_retour ? "aller-retour" : "aller simple");
     morceaux.push(`${r.nb_passagers} passager${r.nb_passagers > 1 ? "s" : ""}`);
-    if (r.budget_max !== null) morceaux.push(`max ${r.budget_max} USD`);
+    if (r.budget_max !== null) morceaux.push(`max ${formaterEuros(budgetUsdVersEur(r.budget_max))}`);
     // autres_criteres est un objet libre (JSONB) : on vérifie le type avant de s'en servir
     const escales = r.autres_criteres.escales_max;
     if (escales === 0) morceaux.push("direct");

@@ -21,7 +21,7 @@ export function PastillesBudget({ valeur, onChange }: PropsPastillesBudget) {
               choisi ? "bg-profond text-white" : "bg-menthe text-encre hover:bg-trait"
             }`}
           >
-            {montant === null ? "Sans limite" : `${montant} USD`}
+            {montant === null ? "Sans limite" : `${montant} €`}
 
           </button>
         );

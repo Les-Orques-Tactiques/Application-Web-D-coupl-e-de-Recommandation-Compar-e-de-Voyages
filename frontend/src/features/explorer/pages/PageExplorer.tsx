@@ -5,6 +5,7 @@ import { useAuth } from "@/features/auth";
 import { lirePreferences } from "@/features/preferences";
 import { versParametres } from "@/features/explorer/utils/parametresRecherche";
 import { convertirVolExplorer } from "@/features/rechercheVols/utils/recherche";
+import { budgetUsdVersEur } from "@/lib/devises";
 import type { EtatPageDetailVol } from "@/features/rechercheVols/pages/PageDetailVol";
 import {
   BandeauExplorer,
@@ -83,7 +84,8 @@ export default function PageExplorer() {
         setCriteres((c) => ({
           ...c,
           origine: p.aeroport_habituel ?? c.origine,
-          budget_max: p.budget_max ?? c.budget_max,
+          // préférences stockées en USD → formulaire en euros
+          budget_max: p.budget_max !== null ? budgetUsdVersEur(p.budget_max) : c.budget_max,
           direct_seulement: p.escales_max === null ? c.direct_seulement : p.escales_max === 0,
         }));
       })
@@ -127,7 +129,8 @@ export default function PageExplorer() {
       date_retour: recherche.date_retour ?? c.date_retour,
       aller_retour: recherche.aller_retour,
       nb_passagers: recherche.nb_passagers,
-      budget_max: recherche.budget_max ?? c.budget_max,
+      // historique enregistré en USD → formulaire en euros
+      budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : c.budget_max,
     }));
     changerOnglet("explorer");
   }
@@ -164,7 +167,7 @@ export default function PageExplorer() {
     if (afficherRecommandations) {
       if (explorer.chargementRecommandations) return "Préparation de vos recommandations…";
       if (explorer.erreurRecommandations) return explorer.erreurRecommandations;
-      return `Aucun ${criteres.aller_retour ? "aller-retour" : "aller simple"} à venir en USD n’est disponible pour votre aéroport habituel dans le catalogue. Vous pouvez lancer une recherche avec un autre départ.`;
+      return `Aucun ${criteres.aller_retour ? "aller-retour" : "aller simple"} à venir n’est disponible pour votre aéroport habituel dans le catalogue. Vous pouvez lancer une recherche avec un autre départ.`;
     }
     return "Lancez une recherche : les vols s’afficheront sur la page Résultats.";
   }
@@ -204,7 +207,7 @@ export default function PageExplorer() {
 
   let sousTitre: string;
   if (afficherRecommandations) {
-    sousTitre = `Selon vos préférences enregistrées, si renseignées · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · USD · prix du catalogue non revérifiés en direct`;
+    sousTitre = `Selon vos préférences enregistrées, si renseignées · ${criteres.aller_retour ? "aller-retour" : "aller simple"} · prix convertis en euros depuis l’USD · non revérifiés en direct`;
   } else {
     sousTitre = "Remplissez le formulaire puis lancez la recherche.";
   }

@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { definirFavori } from "@/features/explorer/services/explorationApi";
-import { formaterPrix } from "@/features/explorer/utils/formatage";
+import { formaterEuros, MENTION_CONVERSION } from "@/lib/devises";
 import {
     decouperLieu, formaterDuree, formaterJour, formaterPeriode,
     raisonsRecommandation, villeCourte, type EtatDetailVol,
@@ -76,8 +76,8 @@ export default function PageDetailVol() {
     }
 
     const { vol, saisie, budget, depuisLaBase, nbResultats, retour } = etat;
-    //Devise : celle envoyée par Explorer, sinon l'euro (cas de PageResultats)
-    const devise = etat.devise ?? "EUR";
+    // vol.prix est déjà en euros (convertirVolExplorer convertit depuis l'USD) :
+    // on n'utilise plus etat.devise ici, sinon le prix serait converti deux fois.
     const total = vol.prix * saisie.passagers;
 
     // Trajet retour : null si la base n'a pas fourni les horaires du retour.
@@ -216,7 +216,7 @@ export default function PageDetailVol() {
                             {depuisLaBase ? "Vol de la base de données" : "Offre de démonstration"}
                         </span>
                         {/*formaterPrix : affiche la bonne devise (ex. « 122,00 $US ») au lieu d'un « € » en dur */}
-                        <p className="mt-4 text-5xl font-medium tracking-tight">{formaterPrix(total, devise)}</p>
+                        <p className="mt-4 text-5xl font-medium tracking-tight">{formaterEuros(total)}</p>
                         <p className="mt-1 text-xs text-white/70">
                             Total pour {saisie.passagers} passager{saisie.passagers > 1 ? "s" : ""}
                         </p>
@@ -227,14 +227,15 @@ export default function PageDetailVol() {
                             <Info className="mt-0.5 size-3.5 shrink-0 text-citron" aria-hidden="true" />
                             <p>
                                 <span className="font-semibold text-citron">Prix indicatif.</span>{" "}
-                                Il peut varier sur le site de la compagnie, selon la disponibilité et le moment de la réservation.
+                                Il peut varier sur le site de la compagnie, selon la disponibilité et le moment de la réservation.{" "}
+    {MENTION_CONVERSION}
                             </p>
                         </div>
 
                         <dl className="mt-5 space-y-2 text-xs">
                             <div className="flex justify-between">
                                 <dt className="text-white/70">Prix par personne</dt>
-                                <dd className="font-semibold">{formaterPrix(vol.prix, devise)}</dd>
+                                <dd className="font-semibold">{formaterEuros(vol.prix)}</dd>
                             </div>
                         </dl>
 

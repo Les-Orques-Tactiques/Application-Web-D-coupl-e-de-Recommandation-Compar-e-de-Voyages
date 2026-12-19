@@ -2,6 +2,7 @@ import { ErreurApi } from "@/lib/clientApi";
 import type { Vol as VolApi } from "@/features/explorer";
 import type { SaisieRecherche, Vol } from "./types";
 import { formaterHeure } from "@/features/explorer/utils/formatage";
+import { usdVersEur } from "@/lib/devises";
 
 /** "Paris CDG" → "CDG" ; null si la saisie ne finit pas par 3 lettres. */
 export function extraireCodeIata(lieu: string): string | null {
@@ -48,7 +49,7 @@ export function convertirVolExplorer(vol: VolApi): Vol {
         depart: formaterHeure(vol.depart_aller_local) ?? "--:--",
         arrivee: formaterHeure(vol.arrivee_aller_locale) ?? "--:--",
         duree: vol.duree_aller_min,
-        prix: vol.prix,
+        prix: usdVersEur(vol.prix), // l'API renvoie des USD ; la page affiche des euros
         escale: libelleEscale(vol.escales_aller),
         message: vol.simulee
             ? "Itinéraire simulé présent dans la base de données."

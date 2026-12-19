@@ -1,4 +1,5 @@
 import { Clock } from "lucide-react";
+import { formaterEuros, MENTION_CONVERSION } from "@/lib/devises";
 import { DUREES_MAX } from "../utils/constantes";
 import type { Filtres, Vol } from "../utils/types";
 
@@ -35,7 +36,7 @@ export function PanneauFiltres({ filtres, vols, compagnies, onModifier, onBascul
             </div>
 
             <label className="block text-xs text-encre">
-                Budget A/R · {filtres.budget} € max
+                Budget A/R · {formaterEuros(filtres.budget)} max
                 <input
                     type="range"
                     min={100}
@@ -46,9 +47,11 @@ export function PanneauFiltres({ filtres, vols, compagnies, onModifier, onBascul
                 />
             </label>
             <div className="mt-1 flex justify-between text-[10px] text-attenue">
-                <span>100 €</span>
-                <span>{budgetMax} €</span>
+                <span>{formaterEuros(100)}</span>
+                <span>{formaterEuros(budgetMax)}</span>
             </div>
+
+            <p className="mt-2 text-[9px] leading-snug text-attenue">{MENTION_CONVERSION}</p>
 
             <fieldset className="mt-5 space-y-1">
                 <legend className="mb-2 text-xs font-medium text-encre">Escales</legend>

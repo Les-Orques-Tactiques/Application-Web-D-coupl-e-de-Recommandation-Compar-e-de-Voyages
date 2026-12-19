@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
+import { respecteBudget } from "@/lib/devises";
 import { FILTRES_PAR_DEFAUT } from "../utils/constantes";
 import type { Filtres, Tri, Vol } from "../utils/types";
 
 /** true si le vol passe tous les filtres. */
 function correspond(vol: Vol, f: Filtres): boolean {
     return (
-        vol.prix <= f.budget &&
+        respecteBudget(vol.prix, f.budget) && // tolère l'arrondi de l'affichage à l'euro
         vol.duree <= f.dureeMax * 60 &&
         !f.compagniesExclues.includes(vol.compagnie) &&
         (vol.escale ? f.escales : f.directs)
