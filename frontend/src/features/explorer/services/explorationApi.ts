@@ -38,6 +38,7 @@ export interface Vol {
   prix: number;
   devise: string;
   compagnie_aller: string;
+  code_compagnie_aller?: string | null;
   duree_aller_min: number;
   escales_aller: number;
   compagnie_retour: string | null;

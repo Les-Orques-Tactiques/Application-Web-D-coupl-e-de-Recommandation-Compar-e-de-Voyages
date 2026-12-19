@@ -44,7 +44,7 @@ export function convertirVolExplorer(vol: VolApi): Vol {
     return {
         id: vol.id,
         compagnie: vol.compagnie_aller,
-        code: vol.compagnie_aller.slice(0, 2).toUpperCase(),
+        code: vol.code_compagnie_aller ?? vol.compagnie_aller.slice(0, 2).toUpperCase(),
         // Si l'heure est absente (null), on affiche "--:--" à la place
         depart: formaterHeure(vol.depart_aller_local) ?? "--:--",
         arrivee: formaterHeure(vol.arrivee_aller_locale) ?? "--:--",

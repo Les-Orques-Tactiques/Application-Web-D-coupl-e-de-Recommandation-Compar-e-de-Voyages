@@ -14,6 +14,8 @@ COLONNES = """
     v.prix, v.devise, v.compagnie_aller, v.duree_aller_min, v.escales_aller,
     v.compagnie_retour, v.duree_retour_min, v.escales_retour,
     v.heure_depart_aller, v.simulee, v.observe_le,
+    (SELECT s.code_compagnie FROM segments_vol s
+        WHERE s.vol_id = v.id AND s.sens = 'aller' AND s.ordre = 1) AS code_compagnie_aller,
     ao.ville AS ville_origine, ad.ville AS ville_destination,
     (SELECT MIN(s.depart_local) FROM segments_vol s
         WHERE s.vol_id = v.id AND s.sens = 'aller')    AS depart_aller_local,

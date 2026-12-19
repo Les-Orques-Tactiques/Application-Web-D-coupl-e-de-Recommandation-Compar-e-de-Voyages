@@ -20,6 +20,7 @@ class VolOut(BaseModel):
     prix: float
     devise: str
     compagnie_aller: str
+    code_compagnie_aller: Optional[str] = None
     duree_aller_min: int
     escales_aller: int
     compagnie_retour: Optional[str] = None

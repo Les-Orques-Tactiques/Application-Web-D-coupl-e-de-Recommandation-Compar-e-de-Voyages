@@ -30,7 +30,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
       {/* Compagnie + favori */}
       <div className="flex items-center gap-2.5 text-[12px] text-encre">
         <span className="grid size-7 place-items-center rounded-md bg-menthe text-[10px] font-semibold text-principal">
-          {vol.compagnie_aller.slice(0, 2).toUpperCase()}
+          {vol.code_compagnie_aller ?? vol.compagnie_aller.slice(0, 2).toUpperCase()}
         </span>
         <span>{vol.compagnie_aller}</span>
         <button

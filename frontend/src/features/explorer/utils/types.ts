@@ -20,6 +20,7 @@ export interface VolExplorer {
   prix: number;
   devise: string;
   compagnie_aller: string;
+  code_compagnie_aller?: string | null;
   duree_aller_min: number;
   escales_aller: number;
   simulee: boolean;

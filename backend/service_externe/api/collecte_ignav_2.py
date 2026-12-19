@@ -171,7 +171,7 @@ def normaliser(cur, ingestion_id, donnees):
     assurer_aeroports(cur, donnees)
     nouveaux = maj = 0
     # Prix aberrants (filtre_prix.py) : seuil calculé une seule fois par réponse Ignav.
-    seuil = seuil_aberrant(donnees["itineraries"])
+    seuil = seuil_aberrant([it for it in donnees["itineraries"] if not contient_non_aerien(it)])
     ecartes = sum(1 for it in donnees["itineraries"] if not contient_non_aerien(it) and est_aberrant(it, seuil))
     for it in donnees["itineraries"]:
         if contient_non_aerien(it) or est_aberrant(it, seuil):

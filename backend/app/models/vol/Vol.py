@@ -38,6 +38,7 @@ class Vol:
     arrivee_aller_locale: Optional[datetime] = None
     depart_retour_local: Optional[datetime] = None
     arrivee_retour_locale: Optional[datetime] = None
+    code_compagnie_aller: Optional[str] = None
 
     @classmethod
     def from_row(cls, row: dict) -> "Vol":
@@ -62,6 +63,7 @@ class Vol:
             "prix": self.prix,
             "devise": self.devise,
             "compagnie_aller": self.compagnie_aller,
+            "code_compagnie_aller": self.code_compagnie_aller,
             "duree_aller_min": self.duree_aller_min,
             "escales_aller": self.escales_aller,
             "compagnie_retour": self.compagnie_retour,
