@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-    ArrowLeft, Check, Heart, Info, MousePointerClick, Plane, Sparkles, ThumbsDown, ThumbsUp,
+    ArrowLeft, Check, Heart, Info, MousePointerClick, Plane, ThumbsDown, ThumbsUp,
 } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { definirFavori } from "@/features/explorer/services/explorationApi";
@@ -170,8 +170,7 @@ export default function PageDetailVol() {
                     )}
 
                     <article className="rounded-xl bg-menthe p-6">
-                        <h2 className="flex items-center gap-2 text-xl font-semibold text-encre">
-                            <Sparkles className="size-5 text-principal" aria-hidden="true" />
+                        <h2 className="text-xl font-semibold text-encre">
                             Pourquoi on vous le recommande
                         </h2>
                         <ul className="mt-4 space-y-4">

@@ -118,5 +118,25 @@ export async function definirFavori(volId: string, favori: boolean): Promise<voi
 }
 export const listerCompagnies = () => appelerApi<string[]>("/api/vols/compagnies");
 
-export const lireRecommandations = (allerRetour = true, signal?: AbortSignal) =>
-  appelerApi<Vol[]>(`/api/recommandations?limite=6&aller_retour=${allerRetour}`, { signal });
+// DatesDisponiblesOut (GET /vols/dates-disponibles) : jours qui ont au moins un vol en base.
+export interface DatesDisponibles {
+  departs: string[];   // "YYYY-MM-DD", triés
+  retours: string[];   // vide pour un aller simple ; filtrés sur date_depart si elle est fournie
+}
+
+export const lireDatesDisponibles = (
+  c: { origine: string; destination: string; aller_retour: boolean; date_depart?: string | null },
+  signal?: AbortSignal,
+) => {
+  const requete = new URLSearchParams({
+    origine: c.origine,
+    destination: c.destination,
+    aller_retour: String(c.aller_retour),
+  });
+  if (c.date_depart) requete.set("date_depart", c.date_depart);
+  return appelerApi<DatesDisponibles>(`/api/vols/dates-disponibles?${requete}`, { signal });
+};
+
+// approche : "A" = sélection d'origine, "B" = k-prototypes (bouton de l'en-tête)
+export const lireRecommandations = (allerRetour = true, approche: "A" | "B" = "A", signal?: AbortSignal) =>
+  appelerApi<Vol[]>(`/api/recommandations?limite=6&aller_retour=${allerRetour}&approche=${approche}`, { signal });

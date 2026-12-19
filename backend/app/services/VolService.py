@@ -1,4 +1,6 @@
 # app/services/VolService.py
+from datetime import date
+from typing import Optional
 from uuid import UUID
 from dataclasses import replace
 from app.models.vol.CriteresRecherche import CriteresInvalides, CriteresRecherche
@@ -76,3 +78,19 @@ class VolService:
             pays_destination=destination.code_pays,
             ville_destination=destination.ville
         )
+
+    def lister_dates_disponibles(
+        self,
+        origine: str,
+        destination: str,
+        aller_retour: bool = True,
+        date_depart: Optional[date] = None,
+    ) -> tuple[list[date], list[date]]:
+        """Jours sélectionnables dans le calendrier : ceux pour lesquels la base contient
+        au moins un vol. Lève ValidationError si un code IATA est inconnu."""
+        origine = origine.strip().upper()
+        destination = destination.strip().upper()
+        if origine == destination:
+            raise ValidationError({"recherche": ["L'origine et la destination doivent être différentes."]})
+        self.aeroport_service.verifier_codes(origine=origine, destination=destination)
+        return self.vol_dao.lister_dates_disponibles(origine, destination, aller_retour, date_depart)

@@ -7,7 +7,6 @@ import {
     MapPin,
     ShieldCheck,
     SlidersHorizontal,
-    Sparkles,
     type LucideIcon,
 } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
@@ -42,7 +41,7 @@ interface Atout {
 
 const ATOUTS: Atout[] = [
     {
-        Icone: Sparkles,
+        Icone: Check,
         titre: "Des choix qui vous ressemblent",
         texte: "Vos envies, votre budget, vos dates.",
     },

@@ -1,5 +1,6 @@
 # app/models/vol/VolInterface.py
 from abc import ABC, abstractmethod
+from datetime import date
 from typing import Optional
 from uuid import UUID
 
@@ -43,3 +44,16 @@ class VolInterface(ABC):
     def supprimer_passes(self) -> int:
         """Supprime les vols dont la date de départ est avant aujourd'hui, avec tout ce
         qui en dépend (ON DELETE CASCADE). Renvoie le nombre de vols supprimés."""
+
+    @abstractmethod
+    def lister_dates_disponibles(
+        self,
+        origine: str,
+        destination: str,
+        aller_retour: bool,
+        date_depart: Optional[date] = None,
+    ) -> tuple[list[date], list[date]]:
+        """Dates réellement présentes en base pour une route et un type de trajet, avec les
+        mêmes règles que `rechercher` (USD, jamais dans le passé). Renvoie (departs, retours),
+        chacun trié et sans doublon. `retours` n'est rempli que pour un aller-retour ; si
+        `date_depart` est donné, ce sont uniquement les retours des vols partant ce jour-là."""

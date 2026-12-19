@@ -109,8 +109,7 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
             </div>
 
             {/* Explication de la recommandation */}
-            <div className="mt-3 flex items-start gap-2 rounded-md bg-menthe/80 px-3 py-2.5 text-[11px] leading-relaxed text-profond">
-                <Sparkles aria-hidden="true" className="size-3.5 shrink-0 text-principal" />
+            <div className="mt-3 rounded-md bg-menthe/80 px-3 py-2.5 text-[11px] leading-relaxed text-profond">
                 {vol.message}
             </div>
 

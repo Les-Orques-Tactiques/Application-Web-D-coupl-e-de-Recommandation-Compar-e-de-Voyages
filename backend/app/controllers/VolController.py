@@ -1,11 +1,13 @@
+from datetime import date
+from typing import Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 
 from app.models.recherche.RechercheSchema import RechercheVolsIn
 from app.models.reservation.ReservationSchema import ReservationOut
 from app.models.utilisateur.Utilisateur import Utilisateur
-from app.models.vol.VolSchema import VolOut
+from app.models.vol.VolSchema import DatesDisponiblesOut, VolOut
 from app.utils.auth import get_current_utilisateur
 from app.utils.dependencies import recherche_service, reservation_service, vol_service
 from app.utils.limiter import limiter
@@ -49,6 +51,23 @@ class VolController:
         ):
             return self.vol_service.lire(vol_id).to_public_dict()
 
+        @limiter.limit("60/minute")
+        def lister_dates_disponibles(
+            request: Request,
+            origine: str = Query(..., min_length=3, max_length=3),
+            destination: str = Query(..., min_length=3, max_length=3),
+            aller_retour: bool = True,
+            date_depart: Optional[date] = None,
+            utilisateur: Utilisateur = Depends(get_current_utilisateur),
+        ):
+            # Alimente le calendrier du formulaire : seuls les jours qui ont au moins un vol
+            # (route + type de trajet) sont sélectionnables. Avec date_depart, les retours
+            # renvoyés sont ceux des vols partant ce jour-là.
+            departs, retours = self.vol_service.lister_dates_disponibles(
+                origine, destination, aller_retour, date_depart
+            )
+            return DatesDisponiblesOut(departs=departs, retours=retours)
+
         # Appelée au clic sur « Réserver ». Limite basse : chaque appel peut coûter une
         # requête au fournisseur. VolIntrouvableError et LienReservationIndisponibleError
         # (404), ServiceExterneError (502) sont traitées par les handlers globaux.
@@ -65,6 +84,8 @@ class VolController:
         # AVANT "/{vol_id}" : sinon FastAPI prendrait "compagnies" pour un id
         self.router.add_api_route("/compagnies", lister_compagnies, methods=["GET"],
             response_model=list[str])
+        self.router.add_api_route("/dates-disponibles", lister_dates_disponibles, methods=["GET"],
+            response_model=DatesDisponiblesOut)
         self.router.add_api_route("/{vol_id}", lire_vol, methods=["GET"],
             response_model=VolOut)
         self.router.add_api_route("/{vol_id}/reservation", obtenir_reservation, methods=["POST"],

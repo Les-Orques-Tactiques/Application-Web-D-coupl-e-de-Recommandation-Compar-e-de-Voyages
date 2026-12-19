@@ -24,7 +24,11 @@ services:
     build: ./backend
     container_name: sae_backend
     restart: unless-stopped
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload   # adapte à ton framework
+    # 1) crée les 300 utilisateurs simulés s'ils n'existent pas (sans bloquer le démarrage en cas d'échec)
+    # 2) démarre l'API comme avant
+    command: >
+      sh -c "python -m service_externe.simulation.generer_utilisateurs || echo 'Utilisateurs simulés : échec, le backend démarre quand même';
+      exec uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
     env_file:
       - .env
     environment:

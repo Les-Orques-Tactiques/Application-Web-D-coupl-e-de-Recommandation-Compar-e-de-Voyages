@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import { formaterDecimal } from "../utils/format";
 import type { VolClasse } from "../hooks/useComparateur";
 import type { ApprocheId, VolComparaison } from "../utils/donneesComparateur";
@@ -61,8 +60,7 @@ export function ClassementVols({ vols, approche, sansHistorique, decouverteB, pr
             </ol>
 
             {decouverteB && premierVol && (
-                <div className="flex items-start gap-3 rounded-xl bg-menthe p-4">
-                    <Sparkles className="mt-0.5 size-5 shrink-0 text-principal" aria-hidden />
+                <div className="rounded-xl bg-menthe p-4">
                     <div className="text-xs leading-relaxed">
                         <p className="font-semibold text-encre">La découverte côté B : {decouverteB.compagnie}</p>
                         <p className="mt-0.5 text-attenue">

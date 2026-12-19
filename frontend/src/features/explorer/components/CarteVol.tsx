@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Plane, Sparkles } from "lucide-react";
+import { ArrowRight, Heart, Plane } from "lucide-react";
 import type { Vol } from "../services/explorationApi";
 import { formaterDate, formaterDuree, formaterHeure, formaterPrix } from "../utils/formatage";
 
@@ -76,8 +76,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
         <span>{dates}</span>
       </div>
 
-      <p className="mt-3 flex items-start gap-2 rounded-md bg-menthe px-3 py-2.5 text-[12px] text-encre">
-        <Sparkles aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-principal" />
+      <p className="mt-3 rounded-md bg-menthe px-3 py-2.5 text-[12px] text-encre">
         {vol.explication ??
           (vol.simulee ? "Itinéraire simulé présent dans le catalogue." : "Vol présent dans le catalogue de la base.")}
       </p>
