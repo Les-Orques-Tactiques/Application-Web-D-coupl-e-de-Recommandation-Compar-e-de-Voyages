@@ -7,6 +7,8 @@ réutilisé partout ailleurs (controllers, auth.py) par simple import.
 
 from app.models.recommandation.RecommandationDAO import RecommandationDAO
 from app.services.RecommandationService import RecommandationService
+from app.models.recommandation.RecommandationBDAO import RecommandationBDAO
+from app.services.RecommandationBService import RecommandationBService
 
 from app.models.utilisateur.UtilisateurDAO import UtilisateurDAO
 from app.models.jeton.JetonDAO import JetonDAO
@@ -79,6 +81,9 @@ recommandation_service = RecommandationService(
     recommandation_dao=recommandation_dao,
     preference_service=preference_service,
 )
+
+# Approche B (k-prototypes) : service séparé de l'approche A pour les comparer
+recommandation_b_service = RecommandationBService(RecommandationBDAO(), recommandation_dao, preference_service)
 
 pays_service = PaysService(pays_dao=pays_dao)
 aeroport_service = AeroportService(aeroport_dao=aeroport_dao)
