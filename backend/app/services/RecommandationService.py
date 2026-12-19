@@ -1,5 +1,4 @@
 from uuid import UUID
-from dataclasses import replace   # à ajouter aux imports en haut
 import time
 from app.models.preference.Preference import Preference
 from app.models.recommandation.Recommandation import Recommandation
@@ -118,10 +117,8 @@ class RecommandationService:
             if profil is None:
                 return []
 
-        # Le budget des préférences ne filtre pas : il oriente seulement le profil
-        # (profil_depuis_preferences). Seul le budget saisi dans la recherche exclut des vols.
-        if criteres.escales_max is None and preferences.escales_max is not None:
-            criteres = replace(criteres, escales_max=preferences.escales_max)
+        # Le budget et les escales des préférences ne filtrent pas : ils orientent seulement
+        # le profil (profil_depuis_preferences). Seuls les critères saisis excluent des vols.
 
         return self.recommandation_dao.classer_par_similarite(criteres, profil)
     @staticmethod
