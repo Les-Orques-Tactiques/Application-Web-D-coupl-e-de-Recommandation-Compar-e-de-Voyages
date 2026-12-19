@@ -125,7 +125,11 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
                             aria-label={libelle}
                             aria-pressed={avis === valeur}
                             onClick={() => onDonnerAvis(valeur)}
-                            className={`rounded p-1 ${avis === valeur ? "bg-menthe text-principal" : "hover:text-principal"}`}
+                            className={`rounded p-1 transition-colors ${
+    avis !== valeur
+        ? valeur === "oui" ? "hover:text-green-600" : "hover:text-red-600"
+        : valeur === "oui" ? "bg-green-600 text-white" : "bg-red-600 text-white"
+}`}
                         >
                             <Icone aria-hidden="true" className="size-3.5" />
                         </button>

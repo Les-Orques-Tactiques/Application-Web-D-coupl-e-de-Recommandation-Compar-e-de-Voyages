@@ -192,7 +192,7 @@ export default function PageDetailVol() {
                                 aria-pressed={avis === "oui"}
                                 disabled={avisEnCours}
                                 onClick={() => void changerAvis("oui")}
-                                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 ${avis === "oui" ? "bg-principal text-white" : "bg-white"}`}
+                                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 ${avis === "oui" ? "bg-green-600 text-white" : "bg-white"}`}
                             >
                                 Oui, pertinent <ThumbsUp className="size-3.5" aria-hidden="true" />
                             </button>
@@ -201,7 +201,7 @@ export default function PageDetailVol() {
                                 aria-pressed={avis === "non"}
                                 disabled={avisEnCours}
                                 onClick={() => void changerAvis("non")}
-                                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 ${avis === "non" ? "bg-principal text-white" : "text-principal"}`}
+                                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 ${avis === "non" ? "bg-red-600 text-white" : "text-principal"}`}
                             >
                                 Pas vraiment <ThumbsDown className="size-3.5" aria-hidden="true" />
                             </button>

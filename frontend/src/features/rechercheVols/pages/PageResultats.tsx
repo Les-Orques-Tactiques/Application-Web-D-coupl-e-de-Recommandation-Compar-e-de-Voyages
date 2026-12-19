@@ -6,7 +6,6 @@ import { depuisParametres } from "@/features/explorer/utils/parametresRecherche"
 import { BarreTri } from "../components/BarreTri";
 import { CarteVol } from "../components/CarteVol";
 import { Encart } from "../components/Encart";
-import { EtatsAssocies } from "../components/EtatsAssocies";
 import { FormulaireModification } from "../components/FormulaireModification";
 import { PanneauFiltres } from "../components/PanneauFiltres";
 import { ResumeRecherche } from "../components/ResumeRecherche";
@@ -95,6 +94,8 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
 
     const [edition, setEdition] = useState(false);
     const [avis, setAvis] = useState<Record<string, Avis>>({});
+    // Retour affiché après un clic sur un pouce (null = rien à afficher)
+    const [messageAvis, setMessageAvis] = useState<string | null>(null);
     // Vol aller retenu (aller-retour uniquement) ; null = étape « choix de l'aller »
     const [allerChoisi, setAllerChoisi] = useState<Vol | null>(null);
 
@@ -198,12 +199,20 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
         const precedent = avis[volId];
  const retrait = precedent === valeur;
         changerAvisLocal(volId, retrait ? undefined : valeur);
-        if (!recherche.depuisLaBase) return; // démo : avis seulement local
+        if (!recherche.depuisLaBase) {
+     // démo : avis seulement local
+     setMessageAvis("Mode démonstration : votre avis n’est pas enregistré.");
+     return;
+        }
 
  try {
             await definirAvis(volId, retrait ? null : avisVersBooleen(valeur));
+     setMessageAvis(retrait
+         ? "Avis retiré."
+         : "Avis enregistré : il servira à affiner vos prochaines recommandations.");
         } catch {
      changerAvisLocal(volId, precedent);
+     setMessageAvis("L’avis n’a pas pu être enregistré. Réessayez.");
         }
     }
 
@@ -348,6 +357,10 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
           )}
       </div>
 
+      <p aria-live="polite" className="mt-4 min-h-4 text-center text-xs text-principal">
+   {messageAvis}
+      </p>
+
       <p className="mt-5 text-center text-[10px] text-attenue">
           Vous avez vu {nbEtape} offre{nbEtape > 1 ? "s" : ""}{" "}
    {recherche.depuisLaBase ? "correspondant à votre recherche en base." : "de cette sélection de démonstration."}
@@ -355,7 +368,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
   </div>
             </div>
 
-     <EtatsAssocies avisDonne={Object.keys(avis).length > 0} onReinitialiser={filtrage.reinitialiser} />
+     
         </section>
     );
 }
