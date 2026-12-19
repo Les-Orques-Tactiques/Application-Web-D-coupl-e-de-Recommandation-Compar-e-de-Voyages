@@ -118,9 +118,8 @@ class RecommandationService:
             if profil is None:
                 return []
 
-        # Les plafonds des préférences restent des filtres dans les deux cas
-        if criteres.budget is None and preferences.budget_max is not None:
-            criteres = replace(criteres, budget=float(preferences.budget_max))
+        # Le budget des préférences ne filtre pas : il oriente seulement le profil
+        # (profil_depuis_preferences). Seul le budget saisi dans la recherche exclut des vols.
         if criteres.escales_max is None and preferences.escales_max is not None:
             criteres = replace(criteres, escales_max=preferences.escales_max)
 

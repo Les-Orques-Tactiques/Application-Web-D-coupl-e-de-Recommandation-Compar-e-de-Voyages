@@ -70,8 +70,8 @@ export default function PageMonCompte() {
             date_retour: recherche.date_retour ?? "",
             aller_retour: recherche.aller_retour,
             nb_passagers: recherche.nb_passagers,
-            // historique enregistré en USD → euros ; pas de budget enregistré → budget large
-     budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : 1000,
+            // historique enregistré en USD → euros ; pas de budget enregistré → sans limite
+     budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : null,
             direct_seulement: false,
         };
         navigate(`/resultats?${versParametres(criteres).toString()}`);

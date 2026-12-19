@@ -48,7 +48,7 @@ export function useResultats(criteresInitiaux?: CriteresRecherche | null) {
     }
 
     /** Renvoie true si la recherche a réussi (la page ferme alors le formulaire). */
-    async function lancerRecherche(budget: number): Promise<boolean> {
+    async function lancerRecherche(budget: number | null): Promise<boolean> {
         const origine = extraireCodeIata(saisie.origine);
         const destination = extraireCodeIata(saisie.destination);
         const probleme = verifierSaisie(saisie, budget);

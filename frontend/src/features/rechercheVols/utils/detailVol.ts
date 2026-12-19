@@ -5,7 +5,7 @@ import type { SaisieRecherche, Vol } from "./types";
 export type EtatDetailVol = {
     vol: Vol;
     saisie: SaisieRecherche;
-    budget: number;
+    budget: number | null;
     favori: boolean;
     depuisLaBase: boolean;
     nbResultats: number;
@@ -56,9 +56,9 @@ export function formaterPeriode(saisie: SaisieRecherche): string {
 }
 
 /** Les raisons affichées dans « Pourquoi on vous recommande ce vol ». */
-export function raisonsRecommandation(vol: Vol, budget: number) {
+export function raisonsRecommandation(vol: Vol, budget: number | null) {
     const raisons: { titre: string; detail: string }[] = [];
-    if (respecteBudget(vol.prix, budget)) {
+    if (budget !== null && respecteBudget(vol.prix, budget)) {
         raisons.push({
             titre: `${Math.max(0, Math.round(budget - vol.prix))} € sous votre budget`,
             detail: `${formaterEuros(vol.prix)} par personne, pour un maximum renseigné de ${formaterEuros(budget)}.`,

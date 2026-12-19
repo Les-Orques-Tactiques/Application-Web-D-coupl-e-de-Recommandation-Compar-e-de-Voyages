@@ -5,7 +5,7 @@ export interface RechercheVols {
   date_retour: string | null;
   aller_retour: boolean;
   nb_passagers: number;
-  budget_max: number;
+  budget_max: number | null;
   devise: string;
   direct_seulement: boolean;
 }

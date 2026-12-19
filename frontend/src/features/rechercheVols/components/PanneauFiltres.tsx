@@ -23,7 +23,9 @@ type PropsPanneauFiltres = {
 
 /** Colonne de gauche : budget, escales, durée, compagnies. */
 export function PanneauFiltres({ filtres, vols, compagnies, onModifier, onBasculerCompagnie, onReinitialiser }: PropsPanneauFiltres) {
-    const budgetMax = Math.max(220, filtres.budget);
+    // Le curseur va jusqu'au vol le plus cher ; tout à droite = sans limite
+    const prixMax = Math.ceil(Math.max(100, ...vols.map(v => v.prix)));
+    const budgetMax = Math.max(prixMax, filtres.budget ?? 0);
     const nbDirects = vols.filter(v => !v.escale).length;
 
     return (
@@ -36,13 +38,13 @@ export function PanneauFiltres({ filtres, vols, compagnies, onModifier, onBascul
             </div>
 
             <label className="block text-xs text-encre">
-                Budget A/R · {formaterEuros(filtres.budget)} max
+                Budget A/R · {filtres.budget === null ? "sans limite" : `${formaterEuros(filtres.budget)} max`}
                 <input
                     type="range"
                     min={100}
                     max={budgetMax}
-                    value={filtres.budget}
-                    onChange={e => onModifier("budget", Number(e.target.value))}
+                    value={filtres.budget ?? budgetMax}
+                    onChange={e => onModifier("budget", Number(e.target.value) >= budgetMax ? null : Number(e.target.value))}
                     className="mt-3 block w-full accent-principal"
                 />
             </label>

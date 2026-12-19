@@ -4,11 +4,11 @@ import type { SaisieRecherche } from "../utils/types";
 
 type PropsFormulaireModification = {
     saisie: SaisieRecherche;
-    budget: number;
+    budget: number | null;
     enCours: boolean;
     erreur: string | null;
     onModifier: (changements: Partial<SaisieRecherche>) => void;
-    onChangerBudget: (budget: number) => void;
+    onChangerBudget: (budget: number | null) => void;
     onRechercher: () => void;
     onFermer: () => void;
 };
@@ -77,12 +77,13 @@ export function FormulaireModification({
             </label>
 
             <label className={etiquette}>
-                Budget maximum (€)
+                Budget maximum (€, vide = sans limite)
                 <input
                     type="number"
                     min={1}
-                    value={budget}
-                    onChange={e => onChangerBudget(Number(e.target.value))}
+                    value={budget ?? ""}
+                    placeholder="Sans limite"
+                    onChange={e => onChangerBudget(e.target.value === "" ? null : Number(e.target.value))}
                     className={`${champ} w-36`}
                 />
             </label>

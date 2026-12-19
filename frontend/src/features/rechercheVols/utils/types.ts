@@ -30,7 +30,7 @@ export type SaisieRecherche = {
 };
 
 export type Filtres = {
-  budget: number;
+  budget: number | null; // null = sans limite
   dureeMax: number;       // en heures
   directs: boolean;
   escales: boolean;

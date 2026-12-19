@@ -95,11 +95,11 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
           <input
             type="number"
             min={1}
-            required
+            placeholder="Sans limite"
             aria-label="Budget maximum par personne"
             className={classeSaisie}
-            value={criteres.budget_max}
-            onChange={e => modifier("budget_max", Number(e.target.value))}
+            value={criteres.budget_max ?? ""}
+            onChange={e => modifier("budget_max", e.target.value === "" ? null : Number(e.target.value))}
           />
         </ChampRecherche>
       </div>

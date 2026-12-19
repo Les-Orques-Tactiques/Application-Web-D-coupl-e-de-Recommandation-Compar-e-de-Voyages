@@ -10,7 +10,7 @@ export function extraireCodeIata(lieu: string): string | null {
 }
 
 /** Renvoie un message si la saisie est invalide, sinon null. */
-export function verifierSaisie(saisie: SaisieRecherche, budget: number): string | null {
+export function verifierSaisie(saisie: SaisieRecherche, budget: number | null): string | null {
     const origine = extraireCodeIata(saisie.origine);
     const destination = extraireCodeIata(saisie.destination);
 
@@ -19,7 +19,7 @@ export function verifierSaisie(saisie: SaisieRecherche, budget: number): string 
     if (!saisie.aller || (saisie.allerRetour && (!saisie.retour || saisie.retour < saisie.aller))) {
         return "Vérifiez les dates de départ et de retour.";
     }
-    if (!Number.isFinite(budget) || budget <= 0) return "Le budget doit être supérieur à 0 €.";
+    if (budget !== null && (!Number.isFinite(budget) || budget <= 0)) return "Le budget doit être supérieur à 0 € (ou laissez le champ vide).";
     return null;
 }
 

@@ -38,7 +38,7 @@ function criteresParDefaut(): CriteresRecherche {
     date_retour: dateDans(37),
     aller_retour: true,
     nb_passagers: 1,
-    budget_max: 500,          // repli si aucun budget en préférences
+    budget_max: null, // sans limite si aucun budget en préférences
     direct_seulement: false,  // remplacé par escales_max si renseigné
   };
 }
@@ -130,7 +130,7 @@ export default function PageExplorer() {
       aller_retour: recherche.aller_retour,
       nb_passagers: recherche.nb_passagers,
       // historique enregistré en USD → formulaire en euros
-      budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : c.budget_max,
+      budget_max: recherche.budget_max !== null ? budgetUsdVersEur(recherche.budget_max) : null,
     }));
     changerOnglet("explorer");
   }

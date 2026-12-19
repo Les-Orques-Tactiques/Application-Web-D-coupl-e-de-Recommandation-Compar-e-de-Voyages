@@ -28,7 +28,7 @@ export type CriteresRecherche = {
   date_depart: string;
   date_retour: string | null;
   nb_passagers: number;
-  budget_max: number; // en EUROS (converti en USD par versRequeteApi)
+  budget_max: number | null; // en EUROS (converti en USD par versRequeteApi) ; null = sans limite
   direct_seulement: boolean;
 };
 
@@ -40,7 +40,7 @@ export function versRequeteApi(c: CriteresRecherche): RechercheVols {
     aller_retour: c.aller_retour,
     date_retour: c.aller_retour ? c.date_retour : null,
     passagers: c.nb_passagers,
-    budget: budgetEurVersUsd(c.budget_max), // saisi en euros, l'API attend des USD
+    budget: c.budget_max === null ? null : budgetEurVersUsd(c.budget_max), // saisi en euros, l'API attend des USD
     escales_max: c.direct_seulement ? 0 : null,
     tri: "pertinence",
     tolerance_jours: 14,

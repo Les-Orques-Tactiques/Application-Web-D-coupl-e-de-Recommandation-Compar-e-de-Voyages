@@ -6,7 +6,7 @@ import type { SaisieRecherche } from "../utils/types";
 
 type PropsResumeRecherche = {
     saisie: SaisieRecherche;
-    budget: number;
+    budget: number | null;
     edition: boolean;
     onModifier: (changements: Partial<SaisieRecherche>) => void;
     onBasculerEdition: () => void;
@@ -46,7 +46,7 @@ export function ResumeRecherche({ saisie, budget, edition, onModifier, onBascule
                     </p>
                     <p className="mt-1 text-[11px] text-attenue">
                         {formaterDates(saisie)} · {saisie.allerRetour ? "Aller-retour" : "Aller simple"} ·{" "}
-                        {pluriel(saisie.passagers, "adulte")} · Budget {formaterEuros(budget)}
+                        {pluriel(saisie.passagers, "adulte")} · Budget {budget === null ? "libre" : formaterEuros(budget)}
                     </p>
                 </div>
             </div>
