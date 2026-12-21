@@ -31,7 +31,7 @@ export type SaisieRecherche = {
 
 export type Filtres = {
   budget: number | null; // null = sans limite
-  dureeMax: number;       // en heures
+  dureeMax: number | null;// en heures, null = sans limite
   directs: boolean;
   escales: boolean;
   // On garde les compagnies DÉCOCHÉES : après une nouvelle recherche,

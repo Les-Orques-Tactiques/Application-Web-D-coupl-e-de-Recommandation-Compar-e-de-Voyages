@@ -4,13 +4,14 @@ import { ArrowLeft, Info } from "lucide-react";
 import { SurTitre } from "@/components/ui/SurTitre";
 import { depuisParametres } from "@/features/explorer/utils/parametresRecherche";
 import { BarreTri } from "../components/BarreTri";
+import { BandeDatesProches } from "../components/BandeDatesProches";
 import { CarteVol } from "../components/CarteVol";
 import { Encart } from "../components/Encart";
 import { FormulaireModification } from "../components/FormulaireModification";
 import { PanneauFiltres } from "../components/PanneauFiltres";
 import { ResumeRecherche } from "../components/ResumeRecherche";
-import { useFiltres } from "../hooks/useFiltres";
-import { useResultats } from "../hooks/useResultats";
+import { correspond, useFiltres } from "../hooks/useFiltres";
+import { TOLERANCE_ELARGIE, useResultats } from "../hooks/useResultats";
 // Avis (US17) et journal des interactions (US22)
 import { definirAvis, journaliserInteraction, listerAvis } from "../services/interactionsApi";
 import { boutonSecondaire } from "../utils/styles";
@@ -56,6 +57,14 @@ function avisVersBooleen(a: Avis): boolean {
 /** Identifie un même vol aller, proposé avec plusieurs retours différents. */
 function cleAller(v: Vol): string {
     return [v.compagnie, v.dateDepart ?? "", v.depart, v.arrivee, v.lieuDepart, v.lieuArrivee].join("|");
+}
+
+/** Une carte par vol aller : le premier du groupe garde sa place,
+ *  prix A/R minimal gardé pour le tri par prix (non affiché à l'étape aller). */
+function grouperParAller(vols: Vol[]): Vol[] {
+    const groupes = new Map<string, Vol[]>();
+    for (const v of vols) groupes.set(cleAller(v), [...(groupes.get(cleAller(v)) ?? []), v]);
+    return [...groupes.values()].map(g => ({ ...g[0], prix: Math.min(...g.map(v => v.prix)) }));
 }
 
 /** Présente une offre aller-retour sous l'angle de son trajet retour (pour l'étape « retour »). */
@@ -133,22 +142,21 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
  ? "unique"
         : allerChoisi ? "retour" : "aller";
 
+    // Vols des dates proches, soumis aux mêmes filtres (null = pas encore demandés)
+    const voisins = useMemo(
+        () => recherche.volsVoisins?.filter(v => correspond(v, filtrage.filtres)) ?? null,
+        [recherche.volsVoisins, filtrage.filtres],
+    );
+
     // Les vols de l'étape en cours, toujours dans l'ordre du classement (pertinence, prix…)
     const volsEtape = useMemo(() => {
         const classes = filtrage.volsAffiches;
         if (etape === "unique") return classes;
-        if (etape === "aller") {
-     // Une carte par vol aller : le premier du groupe garde sa place, prix A/R minimal gardé pour le tri par prix (non affiché)
-     const groupes = new Map<string, Vol[]>();
-     for (const v of classes) {
-         const cle = cleAller(v);
-         groupes.set(cle, [...(groupes.get(cle) ?? []), v]);
-     }
-            return [...groupes.values()].map(g => ({ ...g[0], prix: Math.min(...g.map(v => v.prix)) }));
-        }
- const cle = cleAller(allerChoisi as Vol);
-        return classes.filter(v => cleAller(v) === cle).map(versTrajetRetour);
-    }, [filtrage.volsAffiches, etape, allerChoisi]);
+        if (etape === "aller") return grouperParAller(classes);
+        // Retours de l'aller choisi : il peut venir de la liste principale ou des dates proches
+        const cle = cleAller(allerChoisi as Vol);
+        return [...classes, ...(voisins ?? [])].filter(v => cleAller(v) === cle).map(versTrajetRetour);
+    }, [filtrage.volsAffiches, voisins, etape, allerChoisi]);
 
     const dates = formaterDates(recherche.saisie);
     const nb = filtrage.volsAffiches.length;
@@ -163,7 +171,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
      return;
         }
  // On retrouve l'offre réelle (vrai prix, identifiant, horaires complets)
- const original = filtrage.volsAffiches.find(v => v.id === volAffiche.id) ?? volAffiche;
+ const original = [...filtrage.volsAffiches, ...(voisins ?? [])].find(v => v.id === volAffiche.id) ?? volAffiche;
         if (etape === "aller") {
      setAllerChoisi(original);
      window.scrollTo({ top: 0, behavior: "smooth" });
@@ -240,6 +248,34 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
      setEdition(false);
      setAllerChoisi(null); // nouvelle recherche → on repart du choix de l'aller
         }
+    }
+
+    /** Carte d'un vol, identique dans la liste principale et dans la bande « dates proches ». */
+    function rendreCarte(vol: Vol, index: number, meilleur: boolean) {
+        return (
+       <CarteVol
+    key={vol.id}
+           vol={vol}
+    rang={index + 1}
+    // true pour le 1er vol du classement par pertinence (liste principale seulement)
+    meilleur={meilleur}
+    favori={recherche.favoris.includes(vol.id)}
+    avis={avis[vol.id]}
+    dates={dates}
+    // Aux étapes aller et retour, chaque carte ne montre qu'un trajet
+    allerRetour={etape === "unique" ? recherche.saisie.allerRetour : false}
+           legendePrix={
+ etape === "retour" ? "aller-retour / pers." : undefined
+           }
+           libelleAction={
+        etape === "aller" ? "Choisir cet aller" : etape === "retour" ? "Choisir ce retour" : undefined
+           }
+           onBasculerFavori={() => void recherche.basculerFavori(vol.id)}
+    onDonnerAvis={valeur => void donnerAvis(vol.id, valeur)}
+    masquerPrix={etape === "aller"}
+                    onVoir={() => choisir(vol)}
+       />
+        );
     }
 
     function titre(): string {
@@ -340,30 +376,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
       <BarreTri tri={filtrage.tri} onChanger={filtrage.setTri} />
 
       <div className="space-y-4">
-   {volsEtape.map((vol, index) => (
-       <CarteVol
-    key={vol.id}
-           vol={vol}
-    rang={index + 1}
-    // Le 1er vol du classement par pertinence = meilleur équilibre
-    meilleur={index === 0 && filtrage.tri === "pertinence"}
-    favori={recherche.favoris.includes(vol.id)}
-    avis={avis[vol.id]}
-    dates={dates}
-    // Aux étapes aller et retour, chaque carte ne montre qu'un trajet
-    allerRetour={etape === "unique" ? recherche.saisie.allerRetour : false}
-           legendePrix={
- etape === "retour" ? "aller-retour / pers." : undefined
-           }
-           libelleAction={
-        etape === "aller" ? "Choisir cet aller" : etape === "retour" ? "Choisir ce retour" : undefined
-           }
-           onBasculerFavori={() => void recherche.basculerFavori(vol.id)}
-    onDonnerAvis={valeur => void donnerAvis(vol.id, valeur)}
-    masquerPrix={etape === "aller"}
-                    onVoir={() => choisir(vol)}
-       />
-   ))}
+   {volsEtape.map((vol, index) => rendreCarte(vol, index, index === 0 && filtrage.tri === "pertinence"))}
 
           {nbEtape === 0 && !recherche.enCours && (
 <div role="status" className="rounded-xl border border-trait bg-white p-8 text-center">
@@ -375,6 +388,18 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
        </div>
           )}
       </div>
+
+      {/* Dates proches : bande séparée, à l'étape aller (ou pour un aller simple) */}
+      {recherche.depuisLaBase && !recherche.enCours && etape !== "retour" && (
+          <BandeDatesProches
+              vols={voisins === null ? null : etape === "aller" ? grouperParAller(voisins) : voisins}
+              enCours={recherche.voisinsEnCours}
+              toleranceJours={TOLERANCE_ELARGIE}
+              onCharger={() => void recherche.chargerVoisins(filtrage.filtres.budget)}
+              onMasquer={recherche.masquerVoisins}
+              rendreCarte={(vol, index) => rendreCarte(vol, index, false)}
+          />
+      )}
 
       <p aria-live="polite" className="mt-4 min-h-4 text-center text-xs text-principal">
    {messageAvis}

@@ -11,7 +11,7 @@ export const SAISIE_PAR_DEFAUT: SaisieRecherche = {
 
 export const FILTRES_PAR_DEFAUT: Filtres = {
   budget: 220,
-  dureeMax: 10,
+  dureeMax: null,
   directs: true,
   escales: true,
   compagniesExclues: [],
@@ -25,5 +25,5 @@ export const LIBELLES_TRI = {
   depart: "Départ le plus tôt",
 } satisfies Record<Tri, string>;
 
-export const DUREES_MAX = [3, 4, 5, 6, 7, 8, 9, 10];
+export const DUREES_MAX = [3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 24];
 export const NOMBRES_PASSAGERS = Array.from({ length: 9 }, (_, i) => i + 1);

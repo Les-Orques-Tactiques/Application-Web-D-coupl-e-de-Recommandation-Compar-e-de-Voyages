@@ -66,10 +66,11 @@ export function PanneauFiltres({ filtres, vols, compagnies, onModifier, onBascul
                 <span className="mt-2 flex items-center gap-2 rounded-lg border border-trait px-3 py-2 text-principal">
                     <Clock aria-hidden="true" className="size-4" />
                     <select
-                        value={filtres.dureeMax}
-                        onChange={e => onModifier("dureeMax", Number(e.target.value))}
+                        value={filtres.dureeMax ?? ""}
+                        onChange={e => onModifier("dureeMax", e.target.value === "" ? null : Number(e.target.value))}
                         className="w-full bg-transparent text-xs text-encre"
                     >
+                        <option value="">Sans limite</option>
                         {DUREES_MAX.map(h => <option key={h} value={h}>{h} h</option>)}
                     </select>
                 </span>
