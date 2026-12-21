@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from app.settings import settings
 from service_externe.api.filtre_prix import est_aberrant, seuil_aberrant
+from service_externe.api.filtre_detour import codes_trajet, detour_aberrant
 
 import psycopg2
 import requests
@@ -190,16 +191,37 @@ def inserer_segments(cur, vol_id, trajet, sens):
              s["arrival_time_utc"], s["duration_minutes"]))
 
 
+def coordonnees_aeroports(cur, codes):
+    """dict code IATA -> (latitude, longitude), pour les aéroports qui ont des coordonnées."""
+    if not codes:
+        return {}
+    cur.execute("SELECT code_iata, latitude, longitude FROM aeroports "
+                "WHERE code_iata = ANY(%s) AND latitude IS NOT NULL AND longitude IS NOT NULL",
+                (list(codes),))
+    return {code.strip(): (lat, lon) for code, lat, lon in cur.fetchall()}
+
+
 def normaliser(cur, ingestion_id, donnees):
     """Insère (ou met à jour le prix de) chaque itinéraire aérien. Retourne (nouveaux, mis_a_jour)."""
     assurer_aeroports(cur, donnees)
     nouveaux = maj = 0
+    aeriens = [it for it in donnees["itineraries"] if not contient_non_aerien(it)]
     # Prix aberrants (filtre_prix.py) : seuil calculé une seule fois par réponse Ignav.
-    seuil = seuil_aberrant([it for it in donnees["itineraries"] if not contient_non_aerien(it)])
-    ecartes = sum(1 for it in donnees["itineraries"] if not contient_non_aerien(it) and est_aberrant(it, seuil))
-    for it in donnees["itineraries"]:
-        if contient_non_aerien(it) or est_aberrant(it, seuil):
+    seuil = seuil_aberrant(aeriens)
+    # Détours aberrants (filtre_detour.py) : coordonnées lues une seule fois par réponse.
+    codes = {c for it in aeriens for sens in ("outbound", "inbound") for c in codes_trajet(it.get(sens))}
+    coords = coordonnees_aeroports(cur, codes)
+    ecartes = detours = inconnus = 0
+    for it in aeriens:
+        if est_aberrant(it, seuil):
+            ecartes += 1
             continue
+        detour = detour_aberrant(it, coords)
+        if detour:
+            detours += 1
+            continue
+        if detour is None:
+            inconnus += 1  # conservée : détour non mesurable
         aller = it["outbound"]
         retour = it.get("inbound")
         cur.execute(
@@ -239,6 +261,10 @@ def normaliser(cur, ingestion_id, donnees):
             maj += 1
     if ecartes:
         print(f"  {ecartes} offre(s) au prix aberrant ignorée(s), seuil {seuil:.0f} USD")
+    if detours:
+        print(f"  {detours} offre(s) au détour aberrant ignorée(s)")
+    if inconnus:
+        print(f"  {inconnus} offre(s) conservée(s) sans mesure du détour (coordonnées manquantes)")
     return nouveaux, maj
 
 
