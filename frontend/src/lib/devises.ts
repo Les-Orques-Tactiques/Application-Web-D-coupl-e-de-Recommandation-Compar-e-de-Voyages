@@ -70,4 +70,4 @@ export function formaterEuros(montant: number, centimes = false): string {
 
 /** Mention à afficher près des prix convertis. */
 export const MENTION_CONVERSION =
-    `Prix indicatifs convertis depuis l’USD (taux BCE du ${new Date(`${DATE_TAUX}T12:00:00`).toLocaleDateString("fr-FR")} : 1 € = ${TAUX_USD_PAR_EUR.toLocaleString("fr-FR")} $US).`;
+    "Prix indicatif. Il peut varier sur le site de la compagnie, selon la disponibilité et le moment de la réservation.";

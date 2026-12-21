@@ -61,6 +61,7 @@ export function FormulaireModification({
                 onChoisir={jour => onModifier({ retour: jour })}
                 joursDisponibles={dates.retours}
                 chargement={dates.chargementRetours}
+                dateMin={saisie.aller || undefined}
                 desactive={!saisie.allerRetour || !saisie.aller}
                 indication={saisie.allerRetour ? "Choisissez d’abord l’aller" : "Aller simple"}
                 classeRacine={`${etiquette} w-44`}
@@ -115,8 +116,8 @@ export function FormulaireModification({
 
             {(allerImpossible || retourImpossible) && (
                 <p role="alert" className="w-full rounded-lg bg-erreur-fond px-4 py-3 text-xs text-erreur">
-                    Aucun vol n’est enregistré à {allerImpossible ? "cette date d’aller" : "cette date de retour"}
-                    {" "}pour cette liaison. Choisissez une date disponible (en noir) dans le calendrier.
+                    Aucun vol n’est enregistré à {allerImpossible ? "cette date d’aller" : "cette date de retour"}{" "}
+                    pour cette liaison. Choisissez une date disponible (en noir) dans le calendrier.
                 </p>
             )}
 

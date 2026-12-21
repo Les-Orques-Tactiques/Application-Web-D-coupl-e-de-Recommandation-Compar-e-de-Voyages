@@ -121,7 +121,7 @@ export const listerCompagnies = () => appelerApi<string[]>("/api/vols/compagnies
 // DatesDisponiblesOut (GET /vols/dates-disponibles) : jours qui ont au moins un vol en base.
 export interface DatesDisponibles {
   departs: string[];   // "YYYY-MM-DD", triés
-  retours: string[];   // vide pour un aller simple ; filtrés sur date_depart si elle est fournie
+  retours: string[];   // vide pour un aller simple ; toutes les dates retour disponibles pour la liaison
 }
 
 export const lireDatesDisponibles = (

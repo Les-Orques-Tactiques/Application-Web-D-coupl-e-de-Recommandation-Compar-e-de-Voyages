@@ -204,15 +204,14 @@ class VolDAO(VolInterface):
 
             retours: list[date] = []
             if aller_retour:
-                filtre = ""
-                params = list(valeurs)
-                if date_depart is not None:
-                    filtre = " AND date_depart = %s"
-                    params.append(date_depart)
+                # Le calendrier doit exposer toutes les dates de retour connues
+                # pour la liaison, même lorsqu'elles appartiennent à un autre
+                # mois que la date d'aller sélectionnée.
                 cursor.execute(
                     f"SELECT DISTINCT date_retour AS jour {base} "
-                    f"AND date_retour IS NOT NULL{filtre} ORDER BY jour;",
-                    params,
+                    "AND date_retour IS NOT NULL AND date_retour >= CURRENT_DATE "
+                    "ORDER BY jour;",
+                    valeurs,
                 )
                 retours = [row["jour"] for row in cursor.fetchall()]
         return departs, retours

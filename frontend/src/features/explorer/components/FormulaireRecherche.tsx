@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode, type SubmitEvent } from "react";
-import { Search, User, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Search, User, Wallet, type LucideIcon } from "lucide-react";
 import { Bouton } from "@/components/ui/Bouton";
 import { SelecteurDate } from "@/components/ui/SelecteurDate";
 import { ChampAeroport } from "@/features/referentiel";
@@ -58,8 +58,15 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
     <form onSubmit={soumettre} className="mt-6 bg-white p-5 sm:p-8">
       {/* Type de voyage */}
       <div role="group" aria-label="Type de voyage" className="flex gap-2">
- <BoutonTypeVoyage actif={criteres.aller_retour} onClick={() => modifier("aller_retour", true)}>
-          Aller-retour
+        <BoutonTypeVoyage actif={criteres.aller_retour} onClick={() => modifier("aller_retour", true)} allerRetour>
+          <span className="inline-flex items-center gap-2">
+            <span>Aller</span>
+            <span className="relative inline-block h-7 w-5 shrink-0" aria-hidden="true">
+              <ArrowRight className="absolute left-1/2 top-0 size-3.5 -translate-x-1/2" />
+              <ArrowLeft className="absolute bottom-0 left-1/2 size-3.5 -translate-x-1/2" />
+            </span>
+            <span>Retour</span>
+          </span>
         </BoutonTypeVoyage>
  <BoutonTypeVoyage actif={!criteres.aller_retour} onClick={() => modifier("aller_retour", false)}>
           Aller simple
@@ -99,6 +106,7 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
    onChoisir={jour => modifier("date_retour", jour)}
    joursDisponibles={dates.retours}
           chargement={dates.chargementRetours}
+          dateMin={criteres.date_depart || undefined}
           desactive={!criteres.aller_retour || !routeChoisie || !criteres.date_depart}
    indication={criteres.aller_retour ? "Choisissez d’abord l’aller" : "Aller simple : pas de retour"}
  />
@@ -110,7 +118,7 @@ export function FormulaireRecherche({ criteres, onChange, onRechercher, enCours 
           >
      <option value={1}>1 adulte</option>
      <option value={2}>2 adultes</option>
-            <option value={3}>3 adultes</option>
+     <option value={3}>3 adultes</option>
           </select>
         </ChampRecherche>
         <ChampRecherche libelle={`Budget max. par personne${criteres.aller_retour ? " (A/R)" : ""} · €`}>
@@ -162,15 +170,29 @@ function ChampRecherche({ libelle, icone: Icone, children }: { libelle: string; 
   );
 }
 
-function BoutonTypeVoyage({ actif, onClick, children }: { actif: boolean; onClick: () => void; children: ReactNode }) {
+function BoutonTypeVoyage({
+  actif,
+  onClick,
+  children,
+  allerRetour = false,
+}: {
+  actif: boolean;
+  onClick: () => void;
+  children: ReactNode;
+  allerRetour?: boolean;
+}) {
   return (
     <button
       type="button"
       aria-pressed={actif}
       onClick={onClick}
-      className={`rounded-md px-4 py-2 text-[13px] font-semibold ${actif ? "bg-profond text-white" : "bg-menthe text-encre"}`}
+      className={`inline-flex min-h-11 items-center justify-center border px-4 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-principal ${
+        actif
+          ? "border-profond bg-profond text-white shadow-sm hover:bg-[#0a4b56]"
+          : "border-trait bg-white text-encre hover:border-principal hover:bg-fond hover:text-principal"
+      }`}
     >
-      {children}
+      {allerRetour ? <span className="inline-flex items-center gap-1.5">{children}</span> : children}
     </button>
   );
 }
