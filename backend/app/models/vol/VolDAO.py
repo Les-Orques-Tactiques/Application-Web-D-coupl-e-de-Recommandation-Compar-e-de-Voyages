@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from typing import Optional
 from uuid import UUID
 
-from app.constantes import DEVISE_REFERENCE
+from app.utils.constantes import DEVISE_REFERENCE
 from app.database.initdb import get_db_cursor
 from app.models.vol.CriteresRecherche import CriteresRecherche
 from app.models.vol.Vol import Vol

@@ -18,8 +18,9 @@ from app.models.recommandation.Recommandation import Recommandation
 from app.models.recommandation.RecommandationBDAO import RecommandationBDAO
 from app.models.recommandation.RecommandationInterface import RecommandationInterface
 from app.services.PreferenceService import PreferenceService
+from app.utils.constantes import DEVISE_REFERENCE  # devise de référence pour le budget (filtré par le DAO)
 
-DEVISE_BUDGET = "USD"
+
 
 
 def nommer_groupe(proto: dict, prototypes: list[dict]) -> str:
@@ -82,7 +83,7 @@ class RecommandationBService:
 
         # Vols à venir depuis son aéroport, regroupés par trajet (moins chers d'abord)
         candidats = self.recommandation_dao.lister_candidats_accueil(
-            preferences.aeroport_habituel, DEVISE_BUDGET, aller_retour)
+            preferences.aeroport_habituel, DEVISE_REFERENCE, aller_retour)
         vols_par_trajet: dict[tuple[str, str], list] = {}
         for vol in candidats:
             o, d = vol.origine.strip().upper(), vol.destination.strip().upper()

@@ -1,6 +1,6 @@
 from app.models.vol.Vol import Vol
 from app.models.vol.VolInterface import VolInterface
-from app.constantes import PRIX_MAX  # prix supposé en DEVISE_REFERENCE (filtré par le DAO)
+from app.utils.constantes import PRIX_MAX  # prix supposé en DEVISE_REFERENCE (filtré par le DAO)
 
 # Bornes de normalisation : au-delà, la valeur est plafonnée.
 DUREE_MAX_MIN = 1440.0   # 24 h

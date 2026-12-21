@@ -4,7 +4,7 @@ from datetime import date
 from typing import Optional
 from uuid import UUID
 
-from app.constantes import DEVISE_REFERENCE
+from app.utils.constantes import DEVISE_REFERENCE
 from app.models.vol.CriteresRecherche import CriteresRecherche
 from app.models.vol.Vol import Vol
 
