@@ -76,7 +76,8 @@ function versTrajetRetour(v: Vol): Vol {
 function combinerAllerEtRetour(aller: Vol, retour: Vol): Vol {
     return {
         ...aller,
-        prix: aller.prix + retour.prix,
+        id: retour.id, // l'offre réellement choisie (cet aller + ce retour)
+        prix: retour.prix, // prix aller-retour Ignav : ne pas additionner
         dateRetour: retour.dateDepart,
         departRetour: retour.depart,
         arriveeRetour: retour.arrivee,
@@ -137,7 +138,7 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
         const classes = filtrage.volsAffiches;
         if (etape === "unique") return classes;
         if (etape === "aller") {
-     // Une carte par vol aller : le premier du groupe garde sa place, prix A/R minimal affiché
+     // Une carte par vol aller : le premier du groupe garde sa place, prix A/R minimal gardé pour le tri par prix (non affiché)
      const groupes = new Map<string, Vol[]>();
      for (const v of classes) {
          const cle = cleAller(v);
@@ -352,14 +353,15 @@ function ContenuResultats({ criteres }: ProprietesContenu) {
     // Aux étapes aller et retour, chaque carte ne montre qu'un trajet
     allerRetour={etape === "unique" ? recherche.saisie.allerRetour : false}
            legendePrix={
- etape === "aller" ? "aller / pers." : etape === "retour" ? "retour / pers." : undefined
+ etape === "retour" ? "aller-retour / pers." : undefined
            }
            libelleAction={
         etape === "aller" ? "Choisir cet aller" : etape === "retour" ? "Choisir ce retour" : undefined
            }
            onBasculerFavori={() => void recherche.basculerFavori(vol.id)}
     onDonnerAvis={valeur => void donnerAvis(vol.id, valeur)}
-    onVoir={() => choisir(vol)}
+    masquerPrix={etape === "aller"}
+                    onVoir={() => choisir(vol)}
        />
    ))}
 

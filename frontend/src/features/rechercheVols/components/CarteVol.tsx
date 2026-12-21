@@ -27,9 +27,11 @@ type PropsCarteVol = {
     libelleAction?: string;
     /** Texte sous le prix (par défaut : « aller-retour / pers. » ou « aller simple / pers. »). */
     legendePrix?: string;
+    /** Étape « aller » d'un aller-retour : le prix n'est connu qu'une fois le retour choisi. */
+    masquerPrix?: boolean;
 };
 
-export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour, onBasculerFavori, onDonnerAvis, onVoir, libelleAction, legendePrix }: PropsCarteVol) {
+export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour, onBasculerFavori, onDonnerAvis, onVoir, libelleAction, legendePrix, masquerPrix = false }: PropsCarteVol) {
     return (
         <article className={`rounded-lg border bg-white p-5 transition-shadow duration-200 hover:shadow-sm ${meilleur ? "border-principal/40" : "border-trait"}`}>
             {/* Ligne 1 : rang, compagnie, badge, favori */}
@@ -109,8 +111,14 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
 
                 {/* Prix : sous les horaires sur mobile, à droite et centré sur desktop */}
                 <div className="text-right">
-                    <p className="text-2xl tracking-tight text-encre">{formaterEuros(vol.prix)}</p>
-                    <p className="text-[9px] text-attenue">{legendePrix ?? `${allerRetour ? "aller-retour" : "aller simple"} / pers.`}</p>
+                    {masquerPrix ? (
+                        <p className="text-[11px] leading-snug text-attenue">Prix affiché au choix du retour</p>
+                    ) : (
+                        <>
+                            <p className="text-2xl tracking-tight text-encre">{formaterEuros(vol.prix)}</p>
+                            <p className="text-[9px] text-attenue">{legendePrix ?? `${allerRetour ? "aller-retour" : "aller simple"} / pers.`}</p>
+                        </>
+                    )}
                 </div>
             </div>
 
