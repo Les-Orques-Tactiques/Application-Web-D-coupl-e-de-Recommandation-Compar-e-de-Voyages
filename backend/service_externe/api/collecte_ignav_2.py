@@ -1,13 +1,17 @@
 """
 Collecte des vols Ignav -> PostgreSQL (schema.sql)
 
-Usage :
-    python collecte_ignav.py collecter   # appelle l'API, stocke le JSON brut, normalise
-    python collecte_ignav.py rejouer     # re-normalise les JSON bruts non traités (0 requête API)
-    python collecte_ignav.py importer    # charge en base les fichiers JSON du dossier data/raw (0 requête API)
+Usage (dans le conteneur backend, depuis la racine du projet) :
+    docker exec -w /app -e PYTHONPATH=/app sae_backend python -m service_externe.api.collecte_ignav_2 <commande>
 
-Chaque réponse de l'API est aussi enregistrée dans un fichier JSON (dossier data/raw,
-modifiable avec la variable DOSSIER_JSON).
+    collecter           # appelle l'API, stocke le JSON brut, normalise
+    collecter DLA-CDG   # idem, pour une seule route
+    rejouer             # re-normalise les JSON bruts non traités (0 requête API)
+    importer            # charge en base les fichiers JSON du dossier DOSSIER_JSON (0 requête API)
+
+Chaque réponse de l'API est aussi enregistrée dans un fichier JSON, dans le dossier
+DOSSIER_JSON lu par app.settings (.env). Valeur du projet :
+/app/service_externe/api/data/raw (data/raw par défaut).
 
 Seuls les vols sont conservés : les itinéraires contenant un train, un bus
 ou un autre mode non aérien sont ignorés.
