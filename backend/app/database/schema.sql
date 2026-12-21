@@ -208,7 +208,7 @@ CREATE TABLE IF NOT EXISTS vols (
     observe_le          TIMESTAMPTZ NOT NULL,          -- date de relevé du prix 
     liens_reservation   JSONB,                         -- réponse d'Ignav, remplie au clic « Réserver »
     liens_obtenus_le    TIMESTAMPTZ,
-    embedding           vector(6),                     -- approche A : prix, durées A/R, escales A/R, heure de départ
+    embedding           vector(7),                     -- approche A : prix, durées A/R, escales A/R, heure de départ (sin, cos)
 
     cree_le             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     modifie_le          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -306,7 +306,7 @@ CREATE INDEX IF NOT EXISTS idx_email_envoye_cree ON email_envoye (cree_le DESC);
 -- connexion suivante (US23).
 CREATE TABLE IF NOT EXISTS profils_utilisateur (
     utilisateur_id        UUID PRIMARY KEY REFERENCES utilisateurs(id) ON DELETE CASCADE,
-    embedding             vector(6),
+    embedding             vector(7),
     nb_interactions       INTEGER NOT NULL DEFAULT 0 CHECK (nb_interactions >= 0),
     mis_a_jour_le         TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

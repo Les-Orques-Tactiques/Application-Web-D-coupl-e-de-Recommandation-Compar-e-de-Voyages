@@ -1,4 +1,5 @@
 """Tests des lots d'embeddings sans accès à PostgreSQL."""
+import math
 import unittest
 from datetime import time
 from types import SimpleNamespace
@@ -57,10 +58,23 @@ class TestEmbeddingService(unittest.TestCase):
         self.dao.lister_sans_embedding.assert_not_called()
 
     def test_aller_simple(self):
-        self.assertEqual(vecteur_vol(vol_simple()), [-0.5, -0.5, -0.5, -1, -1, -0.5])
+        # 6 h = quart de tour : sin = 1, cos = 0
+        attendu = [-0.5, -0.5, -0.5, -1, -1, 1.0, 0.0]
+        obtenu = vecteur_vol(vol_simple())
+        self.assertEqual(len(obtenu), 7)
+        for a, o in zip(attendu, obtenu):
+            self.assertAlmostEqual(a, o)
 
     def test_heure_inconnue(self):
-        self.assertEqual(vecteur_vol(vol_simple(None))[-1], 0.0)
+        self.assertEqual(vecteur_vol(vol_simple(None))[-2:], [0.0, 0.0])
+
+    def test_heure_cyclique(self):
+        """23 h 50 et 0 h 10 sont proches ; 0 h 10 et 12 h 10 sont opposées."""
+        def heure(h, m):
+            return vecteur_vol(vol_simple(time(h, m)))[-2:]
+
+        self.assertLess(math.dist(heure(23, 50), heure(0, 10)), 0.1)
+        self.assertAlmostEqual(math.dist(heure(0, 10), heure(12, 10)), 2.0)
 
 
 class TestVolDAO(unittest.TestCase):
@@ -68,7 +82,7 @@ class TestVolDAO(unittest.TestCase):
     def test_compte_uniquement_les_lignes_modifiees(self, get_cursor):
         cursor = get_cursor.return_value.__enter__.return_value
         cursor.rowcount = 1
-        embeddings = {uuid4(): [0.0] * 6 for _ in range(2)}
+        embeddings = {uuid4(): [0.0] * 7 for _ in range(2)}
         self.assertEqual(VolDAO().ecrire_embeddings(embeddings), 1)
         sql, params = cursor.executemany.call_args.args
         self.assertIn('AND embedding IS NULL', sql)
