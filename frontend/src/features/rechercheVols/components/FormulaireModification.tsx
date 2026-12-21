@@ -61,6 +61,7 @@ export function FormulaireModification({
                 onChoisir={jour => onModifier({ retour: jour })}
                 joursDisponibles={dates.retours}
                 chargement={dates.chargementRetours}
+                dateMin={saisie.aller || undefined}
                 desactive={!saisie.allerRetour || !saisie.aller}
                 indication={saisie.allerRetour ? "Choisissez d’abord l’aller" : "Aller simple"}
                 classeRacine={`${etiquette} w-44`}

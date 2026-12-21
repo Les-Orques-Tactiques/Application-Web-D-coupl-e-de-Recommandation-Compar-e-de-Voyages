@@ -19,8 +19,8 @@ TIMEOUT_SECONDES = 45
 
 class IgnavClient(FournisseurLiensInterface):
 
-    def obtenir_liens(self, ignav_id: str) -> dict:
-        return self._poster({"ignav_id": ignav_id})
+    def obtenir_liens(self, ignav_id: str, avant_requete=None) -> dict:
+        return self._poster({"ignav_id": ignav_id}, avant_requete=avant_requete)
 
     def obtenir_liens_manuels(self, *, origine: str, destination: str, date_depart: str,
                               compagnie_aller: str | None = None,
@@ -47,10 +47,13 @@ class IgnavClient(FournisseurLiensInterface):
             payload["inbound_flight_number"] = numero_vol_retour
         return self._poster(payload)
 
-    def _poster(self, payload: dict) -> dict:
+    def _poster(self, payload: dict, avant_requete=None) -> dict:
         cle = settings.ignav_api_key
         if not cle:
             raise ServiceExterneError("La clé d'API Ignav n'est pas configurée.")
+
+        if avant_requete is not None:
+            avant_requete()
 
         try:
             reponse = requests.post(

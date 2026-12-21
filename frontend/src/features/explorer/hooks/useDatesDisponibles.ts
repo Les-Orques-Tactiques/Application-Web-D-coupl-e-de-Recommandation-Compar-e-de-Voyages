@@ -25,7 +25,9 @@ export function useDatesDisponibles(
 ) {
   const pret = origine?.length === 3 && destination?.length === 3 && origine !== destination;
   const routeCle = pret ? `${origine}|${destination}|${allerRetour}` : "";
-  const cle = pret ? `${routeCle}|${allerRetour ? (dateDepart ?? "") : ""}` : "";
+  // Les dates retour sont globales à la liaison : elles ne doivent pas être
+  // limitées au mois ou à la date du vol aller sélectionné.
+  const cle = pret ? `${routeCle}` : "";
 
   const [reponse, setReponse] = useState<Reponse | null>(null);
 
@@ -33,7 +35,7 @@ export function useDatesDisponibles(
     if (!pret || !origine || !destination) return;
     const controleur = new AbortController();
     lireDatesDisponibles(
-      { origine, destination, aller_retour: allerRetour, date_depart: allerRetour ? dateDepart : null },
+      { origine, destination, aller_retour: allerRetour, date_depart: null },
       controleur.signal,
     )
       .then((d) =>
@@ -53,7 +55,7 @@ export function useDatesDisponibles(
     return {
       departs,
       retours: retoursPrets ? reponse.retours : null,
-      /** Les retours sont en cours de chargement (nouvelle date de départ ou nouvelle route). */
+      /** Les retours sont en cours de chargement lors d'un changement de route. */
       chargementRetours: Boolean(pret && allerRetour && !retoursPrets),
       /** La liste des départs est en cours de chargement. */
       chargementDeparts: Boolean(pret && reponse?.routeCle !== routeCle),

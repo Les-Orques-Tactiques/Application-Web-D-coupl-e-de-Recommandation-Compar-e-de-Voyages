@@ -16,6 +16,8 @@ type Props = {
   chargement?: boolean;
   /** Texte du bouton quand aucune date n'est choisie (ex. « Choisissez d'abord l'aller »). */
   indication?: string;
+  /** Date minimale sélectionnable, utile notamment pour empêcher un retour avant l'aller. */
+  dateMin?: string;
   classeRacine?: string;
   classeLibelle?: string;
   classeBouton?: string;
@@ -66,6 +68,7 @@ export function SelecteurDate({
   desactive = false,
   chargement = false,
   indication,
+  dateMin,
   classeRacine = "block min-w-0",
   classeLibelle = "mb-1.5 block text-[11px] font-semibold text-encre",
   classeBouton = CLASSE_BOUTON_DEFAUT,
@@ -80,17 +83,31 @@ export function SelecteurDate({
 
   const aujourdhui = aujourdhuiIso();
 
-  // Jours à venir uniquement, triés (le format ISO se trie comme du texte).
+  // Jours à venir, après la date minimale éventuelle, triés (le format ISO se trie comme du texte).
   const avenir = useMemo(
-    () => (joursDisponibles ? [...joursDisponibles].filter((j) => j >= aujourdhui).sort() : null),
-    [joursDisponibles, aujourdhui],
+    () =>
+      (joursDisponibles
+        ? [...joursDisponibles]
+            .filter((j) => j >= aujourdhui && (!dateMin || j >= dateMin))
+            .sort()
+        : null),
+    [joursDisponibles, aujourdhui, dateMin],
   );
 
-  // Bornes de navigation : du mois courant au dernier mois qui contient un vol.
+  // Bornes de navigation : de la date minimale au dernier mois qui contient un vol.
   const indexMois = (m: { annee: number; mois: number }) => m.annee * 12 + m.mois;
-  const moisMin = indexMois(moisDe(aujourdhui));
+  const debutNavigation = dateMin && dateMin > aujourdhui ? dateMin : aujourdhui;
+  const moisMin = indexMois(moisDe(debutNavigation));
   const dernier = avenir && avenir.length > 0 ? avenir[avenir.length - 1] : null;
-  const moisMax = dernier ? indexMois(moisDe(dernier)) : moisMin + 24;
+  const dernierMoisDisponible = dernier ? indexMois(moisDe(dernier)) : moisMin;
+  // Pour un retour, l'utilisateur doit pouvoir consulter les mois suivants même
+  // si aucun vol n'est enregistré dans le mois actuellement affiché. Les jours
+  // restent désactivés tant qu'ils ne figurent pas dans joursDisponibles.
+  const moisMax = dateMin
+    ? Math.max(dernierMoisDisponible, moisMin + 12)
+    : dernier
+      ? dernierMoisDisponible
+      : moisMin + 24;
   const moisVue = indexMois(vue);
 
   // Fermeture : clic à l'extérieur ou touche Échap.
@@ -136,9 +153,14 @@ export function SelecteurDate({
   }
 
   const disponible = (iso: string) =>
-    !chargement && iso >= aujourdhui && (joursDisponibles === null || joursDisponibles.has(iso));
+    !chargement &&
+    iso >= aujourdhui &&
+    (!dateMin || iso >= dateMin) &&
+    (joursDisponibles === null || joursDisponibles.has(iso));
 
-  const invalide = Boolean(valeur) && joursDisponibles !== null && !joursDisponibles.has(valeur);
+  const invalide =
+    Boolean(valeur) &&
+    ((joursDisponibles !== null && !joursDisponibles.has(valeur)) || Boolean(dateMin && valeur < dateMin));
   const affiche = ouvert && !desactive;
 
   const decalage = (new Date(vue.annee, vue.mois, 1).getDay() + 6) % 7; // semaine commençant le lundi

@@ -7,7 +7,7 @@ type ProprietesEnTeteFavoris = {
 /** Bandeau sombre en haut de la page, avec l'avion décoratif et le compteur. */
 export function EnTeteFavoris({ nbFavoris }: ProprietesEnTeteFavoris) {
     return (
-        <header className="relative isolate mb-8 overflow-hidden rounded-3xl bg-profond px-6 py-7 text-white md:px-10 md:py-9">
+        <header className="relative isolate mb-8 overflow-hidden bg-profond px-6 py-7 text-white md:px-10 md:py-9">
             <Plane
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-4 top-1/2 size-48 -translate-y-1/2 rotate-12 text-white/[0.06]"

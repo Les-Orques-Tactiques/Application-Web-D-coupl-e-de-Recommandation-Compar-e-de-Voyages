@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Plane, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Plane, ThumbsDown, ThumbsUp } from "lucide-react";
 import { formaterEuros } from "@/lib/devises";
 import { dureeLisible } from "../utils/formats";
 import { boutonPrincipal, boutonSecondaire } from "../utils/styles";
@@ -31,7 +31,7 @@ type PropsCarteVol = {
 
 export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour, onBasculerFavori, onDonnerAvis, onVoir, libelleAction, legendePrix }: PropsCarteVol) {
     return (
-        <article className={`rounded-xl border bg-white p-5 ${meilleur ? "border-principal/40" : "border-trait"}`}>
+        <article className={`rounded-lg border bg-white p-5 transition-shadow duration-200 hover:shadow-sm ${meilleur ? "border-principal/40" : "border-trait"}`}>
             {/* Ligne 1 : rang, compagnie, badge, favori */}
             <div className="flex items-center gap-2 text-[11px]">
                 <span className="mr-1 text-attenue">{String(rang).padStart(2, "0")}</span>
@@ -58,6 +58,9 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
                 <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3">
                     {/* Aller */}
                     <div className="col-span-full grid grid-cols-subgrid items-center">
+                        <span className="col-span-full mb-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-principal">
+                            Aller <ArrowRight aria-hidden="true" className="size-3" />
+                        </span>
                         <div>
                             <p className="text-2xl font-semibold tracking-tight text-encre">{vol.depart}</p>
                             <p className="mt-1 text-[10px] text-attenue">{vol.lieuDepart}</p>
@@ -79,6 +82,9 @@ export function CarteVol({ vol, rang, meilleur, favori, avis, dates, allerRetour
                     {/* Retour (aller-retour uniquement) */}
                     {allerRetour && vol.departRetour && (
                         <div className="col-span-full grid grid-cols-subgrid items-center border-t border-trait pt-3">
+                            <span className="col-span-full mb-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-principal">
+                                Retour <ArrowLeft aria-hidden="true" className="size-3" />
+                            </span>
                             <div>
                                 <p className="text-2xl font-semibold tracking-tight text-encre">{vol.departRetour}</p>
                                 <p className="mt-1 text-[10px] text-attenue">{vol.lieuArrivee}</p>

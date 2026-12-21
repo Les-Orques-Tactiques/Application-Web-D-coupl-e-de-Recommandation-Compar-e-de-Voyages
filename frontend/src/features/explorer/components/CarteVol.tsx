@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Plane } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Plane } from "lucide-react";
 import type { Vol } from "../services/explorationApi";
 import { formaterDate, formaterDuree, formaterHeure, formaterPrix } from "../utils/formatage";
 
@@ -26,7 +26,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
 
   return (
     // flex-col + mt-auto sur le bas : les prix restent alignés même si les cartes n'ont pas la même hauteur
-    <article className="flex flex-col rounded-2xl border border-trait bg-white p-5">
+    <article className="flex flex-col rounded-lg border border-trait bg-white p-5 transition-shadow duration-200 hover:shadow-sm">
       {/* Compagnie + favori */}
       <div className="flex items-center gap-2.5 text-[12px] text-encre">
         <span className="grid size-7 place-items-center rounded-md bg-menthe text-[10px] font-semibold text-principal">
@@ -48,6 +48,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
       {/* Horaires et trajet : aller */}
       <div className="mt-5">
         <LigneTrajet
+          libelle="Aller"
           depart={formaterHeure(vol.depart_aller_local)}
           arrivee={formaterHeure(vol.arrivee_aller_locale)}
           legendeDepart={legende(vol.origine, vol.ville_origine, "Départ")}
@@ -61,6 +62,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
       {vol.aller_retour && (
         <div className="mt-3 border-t border-trait pt-3">
           <LigneTrajet
+            libelle="Retour"
             depart={formaterHeure(vol.depart_retour_local)}
             arrivee={formaterHeure(vol.arrivee_retour_locale)}
             legendeDepart={legende(vol.destination, vol.ville_destination, "Départ")}
@@ -85,7 +87,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
       <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-4">
         <p className="text-2xl text-encre">
           {formaterPrix(vol.prix, vol.devise)}
-          <small className="ml-2 text-[10px] text-attenue">{vol.aller_retour ? "A/R" : "Aller simple"}</small>
+          <small className="ml-2 text-[10px] text-attenue">{vol.aller_retour ? "aller-retour" : "aller simple"}</small>
         </p>
 
         {onVoir && (
@@ -104,6 +106,7 @@ export function CarteVol({ vol, favori, enCours, onBasculerFavori, onVoir }: Pro
 }
 
 type LigneProps = {
+  libelle: "Aller" | "Retour";
   depart: string | null;
   arrivee: string | null;
   legendeDepart: string;
@@ -113,11 +116,14 @@ type LigneProps = {
   retour?: boolean;
 };
 
-function LigneTrajet({ depart, arrivee, legendeDepart, legendeArrivee, duree, escales, retour = false }: LigneProps) {
+function LigneTrajet({ libelle, depart, arrivee, legendeDepart, legendeArrivee, duree, escales, retour = false }: LigneProps) {
   return (
     // Même grille fixe pour l'aller et le retour (et pour toutes les cartes) → colonnes alignées.
     // Côtés de même largeur (minmax(0,1fr) → peuvent rétrécir), trajet de largeur fixe au centre.
     <div className="grid grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-start gap-x-3">
+      <span className="col-span-full mb-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-principal">
+        {libelle} {libelle === "Aller" ? <ArrowRight aria-hidden="true" className="size-3" /> : <ArrowLeft aria-hidden="true" className="size-3" />}
+      </span>
       <Horaire heure={depart} legende={legendeDepart} />
       <Trajet duree={duree} escales={escales} retour={retour} />
       <Horaire heure={arrivee} legende={legendeArrivee} aDroite />

@@ -61,8 +61,8 @@ class VolController:
             utilisateur: Utilisateur = Depends(get_current_utilisateur),
         ):
             # Alimente le calendrier du formulaire : seuls les jours qui ont au moins un vol
-            # (route + type de trajet) sont sélectionnables. Avec date_depart, les retours
-            # renvoyés sont ceux des vols partant ce jour-là.
+            # (route + type de trajet) sont sélectionnables. Les dates retour
+            # renvoyées couvrent toute la liaison, quel que soit le mois de l'aller.
             departs, retours = self.vol_service.lister_dates_disponibles(
                 origine, destination, aller_retour, date_depart
             )

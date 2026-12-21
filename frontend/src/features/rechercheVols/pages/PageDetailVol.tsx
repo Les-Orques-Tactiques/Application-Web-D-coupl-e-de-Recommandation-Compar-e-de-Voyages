@@ -224,11 +224,7 @@ export default function PageDetailVol() {
                             className="mt-3 flex items-start gap-2 rounded-lg border border-citron/30 bg-white/10 px-3 py-2 text-[11px] leading-snug text-white/90"
                         >
                             <Info className="mt-0.5 size-3.5 shrink-0 text-citron" aria-hidden="true" />
-                            <p>
-                                <span className="font-semibold text-citron">Prix indicatif.</span>{" "}
-                                Il peut varier sur le site de la compagnie, selon la disponibilité et le moment de la réservation.{" "}
-    {MENTION_CONVERSION}
-                            </p>
+                            <p>{MENTION_CONVERSION}</p>
                         </div>
 
                         <dl className="mt-5 space-y-2 text-xs">
@@ -274,7 +270,7 @@ export default function PageDetailVol() {
 /** Carte « Aller » ou « Retour ». vol = null quand les horaires ne sont pas connus. */
 function CarteTrajet({ etiquette, jour, vol }: { etiquette: string; jour: string; vol: Vol | null }) {
     return (
-        <article className="rounded-xl border border-trait bg-white p-6">
+        <article className="rounded-lg border border-trait bg-white p-6 transition-shadow duration-200 hover:shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex items-center gap-3 text-sm font-semibold text-encre">
                     <span className="rounded-full bg-profond px-2.5 py-1 text-[10px] uppercase tracking-wider text-white">

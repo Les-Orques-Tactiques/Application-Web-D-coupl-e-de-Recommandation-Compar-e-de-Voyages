@@ -68,10 +68,10 @@ ROUTES += [("DLA", "CDG")]   # retour Douala -> Paris CDG (+4 requêtes par pass
 # Cela donne une couverture régulière du calendrier sans lancer immédiatement
 # une collecte quotidienne trop coûteuse en requêtes API.
 DECALAGES_JOURS = [7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 90]
-DUREE_SEJOUR = 7                          # jours entre aller et retour (aller-retour)
+DUREES_SEJOUR = [7, 14, 21, 28]          # durées de séjour testées pour les retours
 TYPES = ["aller_simple", "aller_retour"]  # types de trajets collectés
 MAX_REQUETES = 100                         # plafond de requêtes API par lancement
-# Avec la commande ciblée DLA-CDG : 13 dates x 2 types = 26 requêtes maximum.
+# Avec la commande ciblée : 13 dates aller simple + 13 x 4 retours = 65 requêtes maximum.
 # Avec toutes les routes prioritaires : le plafond protège le quota et arrête
 # automatiquement le lancement avant une consommation excessive.
 # -----------------------------------------------------------------------------
@@ -89,9 +89,11 @@ def contient_non_aerien(it):
     return False
 
 
-def appeler_api(chemin, corps, tentatives=4):
-    """POST JSON avec nouvelle tentative (erreurs réseau et HTTP 424)."""
+def appeler_api(chemin, corps, tentatives=4, avant_requete=None):
+    """POST JSON avec nouvelle tentative, en comptant chaque tentative HTTP."""
     for essai in range(tentatives):
+        if avant_requete is not None:
+            avant_requete()
         try:
             rep = requests.post(
                 BASE_URL + chemin,
@@ -248,13 +250,14 @@ def stocker_brut(cur, type_req, donnees):
     return cur.fetchone()[0]
 
 
-def deja_collecte(cur, type_req, origine, destination, depart):
-    """Évite de consommer du quota pour une recherche déjà faite dans les dernières 24 h."""
+def deja_collecte(cur, type_req, origine, destination, depart, retour=None):
+    """Évite de consommer du quota pour la même recherche dans les dernières 24 h."""
     cur.execute(
         """SELECT 1 FROM ingestions_brutes
            WHERE type = %s AND origine = %s AND destination = %s AND date_depart = %s
+             AND date_retour IS NOT DISTINCT FROM %s
              AND observe_le > NOW() - INTERVAL '24 hours' LIMIT 1""",
-        (type_req, origine, destination, depart))
+        (type_req, origine, destination, depart, retour))
     return cur.fetchone() is not None
 
 
@@ -265,36 +268,39 @@ def collecter(routes=None):
     nb_requetes = 0
     for decalage in DECALAGES_JOURS:
         depart = date.today() + timedelta(days=decalage)
-        retour = depart + timedelta(days=DUREE_SEJOUR)
         for origine, destination in routes:
             for type_req in TYPES:
-                if nb_requetes >= MAX_REQUETES:
-                    print(f"Plafond de {MAX_REQUETES} requêtes atteint, arrêt.")
-                    conn.close()
-                    return
-                with conn, conn.cursor() as cur:
-                    if deja_collecte(cur, type_req, origine, destination, depart):
-                        continue
-                corps = {"origin": origine, "destination": destination,
-                         "departure_date": depart.isoformat()}
-                if type_req == "aller_simple":
-                    chemin = "/api/fares/one-way"
-                else:
-                    chemin = "/api/fares/round-trip"
-                    corps["return_date"] = retour.isoformat()
-                try:
-                    donnees = appeler_api(chemin, corps)
-                    nb_requetes += 1
-                    sauver_json(type_req, donnees)
-                    with conn, conn.cursor() as cur:   # une transaction par requête
-                        ingestion_id = stocker_brut(cur, type_req, donnees)
-                        n, m = normaliser(cur, ingestion_id, donnees)
-                        cur.execute("UPDATE ingestions_brutes SET traite = TRUE WHERE id = %s",
-                                    (ingestion_id,))
-                    print(f"[{nb_requetes}] {origine}->{destination} {depart} {type_req}: "
-                          f"+{n} nouveaux, {m} mis à jour")
-                except Exception as e:  # on continue avec la route suivante
-                    print(f"ERREUR {origine}->{destination} {depart} {type_req}: {e}")
+                durees = [None] if type_req == "aller_simple" else DUREES_SEJOUR
+                for duree in durees:
+                    retour = depart + timedelta(days=duree) if duree is not None else None
+                    if nb_requetes >= MAX_REQUETES:
+                        print(f"Plafond de {MAX_REQUETES} requêtes atteint, arrêt.")
+                        conn.close()
+                        return
+                    with conn, conn.cursor() as cur:
+                        if deja_collecte(cur, type_req, origine, destination, depart, retour):
+                            continue
+                    corps = {"origin": origine, "destination": destination,
+                             "departure_date": depart.isoformat()}
+                    if type_req == "aller_simple":
+                        chemin = "/api/fares/one-way"
+                    else:
+                        chemin = "/api/fares/round-trip"
+                        corps["return_date"] = retour.isoformat()
+                    try:
+                        donnees = appeler_api(chemin, corps)
+                        nb_requetes += 1
+                        sauver_json(type_req, donnees)
+                        with conn, conn.cursor() as cur:   # une transaction par requête
+                            ingestion_id = stocker_brut(cur, type_req, donnees)
+                            n, m = normaliser(cur, ingestion_id, donnees)
+                            cur.execute("UPDATE ingestions_brutes SET traite = TRUE WHERE id = %s",
+                                        (ingestion_id,))
+                        print(f"[{nb_requetes}] {origine}->{destination} {depart} {type_req} "
+                              f"retour={retour or '-'}: +{n} nouveaux, {m} mis à jour")
+                    except Exception as e:  # on continue avec la recherche suivante
+                        print(f"ERREUR {origine}->{destination} {depart} {type_req} "
+                              f"retour={retour or '-'}: {e}")
     print(f"Terminé : {nb_requetes} requêtes API utilisées.")
     conn.close()
 
