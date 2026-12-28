@@ -13,7 +13,7 @@ L'application ne vend pas de billets : elle redirige vers le site de la compagni
 ### Les deux approches comparées
 
 - **Approche A, basée sur le contenu** : chaque itinéraire est représenté par un embedding ; le classement repose sur la distance euclidienne (L2, opérateur `<->` de pgvector) au profil de l'utilisateur, convertie en score `1 / (1 + distance)` compris dans ]0, 1].
-  - **Embedding** (`vector(6)`, calculé par `EmbeddingService`) : prix, durée aller, durée retour, escales aller, escales retour, heure de départ aller.
+  - **Embedding** (`vector(7)`, calculé par `EmbeddingService`) : prix, durée aller, durée retour, escales aller, escales retour, heure de départ aller encodée cycliquement avec `sin` et `cos`.
   - **Normalisation** : chaque valeur est divisée par sa borne et plafonnée à 1 (prix : 2 000, durées : 1 440 min soit 24 h, escales : 3 ; heure : minutes depuis minuit / 1 440), puis ramenée dans [-1, 1]. Pour un aller simple, les dimensions retour reprennent celles de l'aller ; une heure inconnue vaut la valeur neutre (milieu de journée).
   - **Calcul** : les embeddings manquants sont calculés par lots de 1 000 vols (`service_externe/embedding/calculer_embeddings.py`).
   - **Profil de l'utilisateur** : moyenne pondérée des embeddings des vols mis en favoris, jugés pertinents ou réservés. Le profil s'éloigne des vols jugés non pertinents ; les simples consultations ne comptent pas.
@@ -32,6 +32,15 @@ Un tableau de bord compare les approches (temps de réponse, complexité, ressou
 | **Lot 2** | Favoris, historique de recherche, géolocalisation, explication des recommandations, consentements avancés, portabilité et suppression de compte, simulation de données (démarrage à froid) |
 | **Lot 3** | Approche B, score combiné, comparaison A/B côte à côte, tableau de bord de performances |
 
+### Fonctionnalités actuellement développées
+
+- Recherche de vols avec budget facultatif, filtres, tri et durée maximale.
+- Recherche de dates proches sur une plage de `±7 jours`, avec sélection aller-retour.
+- Gestion des favoris, de l'historique et des interactions utilisateur.
+- Filtrage des prix et des détours aberrants lors de la collecte des vols.
+- Gestion et conversion des devises, notamment USD et EUR.
+- Recommandations fondées sur les préférences, les embeddings et les interactions.
+
 ## Stack technique
 
 | Couche | Technologies |
@@ -42,6 +51,23 @@ Un tableau de bord compare les approches (temps de réponse, complexité, ressou
 | Sources de données | API Ignav (tarifs et liens de réservation), OurAirports (pays et aéroports) |
 | Infra | Docker et Docker Compose |
 | Outils | Git/GitHub, Figma, VS Code |
+
+## Architecture du frontend
+
+Le frontend React/TypeScript est organisé selon une architecture modulaire **par fonctionnalités** (`features`). Chaque fonctionnalité regroupe ses propres pages, composants, hooks, services, types et utilitaires lorsque cela est nécessaire.
+
+Les principaux modules sont :
+
+- `auth` : inscription, connexion, activation et réinitialisation du mot de passe ;
+- `accueil` : page d'accueil et pages d'information ;
+- `explorer` : recherche et exploration des vols ;
+- `rechercheVols` : résultats, filtres, dates proches et détail d'un vol ;
+- `preferences` et `compte` : onboarding, préférences et gestion du profil ;
+- `favoris` et `historique` : suivi des vols enregistrés et des recherches ;
+- `comparateur` : comparaison des approches de recommandation ;
+- `referentiel` : recherche des aéroports et des lieux.
+
+Cette organisation sépare clairement les pages, les composants réutilisables, les hooks, les appels API et les fonctions utilitaires afin de faciliter la maintenance et l'évolution du projet.
 
 ## Lancer le projet
 
